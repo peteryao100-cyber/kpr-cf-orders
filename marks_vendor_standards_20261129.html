@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mark’s Vendor Standards 对照表（2026-11-29）</title>
+<style>
+  :root {
+    --navy:#1B3A4B; --teal:#0F6C8C; --ink:#243038; --muted:#5B6570;
+    --paper:#F7F4EE; --card:#FFFcf7; --line:#D9D3C7;
+    --bad:#9B1D1D; --bad-bg:#F8E6E6; --unk:#8A5A00; --unk-bg:#F8F0D8; --ok:#1F6B3A; --ok-bg:#E5F2EA;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font: 16px/1.5 "Source Han Sans SC","Noto Sans SC","PingFang SC","Segoe UI",Calibri,sans-serif;
+  }
+  header {
+    background:var(--navy); color:#fff; padding:28px 8vw 24px;
+  }
+  header h1 { margin:0 0 6px; font-size:1.55rem; font-weight:700; letter-spacing:.02em; }
+  header p { margin:0; color:#D4DEE4; font-size:.95rem; }
+  main { max-width:1200px; margin:0 auto; padding:24px 20px 64px; }
+  h2 { color:var(--navy); font-size:1.2rem; margin:28px 0 10px; }
+  .meta, .risks, .sources { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin:12px 0 20px; }
+  .meta dt { font-weight:700; color:var(--teal); margin-top:8px; }
+  .meta dd { margin:0 0 4px 0; }
+  ol.top5 { margin:0; padding-left:1.3em; }
+  ol.top5 li { margin:0 0 10px; }
+  ol.top5 strong { color:var(--navy); }
+  .toc a { color:var(--teal); margin-right:1em; }
+  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; min-width:980px; font-size:13.5px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; position:sticky; top:0; font-weight:600; }
+  td { border-top:1px solid var(--line); padding:8px 10px; vertical-align:top; }
+  tbody tr:nth-child(even) td:not(.cat):not(.st-bad):not(.st-unk):not(.st-ok) { background:#FBF8F2; }
+  .cat { color:#fff; font-weight:650; width:7.5em; text-align:center; vertical-align:middle; }
+  .cat-mh10 { background:#1B3A4B; }
+  .cat-carton { background:#0F6C8C; }
+  .cat-packing { background:#3D5A3D; }
+  .cat-asn { background:#5C4A1F; }
+  .cat-window { background:#6B3A2A; }
+  .cat-routing { background:#3A3F6B; }
+  .cat-invoice { background:#4A3A5C; }
+  .req { font-weight:600; color:var(--navy); }
+  .cite { color:var(--muted); font-size:12px; margin-top:4px; }
+  .note { color:#333; font-size:12.5px; }
+  .st-bad { background:var(--bad-bg); color:var(--bad); font-weight:700; text-align:center; white-space:nowrap; }
+  .st-unk { background:var(--unk-bg); color:var(--unk); font-weight:700; text-align:center; white-space:nowrap; }
+  .st-ok { background:var(--ok-bg); color:var(--ok); font-weight:700; text-align:center; white-space:nowrap; }
+  tr.open td { background:var(--bad-bg) !important; }
+  tr.waived td { background:var(--ok-bg) !important; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  footer { color:var(--muted); font-size:12.5px; margin-top:28px; }
+  @media print {
+    header { padding:12px 16px; }
+    main { padding:8px 0 0; max-width:none; }
+    .wrap { overflow:visible; }
+    table { min-width:0; font-size:11px; }
+    th { position:static; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mark’s（FGL / Canadian Tire）Vendor Standards 对照表</h1>
+  <p>KPR PO-BOT · Rule 10 · 一次对照 · 2026-11-29（Asia/Shanghai） · 内部资料，不对 Mark’s 发送</p>
+</header>
+<main>
+  <div class="meta">
+    <dl>
+      <dt>批准</dt>
+      <dd>Boss 2026-11-29 在 COS 聊天原话：“Yes, have PO-BOT take it on in the SPS group”（dr eggbot 同日审核 Rule 10 通过）。</dd>
+      <dt>现行手册</dt>
+      <dd>Vendor Handbook 2023 FGL MARKS VSM 1.0.pdf（161 页）。一次对照以 2023 为准。页脚仍印 “2022 Vendor Standards Manual – Version 1.0”，封面与简介为 2023。</dd>
+      <dt>对照手册</dt>
+      <dd>2019 VSM Version 1.0 .pdf（241 页）；Mark’s 2017 EDI Trading Partner Handbook 1.2.pdf（54 页）。只在 2023 未写清或与 2023 冲突时列出，不替代 2023。</dd>
+      <dt>合规判定</dt>
+      <dd>「现在是否合规」只根据罚单台账与已有 ASN 核对证据。有重复或未结开单 → 不合规；证据不足 → 待查。不因「尚未开单」标合规。不发明规则或罚则。</dd>
+      <dt>台账</dt>
+      <dd>2025-03 至 2026-11 共 12 行（10 个 CMDOC#），已开 CAD 14,083；另 1 张 D02 豁免（评估额 CAD 2,405，实开 $0）。本页不含客户货价。</dd>
+    </dl>
+  </div>
+
+  <h2 id="top5">Top-5 风险（按我方实际罚单台账）</h2>
+  <div class="risks">
+    <ol class="top5">
+      <li><strong>1. MH-10/UCC128 箱标缺失、损坏、错误或位置不当（2023 D02）</strong> — 10 张通知（9 张开单 CAD 11,763 + 1 张豁免，评估额 CAD 2,405）。约 1,548 已开单箱。几乎全部来自 DC 155。最新 MKSC26P11W47（PO 14925449，104 箱，CAD 899）仍开放，申诉截止 2026-12-27。</li><li><strong>2. MH-10 条码印刷质量 / 无法扫描</strong> — Form 435580（PO 14850824）写 “Barcode compressed too much / Not scannable”，482/482 箱，按 D02 开 CAD 3,167。Form 435586（PO 14850825）同样写非扫描，但通知按 D03 开 CAD 510。Gerri-Lynn 稿称我方仓内可扫、DC 350 同期无票，根因仍待查。</li><li><strong>3. 内箱装箱问题（2023 D01）</strong> — 仅 1 张：MKSC26P2W6，PO 14744345，1,535 UNIT，CAD 1,810（=275+1,535×1），DC 350。ISO NC/CAR 已由 Jessie Wang 结案。此后台账无同类票，当前是否持续合规仍待查。</li><li><strong>4. 外箱破损或唛头缺失/错误（2023 D03）——本张可能归类不一致</strong> — 仅 1 张：MKSC26P9W38，PO 14850825，85 箱，CAD 510。罚单表内容是 MH-10 无法扫描，不宜当作独立的唛头问题。</li><li><strong>5. ASN/EDI、交期、订舱、发票——本期间未开单，但 8.7 仍可收费</strong> — 12 行台账中没有 EDI、迟到/订舱或发票类罚单。不能因此标合规。2023 手册对 ASN 与订舱的先后（§3.8 vs §6.14）本身有冲突；月准时率低于 97% 时，§5.20 还写可能按未交/迟到货第一成本的 2% 罚款。</li>
+    </ol>
+    <p>已开合计 CAD 14,083（D02 11,763 + D01 1,810 + D03 510）。D02 豁免评估额未计入已开合计。</p>
+  </div>
+
+  <p class="toc">
+    <a href="#mh10">MH-10 箱标</a>
+    <a href="#carton">纸箱/唛头</a>
+    <a href="#packing">内箱装箱</a>
+    <a href="#asn">ASN/EDI</a>
+    <a href="#window">交期</a>
+    <a href="#routing">订舱/走货</a>
+    <a href="#invoice">发票</a>
+    <a href="#ledger">台账</a>
+    <a href="#sources">来源</a>
+  </p>
+
+  <h2>对照表</h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>类别</th>
+          <th>要求（含手册章节/页码）</th>
+          <th>罚款（按手册所写）</th>
+          <th>现在是否合规</th>
+          <th>谁负责</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td class="cat cat-mh10">MH-10 / UCC-128 箱标</td>
+      <td><div class="req">所有发往 Mark’s / FGL 的纸箱必须贴 MH-10/UCC-128 箱标；不接受其他箱标。</div><div class="cite">2023 VSM §5.9 p.56</div></td>
+      <td>D02：MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect Placement — $275.00 + $6.00 / CARTON（2023 VSM §8.7 p.122）</td>
+      <td class="st-bad">不合规</td>
+      <td>工厂装箱 / 标签打印（JL）；PO-BOT 出货前检查（Rule 10）</td>
+      <td class="note">台账 2025-03 至 2026-11：D02 共 10 张通知（9 张开单 CAD 11,763 + 1 张豁免，评估额 CAD 2,405）。最新开放单 MKSC26P11W47（PO 14925449，104 箱，CAD 899），申诉截止 2026-12-27，12/20 群内提醒。2019 VSM 将同类拆为 D15–D20（无标/无法扫描/位置错误/多标/非标准/重复使用），费率同为 $275+$6/箱；2023 合并为 D02。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-mh10">MH-10 / UCC-128 箱标</td>
+      <td><div class="req">标签规格：仅黑色油墨；4&quot;×6&quot;、白色无光、背胶 UCC-128（MH-10）纸。箱上若另有内部标签，须用黑笔划掉条码、用空白标完全覆盖，或贴在短边/非输送面，以免误扫。</div><div class="cite">2023 VSM §5.9 p.56</div></td>
+      <td>D02：$275.00 + $6.00 / CARTON（§8.7 p.122）。2019 另有 D18 Multiple Labels Used - Cannot be scanned properly，费率相同。</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱 / 标签打印（JL）</td>
+      <td class="note">台账未把「多标/内部标误扫」从 D02 中单独列明。Gerri-Lynn 2026-10-06 的 label specs 仅在 exmail 看过，本对照表未存档，故不能按该规格核对。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-mh10">MH-10 / UCC-128 箱标</td>
+      <td><div class="req">Mark’s CSN 两种格式（二选一）：Option 1 国际 GS1 SSCC-18，例 (00) 0 0123456 123456789 6；Option 2 非 SSCC 时仅可使用 AI (90)+17 位 Mark’s 自定义+校验位，例 (90) 01234567800120001 7。Option 2 的 17 位：第 1 位必须为 0；第 2–9 位 PO 号（左补零）；第 10–13 位 Store #；第 14–17 位箱序号；第 18 位为校验位（手册印 GS1 modulus 10 算法）。新供应商须把样标寄 Vendor.Standards@marks.com（主题 Label Testing + 供应商名）供 Inbound Scheduling 批准。</div><div class="cite">2023 VSM §5.11–5.12 p.67–70（p.67 中 Option 2 数位表为图，pdftotext 未抽出，已按原页图核对）</div></td>
+      <td>D02：$275.00 + $6.00 / CARTON（§8.7 p.122）。2019 D19 MH-10 Label Not Standard、D20 Duplicate or Re-used MH-10 Labels，费率相同。</td>
+      <td class="st-unk">待查</td>
+      <td>Max（ASN，CSN 须与 856 一致）；工厂标签打印（JL）</td>
+      <td class="note">Gerri-Lynn 稿（2026-10-16）写：2025 按其经理建议继续使用 UCC/EAN-128 格式。本对照表未见近期样标批准记录，也未把现行打印格式与 p.67 逐位核对，故内容/格式项标待查。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-mh10">MH-10 / UCC-128 箱标</td>
+      <td><div class="req">Mark’s MH-10 版面（4&quot;×6&quot; 不干胶；字体以最接近值为准）：发货人地址、承运人、目的地地址、目的地邮编条码（Code 128B，AI 420，20 mil，高 0.56&quot;）、目的店号条码（Code 128C，AI 90 + 4 位店号，20 mil，高 0.88&quot;）、PO 条码（Code 128C，最多 9 位，20 mil，高 0.5&quot;）、箱序列号/Ship code 条码（UCC/EAN-128，20 mil，高 1.25&quot;）。直营店/整箱/Cross Dock 各有样张（样张未按比例）。魁北克 L’Équipeur 店的箱标与发票须用 L’Équipeur 名称，勿用 MWW/MWWH。</div><div class="cite">2023 VSM §5.12–5.13 p.68–71</div></td>
+      <td>D02：$275.00 + $6.00 / CARTON（§8.7 p.122）</td>
+      <td class="st-unk">待查</td>
+      <td>工厂标签打印（JL）</td>
+      <td class="note">p.70 对 CSN 条码的描述按 SSCC AI 00 书写（与 §5.11 Option 2 的 AI 90 并列表述）。未拿现行打印样张逐栏核对。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-mh10">MH-10 / UCC-128 箱标</td>
+      <td><div class="req">条码印刷质量：内容/条码须清晰、不得褪色或模糊；须通过 ANSI Barcode Print Quality Guidelines 的 Scan Reflectance Profile（SRP）分级，所有测试项达到 Grade B 或以上。手册建议打印机：Monarch 9850 / 9855、Zebra（全系列）。详见 GS1（手册印 http://www.gs1ca.org/）。</div><div class="cite">2023 VSM p.73（§5.14 与 §5.15 之间，无独立小节号）</div></td>
+      <td>D02：$275.00 + $6.00 / CARTON（§8.7 p.122）。2019 D16 Non-Scannable/Unusable MH-10 Label 费率相同。2026-09 罚单表类别仍写 “D - Non-scannable / Unusable MH-10 label”。</td>
+      <td class="st-bad">不合规</td>
+      <td>工厂标签打印（JL）；PO-BOT 出货前检查（Rule 10）</td>
+      <td class="note">证据：VST Penalty Form 435580（PO 14850824，ASN 47322808，FGL East，收货 2026-08-24）写 “Barcode compressed too much / Not scannable”，482/482 箱，按 D02 开 CAD 3,167；Form 435586（PO 14850825）同样写非扫描，但通知按 D03 外箱开 CAD 510。Gerri-Lynn 稿称我方出货扫描为必经步骤、仓内多种扫描枪可读，且 2024-07 起同设备发 DC 350 无票——我方根因仍待查（缺打印商记录与 DC 设备对比），但 Mark’s 已多次按无法扫描开单，本项不作合规。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-mh10">MH-10 / UCC-128 箱标</td>
+      <td><div class="req">贴标位置（可输送箱）：标签须在拆掉缠膜后不被遮挡；纸箱处于可输送姿态时，贴在最长面的左下角；标签须平整；SSCC-18 条码距底边 1&quot;–1.5&quot;、距左边 1&quot;–1.5&quot;；SSCC-18 条码须垂直；每箱仅 1 张标。超尺寸（非可输送）箱：贴短边，条码垂直；高度不够时可折到箱顶。小箱：贴最长面左下，须露出 For Unit、PO Number、Ship Code 条码，上部可折到箱顶；贴在短边会罚款。</div><div class="cite">2023 VSM §5.14 p.71–72</div></td>
+      <td>D02：$275.00 + $6.00 / CARTON（§8.7 p.122）。2019 D17 MH-10 Label Located Incorrectly on Cartons 费率相同。</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱（JL）；PO-BOT 出货前检查位置（Rule 10）</td>
+      <td class="note">部分通知文案含 “Incorrect Placement”，但所存罚单/照片未能在本对照表中把「位置错误」与「无法扫描/缺失」分开，故位置项单独标待查。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-carton">纸箱规格与唛头</td>
+      <td><div class="req">Mark’s 整箱（Bulk）须在相邻长边与短边各做一套唛头，且不得遮挡或被箱标遮挡。唛头必须含：PO #、Style、SKU #、Size、Quantity、Colour、Units Per Pack、箱序号（如 Carton 1 of 8）、毛重/净重（KGS）、尺寸 L×W×H（inches）。可用耐久贴纸。FGL 默认不要求箱唛，除非另有指示。</div><div class="cite">2023 VSM §5.8 p.55–56</div></td>
+      <td>D03：External Carton Problem - Damage, Incorrect/missing Markings — $6.00 / CARTON，无 $275 固定费（2023 VSM §8.7 p.122）</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱（JL）</td>
+      <td class="note">台账仅 1 张 D03：MKSC26P9W38（PO 14850825，85 箱，CAD 510=85×$6）。罚单表 435586 实际写的是 MH-10 条码压缩无法扫描，且表上 ASN 47322809 与通知 ASN 47322808 不一致。因此不能把该票当作「唛头不合规」的独立证据。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-carton">纸箱规格与唛头</td>
+      <td><div class="req">运输箱须满足尺寸、重量与边压（ECT）：鞋/服装/硬货均为 32 ECT、单瓦。可输送箱：最小 12&quot;×12&quot;×4&quot; / 5 lbs（30×30×10 cm / 2 kg）；最大 32&quot;×22&quot;×24&quot; / 40 lbs（81.28×55×60 cm / 18 kg）。箱口须沿长度方向。可输送箱不得打铁/塑/金属捆带。超出尺寸或不可输送须先联系 Vendor Standards Team。</div><div class="cite">2023 VSM §5.5 p.47–48</div></td>
+      <td>D11：Carton Size not within specified dimensions — $6.00 / CARTON（§8.7 p.122）。捆带：2019 有 D23 Carton Straps Used on Cartons $6/箱；2023 罚则表未再单列 D23，但 §5.5 仍禁止可输送箱打捆带，对应罚则 2023 未写明则不臆造。</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱（JL）</td>
+      <td class="note">本期间台账无 D11（及 2019 D23）开单。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-carton">纸箱规格与唛头</td>
+      <td><div class="req">托盘：发 DC 的承运货物须打托（除非已批准走 Direct Container）；不同 DC 的 PO 不得混在同一托；仅用四向进叉、40&quot;×48&quot; 木托；箱不得悬出托盘；含托最高 80&quot;；用透明缠膜固定；最外层箱标尽可能朝外；按 PO / Style / SKU 码放；同一托可放多个相同主目的地的 PO，但须用纸板/滑托明确隔开，且不得混装。</div><div class="cite">2023 VSM §5.15 p.73</div></td>
+      <td>D13：Pallet Stacking/Packing Problem — $6.00 / CARTON；TR3：Shipment Unpalletized — $6.00 / CARTON（§8.7 p.122–123）。2019 另有 D21 Labels Not Facing Out on Palletized Merchandise $6/箱、D24 Multiple POs per Pallet $275+$6/PO。</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱（JL）</td>
+      <td class="note">本期间台账无 D13 / TR3 开单。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-packing">内箱装箱</td>
+      <td><div class="req">一箱不得混装两个 PO；须尽量填满，用最小合适箱，空隙填可回收填充物。实物装箱及 ASN 件数须与 PO 的包装单位一致（eaches 对 eaches，casepack 对 casepack）。Mark’s 不接受内箱（inner cartons）。Bulk（A）：单 SKU，不得内包装或混 SKU。Cross Dock（B/C）：实物、PO、ASN 必须一致，不一致将不被接受并罚款；货须已吊牌。</div><div class="cite">2023 VSM §5.6 p.49–50</div></td>
+      <td>D01：Internal Carton Packing Problem — $275.00 + $1.00 / UNIT（§8.7 p.122）。Cross Dock 不一致还可能触发 D12 Product Substitutions, Overages or Shortages — $500.00 / PO。2019 D01 文案为 “Carton Contents Not Sorted by SKU”（费率 $275+$1/件），与 2023 文案不同，以 2023 为准。</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱（JL）；Max（ASN 与装箱一致）；PO-BOT 按 Rule 7 核 ASN 行</td>
+      <td class="note">台账 1 张 D01：MKSC26P2W6（PO 14744345，1,535 UNIT，CAD 1,810=275+1,535×1，DC 350），ISO NC/CAR 已由 Jessie Wang 结案。此后无同类票，但本对照表没有新的装箱稽核证据，故不标合规。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-packing">内箱装箱</td>
+      <td><div class="req">Cross Dock 封箱：箱盖须齐；上下箱盖都要用胶带封严；胶带不得盖住箱标或唛头；建议用防拆胶带，否则与装箱准确性有关的罚款申诉可能不被考虑。</div><div class="cite">2023 VSM §5.7 p.54</div></td>
+      <td>手册未单列封箱代码；写明不用防拆胶带时，「penalties related to packing accuracy may not be considered」。不另造罚则金额。</td>
+      <td class="st-unk">待查</td>
+      <td>工厂装箱（JL）</td>
+      <td class="note">本期间台账无单独「封箱」开单。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-asn">ASN / EDI 时效与准确性</td>
+      <td><div class="req">供应商必须做 EDI（850 PO、856 ASN、810 Invoice、997）。Mark’s：不支持 back order；1 个 PO = 1 个 ASN = 1 张发票；810 须由 850 与 856 生成，三份文件必须一致；Cross Dock 只开一张汇总发票。Mark’s 不允许无 EDI 文件走货（无集成 EDI 时可用 SPS Web Forms）。856 用于在货到前电子告知装载内容。</div><div class="cite">2023 VSM §3.6–3.10 p.31–35；2017 EDI Handbook 亦写 1 PO = 1 ASN = 1 Invoice</div></td>
+      <td>E08 Manual ASN Creation — $375.00 / ASN；E09 EDI Workflow Correction - ASN — $250 / Occurrence；E14 EDI ASN - Business Process Violation — $250 / Occurrence；E03/E04/E05 无效 PO/供应商/店号 — 各 $250 / Occurrence（§8.7 p.122）。2019 另有 D06 ASN and Carton Counts do not match $375/SHIPMENT、D26 ASN Header &amp; Detail Carton Count $250/PO、E11 EDI Carton Marking or MH10 Does Not Match ASN（2019 p.193 该行金额在抽出文本中缺失，不臆造）。</td>
+      <td class="st-unk">待查</td>
+      <td>Max（ASN 准备与提交，Boss 11/14）；PO-BOT 提交前按 Rule 7 跑 asn_check.py</td>
+      <td class="note">本期间台账无 E08/E09/E14 等 EDI 罚单。Rule 7 因 ASN 与 PO 数量不一致而建立，但该事件本身不在本 Chargeback 台账。有无系统性 ASN 准确，不能仅因「未开单」定为合规。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-asn">ASN / EDI 时效与准确性</td>
+      <td><div class="req">ASN 发送时点（以 2023 为准，手册内部有冲突，见备注）：§6.14 写 ASN Transmission Date 为预订 Ready-to-Ship 日期前 24–48 小时，以便拒收 ASN 在到货前改完；可早发但数据须与实物一致，且「意图不是为等 ASN 加载而延迟订舱」。同节图示（p.89）写 “ASN must be 48hrs in advance of ship date”。货到 DC 时若因供应商错误导致 ASN 未到位或被拒，手册写 Non Compliance charges may apply（§6.14 p.87）。直营店（DTS）ASN 应在 PO due date 前 48 小时提供（§3.4 p.30）。</div><div class="cite">2023 VSM §6.14 p.87–89；§3.4 p.30；§3.8 p.33</div></td>
+      <td>未单列「迟到 ASN」代码；§6.14 写到货时 ASN 数据不可用可产生 non-compliance charges。可能落入 E09 / E14（$250/次）等，不以未写明的金额臆造。</td>
+      <td class="st-unk">待查</td>
+      <td>Max（ASN）</td>
+      <td class="note">冲突须照录、不作裁决：(1) §3.8 p.33：「The 856 ASN must be received and loaded into our order processor before the shipment can be booked for pickup」；(2) §6.14 p.87：「Bookings should be submitted before the ASN is sent」。(3) 2017 EDI Handbook（较旧）写：ASN 最迟须在 Due Date 前一天发出，且 “ASN must be sent to Mark’s BEFORE the pick-up request can be confirmed”；并写 Mark’s 每天处理 ASN 三次，处理后约 2 小时传到 VMS 才能订舱。以 2023 VSM 为现行文本，2017 仅作对照。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-asn">ASN / EDI 时效与准确性</td>
+      <td><div class="req">收到 PO 后 72 小时内，如无法满足 PO 要求，须联系 Mark’s POD（FGL 则 SBU）申请修改；超 72 小时未提出即视为接受该 PO 条款与数量。此后凡有改单，以最新一版 PO 为准。供应商 EDI 系统变更须立即通知 edi@marks.com / etsupport@fglsports.com，必要时须与 SPS 重新认证。</div><div class="cite">2023 VSM §3.11–3.13 p.35–36</div></td>
+      <td>2023 §8.7 未单列「未在 72 小时内改单」代码，不臆造罚则。</td>
+      <td class="st-unk">待查</td>
+      <td>Max</td>
+      <td class="note">无台账证据。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-window">交期 / 出货窗口</td>
+      <td><div class="req">Mark’s Due Date = 货物须在供应商处备妥、供指定承运人按该供应商配送渠道提货的日期（§3.5 p.30）。超过 Due Date 即视为迟到，即使使用下述窗口（§6.14 p.87）。可在不改 PO 的情况下：提前窗口，p.87 一处写最多提前 2 天，同页又写默认 3 天提前窗口，p.89 图示写最多提前 3 天；迟到窗口：Due Date 后最多 5 天仍可订舱、不必改 PO，但 Mark’s 仍视为迟到。周末/假日不可作提货请求日。</div><div class="cite">2023 VSM §3.5 p.30；§6.14 p.87–89</div></td>
+      <td>T12：Late Booking/Shipment in VMS — $250 / Occurrence（按 PO）（§8.7 p.123）。另 §5.20 Late Shipping（p.75 原文）：“If on-time fill rates (service level) in a given month falls below 97% a potential penalty of 2% the quoted first cost of undelivered/late delivered units may be issues.”（手册原文为 issues，未改正。）该 2% 与 T12 是不同条目。</td>
+      <td class="st-unk">待查</td>
+      <td>Max；工厂交期</td>
+      <td class="note">本期间台账无 T12、亦无 §5.20 的 97%/2% 开单。p.87 对提前窗口「2 天」与「3 天」写法不一致，对照表照录，不自行取舍。KPR 内部交期口径仍按 Rule 8：只按交货期（Due Date）判断，取消日不是缓冲。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-routing">订舱 / 走货</td>
+      <td><div class="req">所有 Mark’s PO 须在 Century VMS 订舱。发 DC：提货请求须在 Ready-to-Ship 日期前 7 个日历日提交（不论是否落在提前/迟到窗口内）；订舱须填件数、箱数、托数；准时订舱 = 至少早于 PO 请求发货日 7 天。DTS：也须在 VMS 订舱，但不必提前 7 天；可早订，最迟须在发货当日；VMS 不向 Purolator 发送提货指令，须自行联系 Purolator。DTS 在 VMS 订舱前发货：NASN。</div><div class="cite">2023 VSM §6.13–6.14 p.86–90；§3.4 p.30</div></td>
+      <td>T12 Late Booking/Shipment in VMS — $250 / PO；T13 Purchase Order delivered without booking — $600 / Shipment；NASN DTS PO shipped before VMS booking — $15 / PO（§8.7 p.123）</td>
+      <td class="st-unk">待查</td>
+      <td>Max / 船务（VMS 订舱）</td>
+      <td class="note">本期间台账无 T12/T13/NASN。VMS：https://www.centuryvms.com。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-routing">订舱 / 走货</td>
+      <td><div class="req">须使用手册路由指定承运人；货不得发到错误地点。东岸供应商发往西区时，运单地址须用 Mark’s 350 c/o FastFrate（ON/大西洋：Woodbridge；QC：Lachine），不得写 Calgary DC 实际地址，否则额外运费转嫁供应商。BOL 须列全部 PO 号、分 PO 箱数与托数、VMS Booking number；不得填写申报价值（declared value）；VMS Report 不能代替 BOL。DTS 的 Purolator 运单须为系统生成（手写运单不可）、每箱 PIN、PO 写入 Cost Centre/Sender Reference、多箱并成一票、优先 Ground、不选 9:00/10:30、不填申报价值。未按店址清单更新导致送错将产生供应商罚款。</div><div class="cite">2023 VSM §6.15 p.92–94；§6.14 p.90</div></td>
+      <td>T11 BOL/Waybill Discrepancies or Incorrect info — $600 / Occurrence（PO）；TR9 Use of Unauthorized Carrier — $375.00 / PO；TRN Shipment sent to wrong location — $375.00 / PO；TR6 Transportation Accessorial charges — $375.00 / PO；TR7 Shipped collect instead of prepaid as per our policy agreement — $375.00 / PO；TR8 More than one bill of lading used for the same date — $375.00 / PO；TR1 无预约发运 $600/Shipment；TR2 错过预约 $600/Shipment（§8.7 p.123）。手册还写：因未遵守上述走货指示而产生、并由 Mark’s 承担的额外罚款，将转嫁供应商（p.94），无另行金额则不臆造。</td>
+      <td class="st-unk">待查</td>
+      <td>Max / 船务</td>
+      <td class="note">本期间台账无运输类（T/TR）开单。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-invoice">发票</td>
+      <td><div class="req">货物发票原则上走 EDI；一个 PO 只接受一张发票（含 Cross Dock 汇总开一张；Bulk / DTS 同样一 PO 一票）。发票不得出现附加费（accessorial、运费等）。Mark’s 用三单匹配（货号、PO 成本、收货数量 vs 发票），任一不符将不能按时付款。特殊情况需手工录入 EDI 发票时，可能产生合规罚款。手工发票须含：Bill To（Mark’s Merchandise Payables）、Ship To 与 DC/店号、发票日与发货日、PO、SKU 级描述与数量、单价与总额、分列 GST/HST/QST。</div><div class="cite">2023 VSM §7.13 p.113；发票与 850/856 须一致见 §3.8 p.33</div></td>
+      <td>E12 Manual Invoice Entry: Missing EDI Invoice — $250 / Occurrence；E06 Invoice Net Amounts — $250 / Occurrence；E10 EDI Workflow Correction - Invoice — $250 / Occurrence；E19 Invalid Tax Code — $250 / Occurrence；E20 Non-Consolidated Invoice Errors — $250 / Occurrence（§8.7 p.122）。另 AP1 无效 PO 号、AP2 无按供应商款式的总金额与件数、AP3 发票与 PO 差异（短缺或价格）、AP5 货物发票上加运费 — 各 $25 / PO（§8.7 p.123）。§7.13 正文亦写：Manual entry of any EDI invoices for special circumstances may have a corresponding vendor compliance penalty of $250 per invoice（与 E12 一致）。</td>
+      <td class="st-unk">待查</td>
+      <td>财务；Max（与 ASN/PO 一致）</td>
+      <td class="note">本期间台账无发票/AP/E06–E20 开单。未核付款中是否已扣历史罚单（COS 交办时亦注明未核）。</td>
+    </tr>
+    <tr>
+      <td class="cat cat-invoice">发票 / 罚单程序</td>
+      <td><div class="req">发票不符合 Mark’s 要求可能被罚款。电子 Vendor Compliance Charge Notice 每周发给供应商，借记于次周从银行信息扣款。罚单须在开立后 30 天内提出异议，逾期可能不再审查并视为结案。索取已发送罚单的第二份副本可能产生二次费用。</div><div class="cite">2023 VSM §7.15–7.16 p.114；§8.5–8.8 p.119–124</div></td>
+      <td>AP4 Requesting copies of chargeback claims — $25 / PO；DF1 Closed Chargeback Research Penalty — $50.00 / CMVC（§8.7 p.123）。§8.5 亦写索取第二份已发送罚单「may incur a second chargeback fee as noted at the end of this chapter」。</td>
+      <td class="st-unk">待查（程序项）</td>
+      <td>Max / Boss 决定申诉或接受并自行提交；PO-BOT 只起草、不对 Mark’s 发送（Rule 10）</td>
+      <td class="note">现行开放单 MKSC26P11W47 申诉截止 2026-12-27（通知日 2026-11-27 起约 30 天，与手册 30 天窗口一致）。旧单是否已在付款中扣款，本对照表未核。</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="ledger">台账摘要</h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>CMDOC#</th><th>PO</th><th>开立日</th><th>违规项</th><th>箱数/件数</th>
+          <th>金额(CAD)</th><th>申诉截止</th><th>根因</th><th>决定</th><th>状态</th><th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class=''><td>MKSC25P3W11</td><td>14615899</td><td>2025-03-14</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect</td><td>232 CARTON</td><td class='num'>1667</td><td>2025-04-13</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；评估额 1667（=275+232×6）</td></tr><tr class=''><td>MKSC25P3W12</td><td>14625889</td><td>2025-03-21</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect</td><td>55 CARTON</td><td class='num'>605</td><td>2025-04-20</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；605=275+55×6</td></tr><tr class='waived'><td>MKSC25P4W15</td><td>14662555</td><td>2025-04-11</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect</td><td>355 CARTON</td><td class='num'>0</td><td>2025-05-11</td><td>待查</td><td>Mark&#x27;s 已豁免 (Waived)</td><td>结案</td><td>DC 155；评估额 2405=275+355×6；实开 $0</td></tr><tr class=''><td>MKSC25P9W36</td><td>14686936</td><td>2025-09-05</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect</td><td>1 CARTON</td><td class='num'>281</td><td>2025-10-05</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；281=275+1×6</td></tr><tr class=''><td>MKSC26P2W6</td><td>14744345</td><td>2026-02-13</td><td>Internal Carton Packing Problem</td><td>1535 UNIT</td><td class='num'>1810</td><td>2026-03-15</td><td>待查</td><td>ISO NC/CAR 已结案（Jessie Wang）</td><td>结案</td><td>DC 350；1810=275+1535×1</td></tr><tr class=''><td>MKSC26P2W8</td><td>14744344</td><td>2026-02-27</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect Placement</td><td>475 CARTON</td><td class='num'>3125</td><td>2026-03-29</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；3125=275+475×6</td></tr><tr class=''><td>MKSC26P9W37</td><td>14850826</td><td>2026-09-18</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect Placement</td><td>23 CARTON</td><td class='num'>413</td><td>2026-10-18</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；ASN 47291601；413=275+23×6</td></tr><tr class=''><td>MKSC26P9W37</td><td>14850824</td><td>2026-09-18</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect Placement</td><td>482 CARTON</td><td class='num'>3167</td><td>2026-10-18</td><td>Mark&#x27;s 罚单表写: MH-10 条码压缩/无法扫描；我方原因待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；ASN 47322808；Form 435580；3167=275+482×6</td></tr><tr class=''><td>MKSC26P9W38</td><td>14850825</td><td>2026-09-25</td><td>External Carton Problem - Damage, Incorrect/missing Markings</td><td>85 CARTON</td><td class='num'>510</td><td>2026-10-25</td><td>Mark&#x27;s 罚单表写: MH-10 条码压缩/无法扫描；我方原因待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；按 D03 $6/箱；Form 435586 实写非扫描</td></tr><tr class=''><td>MKSC26P10W40</td><td>14899174</td><td>2026-10-09</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect Placement</td><td>145 CARTON</td><td class='num'>1145</td><td>2026-11-08</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；ASN 48415426；1145=275+145×6</td></tr><tr class=''><td>MKSC26P10W40</td><td>14911565</td><td>2026-10-09</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect Placement</td><td>31 CARTON</td><td class='num'>461</td><td>2026-11-08</td><td>待查</td><td>待查（未见申诉/接受记录）</td><td>已过申诉期</td><td>DC 155；ASN 48420146；461=275+31×6</td></tr><tr class='open'><td>MKSC26P11W47</td><td>14925449</td><td>2026-11-27</td><td>MH-10/UCC128 Carton label Missing, Damaged, Errors, Incorrect</td><td>104 CARTON</td><td class='num'>899</td><td>2026-12-27</td><td>待查（已问 Max：发现的问题/谁打印）</td><td>待 Boss/Max 决定申诉或接受</td><td>开放；12/20 群内提醒</td><td>DC 155；Dakota 520 双，10/21 出货；899=275+104×6</td></tr>
+        <tr><td colspan="5"><strong>已开合计</strong></td><td class="num"><strong>14083</strong></td><td colspan="5">D02 11,763 + D01 1,810 + D03 510</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="sources">资料来源与可读性</h2>
+  <div class="sources">
+    <ul>
+      <li><strong>Vendor Handbook 2023 FGL MARKS VSM 1.0.pdf</strong>（主手册，最新）— 自 Boss 个人 OneDrive <code>/00000/</code> 下载至 <code>/workspace/marks_vst/manuals/</code>。pdftotext 可读（161 页）。p.67 Option 2 数位表为图，已用原页图补读。部分样张无文字。</li>
+      <li><strong>2019 VSM Version 1.0 .pdf</strong> — 自 <code>/CT_CF 工作/CTC Vendor information/</code> 下载。pdftotext 可读（241 页）。MH-10 在 2019 拆为 D15–D20，2023 合并为 D02。个别 2019 罚则行金额在抽出文本中缺失（如 E11），不臆造。</li>
+      <li><strong>Mark’s 2017 EDI Trading Partner Handbook 1.2.pdf</strong> — 同上目录下载。pdftotext 可读（54 页）。较旧；ASN 时点与订舱先后与 2023 不完全一致，已在表内对照列出。</li>
+      <li><strong>ledger.csv</strong>、<strong>Marks_Violation_Tickets.xlsx</strong>、<strong>pdfs/txt/</strong>、<strong>Gerri-Lynn_draft_20261016.md</strong> — 可读。</li>
+      <li><strong>未用上：</strong>Gerri-Lynn 2026-10-06 的 label specs 只在 exmail 看过、未存档，本表未引用其条文。Codex 未做过此事。</li>
+      <li>三份手册本次<strong>均可阅读</strong>。没有无法读取的指定手册。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>PO-BOT 内部对照表，2026-11-29。申诉信只起草，由 Boss 或 Max 决定并提交；PO-BOT 不对 Mark’s 发送任何东西。本页为独立静态页，无外部脚本、无客户货价。</p>
+  </footer>
+</main>
+</body>
+</html>
