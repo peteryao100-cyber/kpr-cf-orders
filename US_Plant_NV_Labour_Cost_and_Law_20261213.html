@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美国射出厂：NV 用工法规与真实人工成本</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:#f4f6fa;color:#1d2433;font-size:14px;line-height:1.32}
+.wrap{max-width:1400px;margin:0 auto;padding:16px 18px}
+h1{margin:0;font-size:24px}
+.sub{color:#3d4657;font-size:15px;margin:3px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 10px;font-size:13px;color:#5b6475}
+.lg{display:inline-flex;align-items:center;gap:5px;color:#1d2433;font-weight:600}
+.d{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;margin-top:4px}
+.lg .d{margin-top:0}
+.d.ok{background:#30a46c}.d.eq{background:#a0a8b8}.d.no{background:#e5484d}.d.na{background:#fff;border:1.5px solid #a0a8b8}
+.verdict{background:#fff;border-left:5px solid #30a46c;border-radius:8px;padding:6px 10px;margin:0 0 10px;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tbl{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+.th,.tr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1.25fr);gap:0 10px;align-items:start}
+.th{background:#1f3864;color:#fff;font-weight:700;font-size:13px;padding:5px 10px}
+.tr{padding:3px 10px;border-top:1px solid #eef0f4}
+.tr:nth-child(even){background:#fafbfd}
+.fac{display:flex;gap:7px;align-items:flex-start}
+.fac b{font-weight:700}
+.fac i{display:inline;margin-left:4px}.c i{font-style:normal;font-weight:400;color:#5b6475;font-size:12.5px;display:block}
+.imp{display:inline-block;text-align:center;font-weight:700;font-size:12.5px;border-radius:6px;padding:0 4px}
+.imp.h{background:#1f3864;color:#fff}.imp.m{background:#dbe3f5;color:#1f3864}.imp.l{background:#eef0f4;color:#5b6475}
+.c{font-size:13.5px}
+.c b{font-weight:700}
+.lbl{display:none;font-size:11px;color:#8a93a6;font-weight:600}
+.two{margin-top:10px;display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+.panel{background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:4px solid #f5a524}
+.panel.need{border-top-color:#5b6cff}
+.panel h2{margin:0 0 4px;font-size:16px}
+.cost{width:100%;border-collapse:collapse;font-size:13px}
+.cost th,.cost td{padding:2px 6px;text-align:right;border-bottom:1px solid #eef0f4}
+.cost th:first-child,.cost td:first-child{text-align:left}
+.cost th{color:#5b6475;font-weight:600;font-size:12px}
+.cost tr.tot td{font-weight:700;background:#eef9f2;border-top:2px solid #30a46c}
+.cost td.pos{color:#18794e}.cost td.neg{color:#c62a2f}
+.fm{margin-top:4px;font-size:11.5px;color:#6b7385;line-height:1.35}
+ol.need{margin:0;padding-left:20px;font-size:13.5px}
+ol.need li{padding:1px 0}
+ol.need i{font-style:normal;color:#5b6475;font-size:12.5px}
+.panel.own{margin-top:10px;border-top-color:#8e6cf0}
+.og{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.og div{background:#faf8ff;border:1px solid #ddd3fb;border-radius:8px;padding:5px 8px;font-size:12.5px}
+.og b{display:block;font-size:13.5px}
+.og i{font-style:normal;color:#5b6475;display:block}
+.src{margin-top:8px;font-size:11.5px;color:#6b7385}
+@media (max-width:1100px){.two{grid-template-columns:1fr}.og{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:680px){
+ .wrap{padding:10px}h1{font-size:20px}
+ .th{display:none}
+ .tr{grid-template-columns:1fr 1fr;gap:3px 10px;padding:6px 10px}
+ .fac{grid-column:1 / -1}
+ .lbl{display:block}
+ .cost{font-size:12.5px}
+ .og{grid-template-columns:1fr}
+}
+
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.card{background:#fff;border-radius:10px;padding:7px 11px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:4px solid #1f3864;min-width:0}
+.card h2{margin:0 0 3px;font-size:15px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;padding:2px 0;border-top:1px solid #f0f2f6}
+.card li:first-child{border-top:0}
+.card li i{font-style:normal;color:#5b6475;font-size:12.5px}
+.card .s{font-size:11.5px;color:#6b7385;margin-top:3px;overflow-wrap:anywhere}
+.card .s a,.src a{color:#3e63dd}
+.d.amb{background:#f5a524}
+ol.key{margin:0;padding-left:20px}
+ol.key li{padding:1px 0}
+.tw{overflow-x:auto}.two>*{min-width:0}
+.cost td,.cost th{white-space:nowrap}
+.cost td.w{white-space:normal;text-align:left;min-width:120px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}.cost{font-size:12px}.cost th{white-space:normal}.cost td.w{min-width:90px}.c9 th:nth-child(4),.c9 td:nth-child(4),.c9 th:nth-child(6),.c9 td:nth-child(6),.c9 th:nth-child(8),.c9 td:nth-child(8){display:none}.cost td,.cost th{padding:2px 4px}}
+</style>
+</head><body><div class="wrap">
+<h1>美国射出厂（Henderson NV）：用工法规与真实人工成本</h1>
+<div class="sub">结论：13 人规模下，法律强制的只有最低工资、加班、休息、几项小额假期和工资税，雇主税费约占工资 11–12%（另加工伤，费率缺）。直聘时薪定在 $18.00 以上可避开 NV 日加班。按 $20.50 派遣全包价算，平衡点约在直聘时薪 $18.31（推算值）。</div>
+<div class="legend"><span class="lg"><span class="d no"></span>必须遵守 / 有成本</span><span class="lg"><span class="d amb"></span>要注意 / 看决定</span><span class="lg"><span class="d ok"></span>宽松 / 目前不适用</span><span class="lg"><span class="d na"></span>缺 / 无法核实</span><span>｜ 资料截至 2026-12-13；金额为美元</span></div>
+<div class="verdict"><b>重点结论</b><ol class="key">
+<li><b>$18.00 是关键门槛：</b>时薪低于 $18 的人每天超过 8 小时就要付 1.5 倍（NV 特有）；定在 $18 以上或签书面 4×10，日加班风险就没有了。</li>
+<li><b>雇主税费约为工资的 11.9%</b>：社保 6.2% + Medicare 1.45% + NV 失业 3.0% + MBT 1.17% + FUTA $42/人，另加工伤保险（缺）。$20 时薪的人一年雇主成本 $46,559，等于每小时 $22.38（推算值）。</li>
+<li><b>派遣 $20.50 不一定贵：</b>直聘时薪超过 $18.31 就比派遣贵（工伤每 $100 $2 时平衡点降到约 $17.99，推算值）。真正省多少，要先拿到派遣工现在拿到手的时薪（缺）。</li>
+<li><b>50 人以下，很多义务都不适用：</b>NV 带薪假、FMLA、ACA 医保强制都不适用；年假、节假日、病假、夜班津贴法律都不强制。15 人起反歧视法全面适用，我们已接近。</li>
+<li><b>工会：</b>13 人也能组工会（30% 签名 → 投票过半）。NV 是工作权州；主管要培训，不得威胁或许诺好处，否则有被直接命令谈判（Cemex）的风险。</li>
+<li><b>安全义务已经适用（&gt;10 人）：</b>书面安全计划、热疾病危害分析、射出机上锁挂牌、PU 化学品危害沟通。</li>
+<li><b>转正前必须先办：</b>雇主法人与 EIN、DETR 失业保险账号、MBT 账号、工伤保单、I-9、20 天内新员工申报、告示、发薪日。</li>
+</ol></div>
+<div class="grid"><div class="card"><h2>1. 最低工资</h2><ul><li><span class="d ok"></span><div><b>NV $12.00/小时</b>，全体员工，2024-07-01 起 <i>不随通胀调；2027 无排定调升</i></div></li><li><span class="d ok"></span><div>联邦 $7.25（2009 起），按较高的 NV</div></li><li><span class="d ok"></span><div>Clark County / Henderson 无地方最低工资 <i>二手来源，未见地方条例</i></div></li><li><span class="d na"></span><div>NRS 608.250 有 2028-01-01 新版本 <i>据二手来源金额不变，官方全文未读到</i></div></li></ul><div class="s">来源：<a href="https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/Frequently%20asked%20questions%205.2025.pdf" target="_blank" rel="noopener">NV 劳工局 FAQ 2025-05</a> · <a href="https://nevada.public.law/statutes/nrs_608.250" target="_blank" rel="noopener">NRS 608.250</a> · <a href="https://interobservers.com/desk/states/nevada/minimum-wage-2027/" target="_blank" rel="noopener">interobservers 2026-10</a></div></div><div class="card"><h2>2. 加班与工时</h2><ul><li><span class="d no"></span><div><b>NV 日加班：</b>时薪 <b>&lt;$18.00</b> 者一天超过 8 小时付 1.5 倍 <i>≥$18 只看每周 40 小时</i></div></li><li><span class="d amb"></span><div>书面同意的固定 4×10 可免日加班 <i>要每人签字</i></div></li><li><span class="d no"></span><div>联邦：每周超过 40 小时付 1.5 倍</div></li><li><span class="d amb"></span><div>主管按时薪付就要付加班；改年薪 ≥$35,568 且符合主管职务才可豁免 <i>2024 新门槛已撤销</i></div></li><li><span class="d no"></span><div>用餐：连续 8 小时给 30 分钟；休息：每 4 小时 10 分钟带薪</div></li><li><span class="d ok"></span><div>夜班、轮班津贴：法律不强制</div></li><li><span class="d amb"></span><div>待命须留厂或受限制的算工时；不能带回家的 PPE，穿脱时间要付薪 <i>SB 8，至 2029-10-31</i></div></li></ul><div class="s">来源：<a href="https://www.leg.state.nv.us/nrs/nrs-608.html" target="_blank" rel="noopener">NRS 608.018/.019</a> · <a href="https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/Frequently%20asked%20questions%205.2025.pdf" target="_blank" rel="noopener">劳工局 FAQ</a> · <a href="https://www.leg.state.nv.us/Session/36th2025Special/Bills/SB/SB8_EN.pdf" target="_blank" rel="noopener">SB 8 (2025)</a> · <a href="https://www.legal500.com/intelligence/united-states/employment-and-hr/us-department-of-labor-restores-pre-2024-overtime-salary-thresholds" target="_blank" rel="noopener">DOL 门槛恢复</a> · <a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-B/part-785" target="_blank" rel="noopener">29 CFR 785</a></div></div><div class="card"><h2>3. 带薪假与假期</h2><ul><li><span class="d ok"></span><div><b>NV 带薪假（NRS 608.0197）只管 50 人以上</b>，我们约 13 人不适用 <i>每小时累积 0.01923h ≈ 40h/年；新雇主头 2 年免</i></div></li><li><span class="d ok"></span><div>年假、节假日、病假：法律都不强制 <i>给不给是公司政策</i></div></li><li><span class="d na"></span><div>「2023 年丧假新规」：查不到，无法核实</div></li><li><span class="d ok"></span><div>FMLA 12 周：50 人以上才适用</div></li><li><span class="d no"></span><div>家暴/性侵假：满 90 天可请 160 小时/12 个月，不分规模 <i>带薪部分 缺</i></div></li><li><span class="d no"></span><div>离职结算：解雇当场付清；辞职下个发薪日或 7 天内（取早者） <i>年假是否结清按公司政策</i></div></li></ul><div class="s">来源：<a href="https://nevada.public.law/statutes/nrs_608.0197" target="_blank" rel="noopener">NRS 608.0197</a> · <a href="https://nevada.public.law/statutes/nrs_608.0198" target="_blank" rel="noopener">.0198</a> · <a href="https://nevada.public.law/statutes/nrs_608.020" target="_blank" rel="noopener">.020</a> · <a href="https://nevada.public.law/statutes/nrs_608.030" target="_blank" rel="noopener">.030</a> · <a href="https://www.dol.gov/agencies/whd/fmla" target="_blank" rel="noopener">DOL FMLA</a> · <a href="https://www.findlaw.com/state/nevada-law/nevada-legal-holidays-laws.html" target="_blank" rel="noopener">FindLaw 节假日</a></div></div><div class="card"><h2>4. 工会</h2><ul><li><span class="d amb"></span><div>13 人也可组工会：30% 员工签名即可向 NLRB 申请，投票过半数成立</div></li><li><span class="d no"></span><div>Cemex（2023）：雇主选举期间违法，可被直接命令谈判 <i>6 巡回法院 2026-03 否定；管 NV 的 9 巡回 2026-04 维持该案；最高法院 2026-10 不审</i></div></li><li><span class="d no"></span><div>主管不得威胁、盘问、许诺好处、监视；可讲事实、意见、例子 <i>实务口诀，不是法条</i></div></li><li><span class="d ok"></span><div>NV 是工作权州：不得强制入会或缴会费（NRS 613.250）</div></li><li><span class="d amb"></span><div>NV 工会会员率 13.0%（全美 10.0%）；主力在酒店业（Culinary 226 约 6 万人） <i>制造业工会活动 缺</i></div></li></ul><div class="s">来源：<a href="https://www.nlrb.gov/about-nlrb/what-we-do/conduct-elections" target="_blank" rel="noopener">NLRB</a> · <a href="https://www.butzel.com/alert-sixth-circuit-rejects-nlrbs-cemex-bargaining-order-framework" target="_blank" rel="noopener">6th Cir.</a> · <a href="https://www.legal500.com/intelligence/united-states/employment-and-hr/ninth-circuit-affirms-bargaining-order-in-cemex-without-opining-on-nlrb%E2%80%99s-cemex-framework" target="_blank" rel="noopener">9th Cir.</a> · <a href="https://news.bloomberglaw.com/daily-labor-report/justices-skip-review-of-cemex-challenge-to-nlrb-bargaining-order" target="_blank" rel="noopener">Bloomberg Law</a> · <a href="https://nevada.public.law/statutes/nrs_613.250" target="_blank" rel="noopener">NRS 613.250</a> · <a href="https://www.bls.gov/regions/west/news-release/unionmembership_nevada.htm" target="_blank" rel="noopener">BLS 2026-03</a></div></div><div class="card"><h2>5. 雇主工资税（2026）</h2><ul><li><span class="d no"></span><div>社保 6.2%（上限 $184,500）+ Medicare 1.45%</div></li><li><span class="d no"></span><div>FUTA 0.6% × 前 $7,000 = 每人 $42/年 <i>NV 非 2025 扣减州；2026 名单 缺</i></div></li><li><span class="d no"></span><div>NV 失业保险 <b>2.95%</b> + CEP 0.05%，上限 $43,700 <i>2027 上限 $45,400</i></div></li><li><span class="d no"></span><div>NV MBT 1.17%，每季工资超过 $50,000 的部分</div></li><li><span class="d ok"></span><div>NV 无州所得税，不用州预扣</div></li><li><span class="d na"></span><div>工伤保险必须买，费率 缺 <i>NCCI 2660 鞋靴；2026-03 起平均 +21.6%；10-01 起计费上限升至约 $98k/人</i></div></li></ul><div class="s">来源：<a href="https://www.ssa.gov/faqs/en/questions/KA-02387.html" target="_blank" rel="noopener">SSA</a> · <a href="https://www.federalregister.gov/documents/2026/01/12/2026-00342/notice-of-the-federal-unemployment-tax-act-futa-credit-reductions-applicable-for-2025" target="_blank" rel="noopener">Federal Register</a> · <a href="https://detr.nv.gov/Page/UI_Information_for_Employers" target="_blank" rel="noopener">DETR</a> · <a href="https://detr.nv.gov/Page/UI_Tax" target="_blank" rel="noopener">DETR 2027</a> · <a href="https://tax.nv.gov/faqs/modified-business-tax-faqs/" target="_blank" rel="noopener">NV Taxation</a> · <a href="https://doi.nv.gov/uploadedFiles/doinvgov/_public-documents/Insurers/NV_3-1-2026_Approval_Circular.pdf" target="_blank" rel="noopener">NCCI 通告</a> · <a href="https://swartsmanning.com/nevada-workers-compensation-update-impact-of-sb-317-and-march-1st-rate-changes/" target="_blank" rel="noopener">SB 317</a></div></div><div class="card"><h2>6. 医保（ACA）</h2><ul><li><span class="d ok"></span><div>全职（含等量）平均 50 人以上才强制，我们不适用、无罚款</div></li><li><span class="d amb"></span><div>2026 可负担性比例 9.96%（只对大雇主有意义）</div></li><li><span class="d na"></span><div>NV 小企业团体医保保费 缺 <i>给医保有助招人，要经纪报价</i></div></li></ul><div class="s">来源：<a href="https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions" target="_blank" rel="noopener">IRS</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-25.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-25</a></div></div><div class="card"><h2>7. 直聘必办</h2><ul><li><span class="d no"></span><div>每人 I-9（3 个工作日内）；E-Verify 在 NV 私企自愿</div></li><li><span class="d no"></span><div>20 天内向 DETR 申报新员工</div></li><li><span class="d no"></span><div>至少每半月发薪；张贴发薪日、地点和各类法定告示</div></li><li><span class="d no"></span><div>DETR 失业保险账号、MBT 账号、工伤保单要在第一位员工上班前办好</div></li></ul><div class="s">来源：<a href="https://www.uscis.gov/i-9-central" target="_blank" rel="noopener">USCIS</a> · <a href="https://detr.nv.gov/Page/New_Hire_Reporting_Info" target="_blank" rel="noopener">DETR 新员工</a> · <a href="https://nevada.public.law/statutes/nrs_608.060" target="_blank" rel="noopener">NRS 608.060</a> · <a href="https://labor.nv.gov/Employer/Employer_Posters/" target="_blank" rel="noopener">劳工局告示页</a></div></div><div class="card"><h2>8. 安全（NV OSHA）</h2><ul><li><span class="d no"></span><div>超过 10 人：书面安全计划；热疾病工作危害分析 <i>R131-24，2025-04-29 起执法</i></div></li><li><span class="d no"></span><div>射出机：上锁挂牌、机械防护、培训记录</div></li><li><span class="d no"></span><div>PU/胶料：化学品危害沟通（SDS、标签、培训）</div></li></ul><div class="s">来源：<a href="https://www.4safenv.state.nv.us/news/guidance-on-nevada-heat-illness-regulation-finalized-r131-24ap/" target="_blank" rel="noopener">NV OSHA 热疾病指引</a> · <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147" target="_blank" rel="noopener">1910.147</a> · <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200" target="_blank" rel="noopener">1910.1200</a></div></div><div class="card"><h2>9. 用人风险</h2><ul><li><span class="d amb"></span><div>反歧视：15 人起适用（NV 与联邦），我们 13 人已接近</div></li><li><span class="d ok"></span><div>NV 默认随意雇用，但不得歧视或报复</div></li><li><span class="d no"></span><div>时薪工不得签竞业限制（NRS 613.195，2021 AB 47） <i>「AB 218」查不到</i></div></li><li><span class="d amb"></span><div>用派遣时，我们现场直接指挥，可能被认定为联合雇主 <i>NLRB 2026-02-26 恢复 2020 标准</i></div></li></ul><div class="s">来源：<a href="https://nevada.public.law/statutes/nrs_613.310" target="_blank" rel="noopener">NRS 613.310</a> · <a href="https://nevada.public.law/statutes/nrs_613.195" target="_blank" rel="noopener">NRS 613.195</a> · <a href="https://www.fisherphillips.com/en/insights/insights/nevada-bans-noncompetition-agreements-for-hourly-workers" target="_blank" rel="noopener">Fisher Phillips</a> · <a href="https://www.legal500.com/intelligence/united-states/employment-and-hr/nlrb-restores-2020-joint-employer-standard" target="_blank" rel="noopener">联合雇主</a></div></div></div>
+<div class="two">
+<div class="panel"><h2>算例：每人每年雇主成本（2,080 小时；推算值）</h2>
+<div class="tw"><table class="cost c9"><tr><th>情景</th><th>毛工资</th><th>SS+Medicare</th><th>FUTA</th><th>NV 失业+CEP</th><th>MBT</th><th>雇主税费</th><th>负担率</th><th>每小时总成本</th></tr>
+<tr><td class="w">$17，4×10 未签协议（每周 8h 日加班）</td><td>$38,896</td><td>$2,976</td><td>$42</td><td>$1,167</td><td>$455</td><td>$4,640</td><td>11.9%</td><td>$20.93</td></tr>
+<tr><td class="w">$17，签了 4×10 书面协议</td><td>$35,360</td><td>$2,705</td><td>$42</td><td>$1,061</td><td>$414</td><td>$4,222</td><td>11.9%</td><td>$19.03</td></tr>
+<tr><td class="w">$18（无日加班）</td><td>$37,440</td><td>$2,864</td><td>$42</td><td>$1,123</td><td>$438</td><td>$4,467</td><td>11.9%</td><td>$20.15</td></tr>
+<tr><td class="w">$20</td><td>$41,600</td><td>$3,182</td><td>$42</td><td>$1,248</td><td>$487</td><td>$4,959</td><td>11.9%</td><td>$22.38</td></tr>
+<tr><td class="w">主管 $25（时薪）</td><td>$52,000</td><td>$3,978</td><td>$42</td><td>$1,311</td><td>$608</td><td>$5,939</td><td>11.4%</td><td>$27.86</td></tr>
+<tr class="tot"><td class="w">团队：11 人×$20 + 2 主管×$25</td><td>$561,600</td><td>$42,962</td><td>$546</td><td>$16,350</td><td>$4,231</td><td>$64,089</td><td>11.4%</td><td>总 $625,689</td></tr></table></div>
+<div class="fm">未签协议的 $17 情景多付 $3,536/年日加班费。MBT：单人按边际 1.17%，团队按每季先扣 $50,000。不含工伤（缺；每 $1/百元约 +1 个百分点）、福利、薪资服务费。失业保险超过 $43,700 的部分不计税。</div></div>
+<div class="panel need"><h2>派遣 $20.50 对直聘（推算值）</h2>
+<div class="tw"><table class="cost"><tr><th>直聘时薪</th><th>直聘每小时成本</th><th>对派遣每小时</th><th>11 人一年</th></tr>
+<tr><td>$16</td><td>$17.91</td><td class="pos">省 $2.59</td><td class="pos">省 $59,227</td></tr>
+<tr><td>$17</td><td>$19.03</td><td class="pos">省 $1.47</td><td class="pos">省 $33,643</td></tr>
+<tr><td>$18</td><td>$20.15</td><td class="pos">省 $0.35</td><td class="pos">省 $8,059</td></tr>
+<tr class="tot"><td>$18.31</td><td>$20.50</td><td>平衡点</td><td>0</td></tr>
+<tr><td>$19</td><td>$21.27</td><td class="neg">多 $0.77</td><td class="neg">多 $17,526</td></tr>
+<tr><td>$20</td><td>$22.38</td><td class="neg">多 $1.88</td><td class="neg">多 $43,110</td></tr></table></div>
+<div class="fm">直聘成本 = 时薪×(1+6.2%+1.45%+2.95%+0.05%+1.17%) + $42/2,080。未计工伤、招聘、管理时间和自愿福利，所以真实平衡点更低：工伤每 $100 $2 时约 $17.99，$4 时约 $17.68（假设费率，不是报价）。派遣的隐性价值：没单可随时减人、补人快、裁员不推高我们的失业保险费率。低于 $18 时每天不要排超过 8 小时，或签书面 4×10。</div></div>
+</div>
+<div class="two">
+<div class="panel"><h2>转正前 Boss 要定 / 要办</h2><ol class="need">
+<li>雇主法人与 EIN <i>— 缺</i></li>
+<li>直聘时薪（建议 ≥$18）与排班（5×8 或签书面 4×10；要不要双班）</li>
+<li>发薪周期（每两周或每半月）；2 名主管是否改年薪 ≥$35,568 免加班</li>
+<li>福利：带薪假、节假日、医保（法律不强制，但影响招人）</li>
+<li>向派遣公司要：工人现拿到手的时薪、账单明细、转正或买断费 <i>— 缺</i></li>
+<li>向保险经纪要工伤报价（NCCI 2660）；决定用薪资服务商还是 PEO</li>
+<li>登记：DETR 失业保险、NV MBT、工伤保单；I-9、新员工申报、告示</li>
+<li>安全：书面安全计划、热疾病分析、上锁挂牌、化学品危害沟通</li>
+<li>员工手册与录用信（时薪工不放竞业条款），请 NV 劳动法律师或 KPR HR 审</li>
+</ol></div>
+<div class="panel need"><h2>缺 / 无法核实</h2><ol class="need">
+<li>工伤保险每 $100 工资费率（NCCI 2660）</li>
+<li>派遣工现拿到手的时薪与账单明细；2 名主管是否已是直聘</li>
+<li>「2023 年丧假新规」与「AB 218」：查不到</li>
+<li>家暴假 160 小时里带薪的时数；NRS 608.040 迟付罚则细节</li>
+<li>NRS 608.250 的 2028 版本全文（二手称金额不变）；SB 8 的确切生效日</li>
+<li>2026 年 FUTA 扣减州名单；2027 ACA 比例</li>
+<li>NV 有无报到工资（叫来上班又提早遣回）规定：未查到</li>
+<li>拉斯维加斯制造业工会活动；NV 小企业医保保费</li>
+</ol></div></div>
+<div class="src">性质：资料研究，不是法律意见，请 NV 劳动法律师或 KPR HR 确认。厂内背景：1 台 DESMA、单班 11 人，派遣全包 $20.50/小时（内部文件 2026-10-25）。是否 24 小时运转未知，本页不假设。完整来源与可改算式见同名 Excel。KPR 设厂 · 2026-12-13（UTC+8）</div>
+</div></body></html>
