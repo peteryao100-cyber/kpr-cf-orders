@@ -1,54 +1,38 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Noto Sans CJK TC",sans-serif;background:#f4f6fa;color:#1d2433}
-.wrap{width:100%;max-width:1600px;margin:0 auto;padding:36px 40px;box-sizing:border-box}
-h1{margin:0 0 6px;font-size:40px}.sub{color:#5b6475;font-size:20px;margin-bottom:26px}
-.cols{display:flex;gap:28px}.col{flex:1;border-radius:22px;padding:24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.07)}
-.now{border-top:10px solid #e5484d}.new{border-top:10px solid #30a46c}
-.col h2{margin:0 0 16px;font-size:30px}.now h2{color:#c62a2f}.new h2{color:#18794e}
-.box{border-radius:16px;padding:14px 16px;margin:10px 0;font-size:19px;line-height:1.45}
-.groups{background:#eef2ff;border:2px solid #9aa9ff}
-.mine{background:#fff1f1;border:3px dashed #e5484d;padding:16px}
-.mine .t{font-weight:700;color:#c62a2f;font-size:20px;margin-bottom:8px}
-.srv{background:#e9f9ef;border:3px solid #30a46c;padding:16px}.srv .t{font-weight:700;color:#18794e;font-size:20px;margin-bottom:8px}
-.me{background:#f5f0ff;border:2px solid #8e6cf0}
-.chip{display:inline-block;background:#fff;border:1.5px solid #ccd;border-radius:10px;padding:6px 10px;margin:4px 6px 4px 0;font-size:18px}
-.arrow{text-align:center;font-size:28px;color:#8a93a6;margin:2px 0}
-.bad{background:#e5484d;color:#fff;border-radius:12px;padding:12px 16px;font-size:19px;margin-top:12px}
-.good{background:#30a46c;color:#fff;border-radius:12px;padding:12px 16px;font-size:19px;margin-top:12px}
-.tag{font-size:16px;color:#5b6475}
-.foot{margin-top:24px;display:flex;gap:18px}
-.f{flex:1;background:#fff;border-radius:16px;padding:16px 18px;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
-.f b{font-size:22px;display:block;margin-bottom:4px}
-</head><body><div class="wrap">
-
-.legend{display:flex;gap:14px;align-items:center;margin:0 0 18px;font-size:17px;color:#5b6475}
-.v{display:inline-block;border-radius:999px;padding:3px 12px;font-size:17px;font-weight:700;color:#fff;white-space:nowrap}
-.v.ok{background:#30a46c}.v.part{background:#f5a524;color:#3a2a00}.v.no{background:#e5484d}.v.na{background:#8a93a6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 16px rgba(0,0,0,.07);border-top:10px solid #ccd}
-.card.ok{border-top-color:#30a46c}.card.part{border-top-color:#f5a524}.card.no{border-top-color:#e5484d}.card.na{border-top-color:#8a93a6}
-.card h2{margin:0 0 10px;font-size:26px;display:flex;justify-content:space-between;align-items:center}
-.card h2 .v{font-size:19px;padding:4px 14px}
-.li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid #eef0f4;font-size:17.5px;line-height:1.4}
-.li:first-of-type{border-top:none}
-.li .v{flex:none;font-size:14.5px;padding:2px 9px;margin-top:2px;min-width:62px;text-align:center}
-.li .tx b{color:#1d2433}.li .tx i{font-style:normal;color:#5b6475;font-size:15.5px;display:block}
-.omit{margin-top:22px;background:#eef2ff;border:3px solid #9aa9ff;border-radius:20px;padding:18px 22px}
-.omit h2{margin:0 0 12px;font-size:28px;color:#3b4cca}
-.om{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.om div{background:#fff;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.45;border:1.5px solid #ccd5ff}
-.om b{display:block;font-size:19px;margin-bottom:4px}
-.foot .f{font-size:17.5px;line-height:1.5}
-.foot .f.c1{border-top:8px solid #f5a524}.foot .f.c2{border-top:8px solid #e5484d}.foot .f.c3{border-top:8px solid #30a46c}.foot .f.c4{border-top:8px solid #5b6cff}
-.src{margin-top:14px;font-size:14.5px;color:#5b6475;line-height:1.5}
-
-@media (max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}.om{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){.foot,.legend{flex-wrap:wrap}.foot>*{flex:1 1 100%}.wrap{padding:18px 14px}.grid,.om{grid-template-columns:1fr}h1{font-size:26px}}
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allen「Why Henderson」逐条核实</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:#f4f6fa;color:#1d2433;font-size:14px;line-height:1.38}
+.wrap{max-width:1500px;margin:0 auto;padding:16px 18px}
+h1{margin:0;font-size:24px}
+.sub{color:#3d4657;font-size:15px;margin:3px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 10px;font-size:13px;color:#5b6475}
+.lg{display:inline-flex;align-items:center;gap:5px;color:#1d2433;font-weight:600}
+.d{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;margin-top:4px}
+.lg .d{margin-top:0}
+.d.ok{background:#30a46c}.d.part{background:#f5a524}.d.no{background:#e5484d}.d.na{background:#a0a8b8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fff;border-radius:10px;padding:8px 12px 6px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:5px solid #ccd}
+.card.ok{border-top-color:#30a46c}.card.part{border-top-color:#f5a524}.card.no{border-top-color:#e5484d}.card.na{border-top-color:#a0a8b8}
+.card h2{margin:0 0 2px;font-size:16px}
+.li{display:flex;gap:7px;align-items:flex-start;padding:3px 0;border-top:1px solid #f0f2f6}
+.card h2+.li{border-top:none}
+.tx{font-weight:600}.tx i{font-style:normal;font-weight:400;color:#5b6475;font-size:12.5px;display:block}
+.omit{margin-top:10px;background:#eef2ff;border:1.5px solid #b4c0ff;border-radius:10px;padding:8px 12px}
+.omit h2{margin:0 0 6px;font-size:16px;color:#3b4cca}
+.om{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.om div{background:#fff;border-radius:8px;padding:6px 9px;font-size:12.5px;border:1px solid #d5dcff}
+.om b{display:block;font-size:13.5px;margin-bottom:1px}
+.foot{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.f{background:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.f b{font-size:14px;display:block;margin-bottom:2px}
+.f.c1{border-top:4px solid #f5a524}.f.c2{border-top:4px solid #e5484d}.f.c3{border-top:4px solid #30a46c}.f.c4{border-top:4px solid #5b6cff}
+.src{margin-top:8px;font-size:11.5px;color:#6b7385}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.om{grid-template-columns:repeat(3,1fr)}.foot{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.grid,.om,.foot{grid-template-columns:1fr}.wrap{padding:10px}h1{font-size:20px}}
 </style></head><body><div class="wrap">
 <h1>Allen「Why Henderson」逐条核实</h1>
 <div class="sub">一句话：美西近港、治安好这个方向站得住；但人工、劳动法、对华友好三条与数据相反，物流差额每年只有约 $1–12 千（推算值）。</div>
-<div class="legend">24 条说法：<span class="v ok">属实</span> 7 <span class="v part">部分属实</span> 9 <span class="v no">不属实</span> 3 <span class="v na">无法核实</span> 5　｜　数据截至 2026-12-13，来源与网址见 Excel</div>
-<div class="grid"><div class="card part"><h2>① 物流<span class="v part">部分属实</span></h2><div class="li"><span class="v ok">属实</span><div class="tx">到 LA/LB 约 14 天<i>实际 11–22 天</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">到休斯敦约 30 天<i>船期表 30–49 天，中位 39 天</i></div></div><div class="li"><span class="v ok">属实</span><div class="tx">到萨凡纳约 35 天<i>实际 30–34 天</i></div></div><div class="li"><span class="v na">无法核实</span><div class="tx">LA/LB 占亚洲进口 50%+<i>代用：占 9 大港 42.7%（含所有来源地）</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">海运贵约 $1,000<i>东岸贵 $863–1,300；休斯敦无指数</i></div></div><div class="li"><span class="v ok">属实</span><div class="tx">拖车 LA→Henderson $2,500<i>公开价 $2,208–2,788</i></div></div><div class="li"><span class="v ok">属实</span><div class="tx">休斯敦拖车 $800<i>公开价 $650–775</i></div></div><div class="li"><span class="v na">无法核实</span><div class="tx">萨凡纳→纳什维尔 $4,000；1 天送达<i>缺里程出处、缺客户仓库清单</i></div></div></div><div class="card no"><h2>② 人工与劳动法<span class="v no">不属实</span></h2><div class="li"><span class="v no">不属实</span><div class="tx">LV 约 $15；休斯敦/纳什维尔 $12–13<i>按他的数 Henderson 反而最贵；BLS 生产类平均：LV $22.75 / 休斯敦 $25.52 / 纳什维尔 $25.05</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">LV 人工最低<i>生产类平均确实最低；但装配工休斯敦更低（$19.55 vs $21.22）</i></div></div><div class="li"><span class="v no">不属实</span><div class="tx">NV 劳动法最友好、三州差不多<i>最低工资 NV $12 vs TX/TN $7.25；NV 时薪低于 $18 要按日加班</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">工会都弱<i>NV 13.0% vs TX 4.9% / TN 4.8%</i></div></div><div class="li"><span class="v na">无法核实</span><div class="tx">LV 工人好排夜班<i>没有公开数据</i></div></div></div><div class="card ok"><h2>③ 客户来访<span class="v ok">属实</span></h2><div class="li"><span class="v ok">属实</span><div class="tx">直飞：休斯敦 > LV > 纳什维尔<i>直飞目的地：IAH 195（+HOU 75）/ LAS 165 / BNA 136</i></div></div><div class="li"><span class="v ok">属实</span><div class="tx">展会活动多<i>2025 年 3,850 万游客、600 万会展参会者</i></div></div><div class="li"><span class="v na">无法核实</span><div class="tx">客户会顺便来厂<i>没有数据说明我们的客户会去这些展会</i></div></div></div><div class="card part"><h2>④ 税务<span class="v part">部分属实</span></h2><div class="li"><span class="v part">部分属实</span><div class="tx">NV 免所得税<i>NV：营收超 $400 万要交 Commerce Tax 0.091%（制造业），另有工资税 1.17%</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">TX 免所得税<i>TX：无个人所得税，但有 margin tax 0.75%（营收超 $265 万）</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">TN 企业税 6.5%<i>6.5% 对，漏了净资产税 0.25%；TN 工资不征所得税</i></div></div></div><div class="card part"><h2>⑤ 对华法律<span class="v part">部分属实</span></h2><div class="li"><span class="v part">部分属实</span><div class="tx">得州立法不利华人<i>SB 17 已生效，含 1 年以上租约；针对国家/住所/控制，不是所有华人；挑战案因无诉讼资格被驳回</i></div></div><div class="li"><span class="v no">不属实</span><div class="tx">田纳西对华人友好<i>2026 年收紧：中国被列入，关联持股门槛 10%，4/21、7/1 生效</i></div></div><div class="li"><span class="v na">无法核实</span><div class="tx">内华达友好<i>未发现限制性法律，需律师确认；以上不是法律意见</i></div></div></div><div class="card part"><h2>⑥ 治安与气候<span class="v part">部分属实</span></h2><div class="li"><span class="v ok">属实</span><div class="tx">Henderson 前二安全<i>AdvisorSmith 大城市第 2；FBI 2024 暴力犯罪 272/10 万</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">休斯敦不安全；纳什维尔更好<i>休斯敦 1,148 vs 纳什维尔 1,124，几乎一样，都是 Henderson 约 4 倍</i></div></div><div class="li"><span class="v part">部分属实</span><div class="tx">LV 干燥；得州潮湿；纳什维尔适中<i>年均湿度 LV 30% / 休斯敦 75% / 纳什维尔 70%；有空调可缓解</i></div></div></div></div>
+<div class="legend">24 条说法：<span class="lg"><span class="d ok"></span>属实 7</span> <span class="lg"><span class="d part"></span>部分属实 9</span> <span class="lg"><span class="d no"></span>不属实 3</span> <span class="lg"><span class="d na"></span>无法核实 5</span>　｜　数据截至 2026-12-13，来源与网址见 Excel</div>
+<div class="grid"><div class="card part"><h2>① 物流</h2><div class="li"><span class="d ok" title="属实"></span><div class="tx">到 LA/LB 约 14 天<i>实际 11–22 天</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">到休斯敦约 30 天<i>船期表 30–49 天，中位 39 天</i></div></div><div class="li"><span class="d ok" title="属实"></span><div class="tx">到萨凡纳约 35 天<i>实际 30–34 天</i></div></div><div class="li"><span class="d na" title="无法核实"></span><div class="tx">LA/LB 占亚洲进口 50%+<i>代用：占 9 大港 42.7%（含所有来源地）</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">海运贵约 $1,000<i>东岸贵 $863–1,300；休斯敦无指数</i></div></div><div class="li"><span class="d ok" title="属实"></span><div class="tx">拖车 LA→Henderson $2,500<i>公开价 $2,208–2,788</i></div></div><div class="li"><span class="d ok" title="属实"></span><div class="tx">休斯敦拖车 $800<i>公开价 $650–775</i></div></div><div class="li"><span class="d na" title="无法核实"></span><div class="tx">萨凡纳→纳什维尔 $4,000；1 天送达<i>缺里程出处、缺客户仓库清单</i></div></div></div><div class="card no"><h2>② 人工与劳动法</h2><div class="li"><span class="d no" title="不属实"></span><div class="tx">LV 约 $15；休斯敦/纳什维尔 $12–13<i>按他的数 Henderson 反而最贵；BLS 生产类平均：LV $22.75 / 休斯敦 $25.52 / 纳什维尔 $25.05</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">LV 人工最低<i>生产类平均确实最低；但装配工休斯敦更低（$19.55 vs $21.22）</i></div></div><div class="li"><span class="d no" title="不属实"></span><div class="tx">NV 劳动法最友好、三州差不多<i>最低工资 NV $12 vs TX/TN $7.25；NV 时薪低于 $18 要按日加班</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">工会都弱<i>NV 13.0% vs TX 4.9% / TN 4.8%</i></div></div><div class="li"><span class="d na" title="无法核实"></span><div class="tx">LV 工人好排夜班<i>没有公开数据</i></div></div></div><div class="card ok"><h2>③ 客户来访</h2><div class="li"><span class="d ok" title="属实"></span><div class="tx">直飞：休斯敦 > LV > 纳什维尔<i>直飞目的地：IAH 195（+HOU 75）/ LAS 165 / BNA 136</i></div></div><div class="li"><span class="d ok" title="属实"></span><div class="tx">展会活动多<i>2025 年 3,850 万游客、600 万会展参会者</i></div></div><div class="li"><span class="d na" title="无法核实"></span><div class="tx">客户会顺便来厂<i>没有数据说明我们的客户会去这些展会</i></div></div></div><div class="card part"><h2>④ 税务</h2><div class="li"><span class="d part" title="部分属实"></span><div class="tx">NV 免所得税<i>NV：营收超 $400 万要交 Commerce Tax 0.091%（制造业），另有工资税 1.17%</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">TX 免所得税<i>TX：无个人所得税，但有 margin tax 0.75%（营收超 $265 万）</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">TN 企业税 6.5%<i>6.5% 对，漏了净资产税 0.25%；TN 工资不征所得税</i></div></div></div><div class="card part"><h2>⑤ 对华法律</h2><div class="li"><span class="d part" title="部分属实"></span><div class="tx">得州立法不利华人<i>SB 17 已生效，含 1 年以上租约；针对国家/住所/控制，不是所有华人；挑战案因无诉讼资格被驳回</i></div></div><div class="li"><span class="d no" title="不属实"></span><div class="tx">田纳西对华人友好<i>2026 年收紧：中国被列入，关联持股门槛 10%，4/21、7/1 生效</i></div></div><div class="li"><span class="d na" title="无法核实"></span><div class="tx">内华达友好<i>未发现限制性法律，需律师确认；以上不是法律意见</i></div></div></div><div class="card part"><h2>⑥ 治安与气候</h2><div class="li"><span class="d ok" title="属实"></span><div class="tx">Henderson 前二安全<i>AdvisorSmith 大城市第 2；FBI 2024 暴力犯罪 272/10 万</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">休斯敦不安全；纳什维尔更好<i>休斯敦 1,148 vs 纳什维尔 1,124，几乎一样，都是 Henderson 约 4 倍</i></div></div><div class="li"><span class="d part" title="部分属实"></span><div class="tx">LV 干燥；得州潮湿；纳什维尔适中<i>年均湿度 LV 30% / 休斯敦 75% / 纳什维尔 70%；有空调可缓解</i></div></div></div></div>
 <div class="omit"><h2>🔎 遗漏的关键因素</h2><div class="om">
 <div><b>⚡ 电价（对 Henderson 不利）</b>工业电价 2026 年 1–9 月：NV 8.85¢，TX 6.79¢，TN 6.83¢，Henderson 高约 30%（EIA）</div>
 <div><b>👷 制造业人口池</b>制造业占就业：LV 2.6%，休斯敦 6.9%，纳什维尔 7.4%（BLS 2026-10）。LV 最小</div>
