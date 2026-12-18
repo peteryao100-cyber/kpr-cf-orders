@@ -40,119 +40,712 @@ details a{color:#2563eb;overflow-wrap:anywhere}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}.wrap{padding:12px 12px}h1{font-size:21px}.legend .dt{margin-left:0}}
 @media (max-width:480px){.wrap{padding:10px 8px}h1{font-size:18.5px}.kpis{grid-template-columns:minmax(0,1fr)}.cmp{grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr);font-size:12.5px}body{font-size:13.5px}}
-</style></head><body><div class="wrap">
-<h1>加拿大＋台湾双重国籍｜赴 Henderson, NV 设厂一页图解</h1>
+
+.nav{position:sticky;top:0;z-index:50;background:#1f3864;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.nav .in{width:100%;max-width:1440px;margin:0 auto;padding:6px 18px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav .brand{font-weight:700;font-size:13px;margin-right:8px;opacity:.9}
+.tab{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:7px;padding:4px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.tab.on{background:#fff;color:#1f3864;font-weight:700}
+.legend button.lg{border:1px solid transparent;background:transparent;font:inherit;font-size:13px;font-weight:600;color:#1d2433;padding:1px 6px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center}
+.legend button.lg:hover{background:#e8edf6}
+.legend button.lg[aria-pressed="true"]{border-color:#1f3864;background:#e8edf6}
+.legend button.lg.reset{border-color:#cbd5e1;color:#475569}
+.legend button.lg[hidden]{display:none}
+.filtering li.row:not(.hl),.filtering .kpi:not(.hl){opacity:.28}
+.filtering li.row.hl{background:#fffbe6;border-radius:5px}
+a.g-term{color:inherit;text-decoration:underline dotted #64748b;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;border-radius:3px}
+a.g-term:hover,a.g-term:focus{background:#e0eaff;text-decoration-color:#2563eb;outline:none}
+.grid{align-items:start}
+#pop{position:absolute;z-index:80;width:min(360px,calc(100vw - 16px));background:#fff;border:1px solid #d6ddea;border-radius:10px;box-shadow:0 8px 28px rgba(15,23,42,.18);padding:10px 12px;font-size:13.5px;display:none}
+#pop .pt{font-size:17px;font-weight:800;color:#1f3864}
+#pop .pen{color:#475569;font-size:12.5px}
+#pop .pzh{font-weight:700;margin-bottom:4px}
+#pop .pd{line-height:1.45}
+#pop .pa{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#pop .pcat{font-size:11.5px;color:#64748b;margin-left:auto}
+.x{position:absolute;top:4px;right:6px;border:0;background:transparent;font-size:18px;cursor:pointer;color:#64748b;line-height:1}
+.btn{border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:7px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.btn.sec{background:#fff;color:#1f3864;border-color:#cbd5e1}
+.cnt{display:inline-block;font-size:12px;font-weight:700;background:#eef2ff;color:#3730a3;border-radius:10px;padding:0 7px;margin-left:4px}
+.lnk{border:0;background:transparent;color:#2563eb;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;padding:0 2px}
+ol.chk{list-style:none;padding-left:0}
+ol.chk label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}
+ol.chk input{margin-top:4px;flex:none;width:15px;height:15px;accent-color:#16a34a}
+ol.chk input:checked+span{color:#6b7385;text-decoration:line-through}
+ol.dec{padding-left:20px}
+ol.dec li{padding:3px 0}
+.dctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.st{border:1px solid #d97706;color:#b45309;background:#fffbeb;border-radius:10px;font:inherit;font-size:12px;padding:0 8px;cursor:pointer;font-weight:700}
+.st.done{border-color:#16a34a;color:#15803d;background:#f0fdf4}
+.pill{border:1px solid #cbd5e1;background:#fff;border-radius:10px;font:inherit;font-size:12px;padding:0 8px;cursor:pointer;color:#334155}
+.pill.on{background:#1f3864;color:#fff;border-color:#1f3864}
+.pills{display:inline-flex;gap:4px;flex-wrap:wrap}
+.hint{font-size:11.5px;color:#6b7385;margin-top:4px}
+.ghead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ghead h1{font-size:22px}
+.badge{background:#1f3864;color:#fff;border-radius:10px;font-size:12px;padding:1px 8px;font-weight:700}
+.gsub{color:#5b6475;font-size:13px;margin:2px 0 8px}
+.gtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#gSearch{flex:1 1 240px;min-width:0;max-width:420px;font:inherit;font-size:14px;padding:5px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.cps{display:flex;gap:5px;flex-wrap:wrap}
+.cp{border:1px solid #cbd5e1;background:#fff;border-radius:12px;font:inherit;font-size:12.5px;padding:2px 10px;cursor:pointer}
+.cp.on{background:#1f3864;border-color:#1f3864;color:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gcard{background:#fff;border-radius:9px;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid #cbd5e1;min-width:0;overflow-wrap:anywhere;scroll-margin-top:60px}
+.gcard[data-cat="visa"]{border-top-color:#2563eb}.gcard[data-cat="corp"]{border-top-color:#7c3aed}.gcard[data-cat="tax"]{border-top-color:#d97706}.gcard[data-cat="nv"]{border-top-color:#16a34a}
+.gcard.flash{box-shadow:0 0 0 3px #f59e0b,0 4px 14px rgba(0,0,0,.12)}
+.gh{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.gt{font-weight:800;font-size:16px;color:#1f3864}
+.gc{font-size:11px;border-radius:8px;padding:0 6px;background:#f1f5f9;color:#475569;white-space:nowrap}
+.gen{font-size:12.5px;color:#475569}
+.gzh{font-weight:700;font-size:13.5px}
+.gd{font-size:13px;margin-top:3px;line-height:1.45}
+.gback{margin-top:5px;border:0;background:transparent;color:#2563eb;font:inherit;font-size:12px;cursor:pointer;padding:0;text-decoration:underline}
+.gback.top{margin:0 0 0 auto;font-size:13px}
+#floatBack{position:fixed;right:12px;bottom:12px;z-index:70;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#backPrev{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media (max-width:1100px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.nav .in{padding:6px 12px}}
+@media (max-width:480px){.ggrid{grid-template-columns:minmax(0,1fr)}.nav .brand{display:none}
+ #pop{position:fixed!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;width:auto}}
+</style></head><body><nav class="nav"><div class="in"><span class="brand">KPR 美国射出厂 · 设厂准备</span><button type="button" class="tab on" data-page="overview">① 一页图解（交互总览）</button><button type="button" class="tab" data-page="glossary">② 专有名词与缩写词典（Glossary）</button></div></nav>
+<div class="wrap" id="page1"><h1>加拿大＋台湾<a href="#glossary-dualnat" class="g-term" data-term="dualnat">双重国籍</a>｜赴 Henderson, <a href="#glossary-nvst" class="g-term" data-term="nvst">NV</a> 设厂一页图解</h1>
 <div class="sub">签证身份、公司架构与跨境税务、联邦合规、内华达与 Henderson 当地证照：按 2026 年官方口径整理。</div>
 <div class="legend">
-  <span class="lg"><i class="sw" style="background:#16a34a"></i>优先路径 / 优势</span>
-  <span class="lg"><i class="sw" style="background:#dc2626"></i>红线 / 避坑风险</span>
-  <span class="lg"><i class="sw" style="background:#d97706"></i>门槛 / 需提前规划</span>
-  <span class="lg"><i class="sw" style="background:#2563eb"></i>2026 现行规定 / 费率</span>
-  <span class="lg"><i class="sw" style="background:#64748b"></i>未核实 / 待向机构确认</span>
-  <span class="dt">核查日 2026-12-18</span>
+  <button type="button" class="lg" data-color="g" aria-pressed="false"><i class="sw" style="background:#16a34a"></i>优先路径 / 优势</button>
+  <button type="button" class="lg" data-color="r" aria-pressed="false"><i class="sw" style="background:#dc2626"></i>红线 / 避坑风险</button>
+  <button type="button" class="lg" data-color="a" aria-pressed="false"><i class="sw" style="background:#d97706"></i>门槛 / 需提前规划</button>
+  <button type="button" class="lg" data-color="b" aria-pressed="false"><i class="sw" style="background:#2563eb"></i>2026 现行规定 / 费率</button>
+  <button type="button" class="lg" data-color="y" aria-pressed="false"><i class="sw" style="background:#64748b"></i>未核实 / 待向机构确认</button>
+  <button type="button" class="lg reset" id="legendReset" hidden>全部</button><span class="dt">核查日 2026-12-18</span>
 </div>
 
 <div class="kpis">
-  <div class="kpi" style="border-left-color:#16a34a"><b>首选加拿大护照入境</b><i>免签、不用 ESTA；B-1 入境后可在境内申请转换身份</i></div>
-  <div class="kpi" style="border-left-color:#dc2626"><b>避开个人直持美国 LLC</b><i>加拿大把 LLC 当公司，美国默认穿透，易双重课税</i></div>
-  <div class="kpi" style="border-left-color:#d97706"><b>警惕 183 天＋Form 5471</b><i>长期驻美可能成为美国税务居民，牵动 KPR 海外公司申报</i></div>
-  <div class="kpi" style="border-left-color:#2563eb"><b>2026 美国公司豁免 BOI</b><i>FinCEN 最终规则 2026-08-14 生效</i></div>
+  <div class="kpi" data-color="g" style="border-left-color:#16a34a"><b>首选加拿大护照入境</b><i>免签、不用 <a href="#glossary-esta" class="g-term" data-term="esta">ESTA</a>；<a href="#glossary-b1" class="g-term" data-term="b1">B-1</a> 入境后可在境内申请<a href="#glossary-cos" class="g-term" data-term="cos">转换身份</a></i></div>
+  <div class="kpi" data-color="r" style="border-left-color:#dc2626"><b>避开个人直持美国 <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a></b><i>加拿大把 <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> 当公司，美国默认<a href="#glossary-passthrough" class="g-term" data-term="passthrough">穿透</a>，易双重课税</i></div>
+  <div class="kpi" data-color="a" style="border-left-color:#d97706"><b>警惕 183 天＋<a href="#glossary-f5471" class="g-term" data-term="f5471">Form 5471</a></b><i>长期驻美可能成为<a href="#glossary-ustaxres" class="g-term" data-term="ustaxres">美国税务居民</a>，牵动 <a href="#glossary-kpr" class="g-term" data-term="kpr">KPR</a> 海外公司申报</i></div>
+  <div class="kpi" data-color="b" style="border-left-color:#2563eb"><b>2026 美国公司豁免 <a href="#glossary-boi" class="g-term" data-term="boi">BOI</a></b><i><a href="#glossary-fincen" class="g-term" data-term="fincen">FinCEN</a> 最终规则 2026-08-14 生效</i></div>
 </div>
 
 <div class="grid">
 <div class="card"><h2>① 签证与护照策略（加拿大 vs 台湾）</h2><ul>
-<li class="row"><span class="d a"></span><div><b>B-1 筹备期</b>：可谈合同、与业务伙伴商谈、以董事身份出席董事会、考察投资。</div></li>
-<li class="row"><span class="d r"></span><div><b>B-1 不可</b>：做生产性劳动，或积极参与公司经营管理（亲手装机、操作产线、日常驻厂管理）。装机例外只限外国卖方按合同负有安装义务等情况。</div></li>
+<li class="row"><span class="d a"></span><div><b><a href="#glossary-b1" class="g-term" data-term="b1">B-1</a> 筹备期</b>：可谈合同、与业务伙伴商谈、以董事身份出席董事会、考察投资。</div></li>
+<li class="row"><span class="d r"></span><div><b><a href="#glossary-b1" class="g-term" data-term="b1">B-1</a> 不可</b>：做生产性劳动，或积极参与公司经营管理（亲手装机、操作产线、日常驻厂管理）。装机例外只限外国卖方按合同负有安装义务等情况。</div></li>
 <li class="row"><span class="d b"></span><div>
-  <div class="cmp"><div class="h"></div><div class="h">加拿大护照</div><div class="h">台湾护照（ESTA）</div>
-  <div>入境</div><div>免签，不用 ESTA</div><div>免签计划（VWP），需 ESTA</div>
-  <div>转身份</div><div>不以 VWP 入境，可申请境内转换身份</div><div>不得在境内转换身份（8 CFR 248.2）</div></div>
-  <span style="color:#5b6475;font-size:12.5px">转换身份不等于拿到签证；离境后再入境仍需领馆签证，请移民律师确认。</span></div></li>
-<li class="row"><span class="d g"></span><div><b>E-2 条约投资人</b>：加拿大、台湾都是 E-2 条约地区。两国签证都是多次入境、60 个月、互惠费 None；首次停留最长 2 年，可延期。</div></li>
-<li class="row"><span class="d r"></span><div><b>双重国籍办 E-2</b>：只能选定一个国籍，不能用加拿大＋台湾合起来凑 50%（9 FAM 402.9-4(B)d）。</div></li>
-<li class="row"><span class="d a"></span><div><b>E-2 门槛</b>：资金须投入并承担风险，只放银行不算；没有固定最低金额，按占总成本比例判断；不能只够维持基本生活；通常持股 ≥50% 或有运营控制权。</div></li>
-<li class="row"><span class="d a"></span><div><b>E-2 国籍看股东</b>：注册地不算，要穿透看最终股东国籍。若由加拿大公司控股，且最终股东有非条约国国民，请律师判断。</div></li>
-<li class="row"><span class="d r"></span><div><b>加拿大公民办 E-2</b>：仍须到领馆取得签证，不能在边境办（22 CFR 41.2(l)）。</div></li>
-<li class="row"><span class="d g"></span><div><b>L-1A 跨国高管</b>：入境前 3 年内在海外关联公司连续任高管或经理满 1 年；新设办公室首次停留 1 年，L-1A 累计最长 7 年。加拿大公民可在入境口岸或预检处申请（14 个口岸，其中 4 个预检处）。</div></li>
-<li class="row"><span class="d y"></span><div><b>L-1A 新设办公室</b>：能否在边境办、有无额外限制，未核实。</div></li>
-<li class="row"><span class="d r"></span><div><b>TN</b>：不允许实质自雇；服务对象是本人控股的公司即视为自雇（8 CFR 214.6），不适合企业主。</div></li>
+  <div class="cmp"><div class="h"></div><div class="h">加拿大护照</div><div class="h">台湾护照（<a href="#glossary-esta" class="g-term" data-term="esta">ESTA</a>）</div>
+  <div>入境</div><div>免签，不用 <a href="#glossary-esta" class="g-term" data-term="esta">ESTA</a></div><div><a href="#glossary-vwp" class="g-term" data-term="vwp">免签计划</a>（<a href="#glossary-vwp" class="g-term" data-term="vwp">VWP</a>），需 <a href="#glossary-esta" class="g-term" data-term="esta">ESTA</a></div>
+  <div>转身份</div><div>不以 <a href="#glossary-vwp" class="g-term" data-term="vwp">VWP</a> 入境，可申请<a href="#glossary-cos" class="g-term" data-term="cos">境内转换身份</a></div><div>不得在<a href="#glossary-cos" class="g-term" data-term="cos">境内转换身份</a>（8 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 248.2）</div></div>
+  <span style="color:#5b6475;font-size:12.5px"><a href="#glossary-cos" class="g-term" data-term="cos">转换身份</a>不等于拿到签证；离境后再入境仍需<a href="#glossary-consulate" class="g-term" data-term="consulate">领馆签证</a>，请移民律师确认。</span></div></li>
+<li class="row"><span class="d g"></span><div><b><a href="#glossary-e2" class="g-term" data-term="e2">E-2</a> 条约投资人</b>：加拿大、台湾都是 <a href="#glossary-e2" class="g-term" data-term="e2">E-2</a> <a href="#glossary-treaty" class="g-term" data-term="treaty">条约地区</a>。两国签证都是多次入境、60 个月、<a href="#glossary-reciprocity" class="g-term" data-term="reciprocity">互惠费</a> None；首次停留最长 2 年，可延期。</div></li>
+<li class="row"><span class="d r"></span><div><b><a href="#glossary-dualnat" class="g-term" data-term="dualnat">双重国籍</a>办 <a href="#glossary-e2" class="g-term" data-term="e2">E-2</a></b>：只能选定一个国籍，不能用加拿大＋台湾合起来凑 50%（<a href="#glossary-fam" class="g-term" data-term="fam">9 FAM</a> 402.9-4(B)d）。</div></li>
+<li class="row"><span class="d a"></span><div><b><a href="#glossary-e2" class="g-term" data-term="e2">E-2</a> 门槛</b>：资金须投入并承担风险，只放银行不算；没有固定最低金额，按占总成本比例判断；不能只够维持基本生活；通常持股 ≥50% 或有运营控制权。</div></li>
+<li class="row"><span class="d a"></span><div><b><a href="#glossary-e2" class="g-term" data-term="e2">E-2</a> 国籍看股东</b>：注册地不算，要<a href="#glossary-passthrough" class="g-term" data-term="passthrough">穿透</a>看<a href="#glossary-ubo" class="g-term" data-term="ubo">最终股东</a>国籍。若由加拿大公司控股，且<a href="#glossary-ubo" class="g-term" data-term="ubo">最终股东</a>有非<a href="#glossary-treaty" class="g-term" data-term="treaty">条约国</a>国民，请律师判断。</div></li>
+<li class="row"><span class="d r"></span><div><b>加拿大公民办 <a href="#glossary-e2" class="g-term" data-term="e2">E-2</a></b>：仍须到<a href="#glossary-consulate" class="g-term" data-term="consulate">领馆</a>取得签证，不能在边境办（22 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 41.2(l)）。</div></li>
+<li class="row"><span class="d g"></span><div><b><a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a> 跨国高管</b>：入境前 3 年内在海外关联公司连续任高管或经理满 1 年；<a href="#glossary-newoffice" class="g-term" data-term="newoffice">新设办公室</a>首次停留 1 年，<a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a> 累计最长 7 年。加拿大公民可在<a href="#glossary-poe" class="g-term" data-term="poe">入境口岸</a>或<a href="#glossary-preclearance" class="g-term" data-term="preclearance">预检处</a>申请（14 个口岸，其中 4 个<a href="#glossary-preclearance" class="g-term" data-term="preclearance">预检处</a>）。</div></li>
+<li class="row"><span class="d y"></span><div><b><a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a> <a href="#glossary-newoffice" class="g-term" data-term="newoffice">新设办公室</a></b>：能否在边境办、有无额外限制，未核实。</div></li>
+<li class="row"><span class="d r"></span><div><b><a href="#glossary-tn" class="g-term" data-term="tn">TN</a></b>：不允许实质自雇；服务对象是本人控股的公司即视为自雇（8 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 214.6），不适合企业主。</div></li>
 </ul></div>
 
 <div class="card"><h2>② 实体架构与美 / 加 / 台跨境税务</h2><ul>
-<li class="row"><span class="d r"></span><div><b>美国 LLC</b>：美国默认单成员 LLC 为不单独存在的实体、多成员为合伙；加拿大 CRA 把美国 LLC 当公司看待。两边定性不一致，可能双重课税、外国税收抵免错配。</div></li>
-<li class="row"><span class="d g"></span><div><b>常见做法</b>：用 Nevada C-Corp，或由加拿大公司控股美国 C-Corp；最终结构由跨境 CPA 定。</div></li>
-<li class="row"><span class="d a"></span><div><b>美国实质居留测试</b>：当年 ≥31 天，且当年＋去年×1/3＋前年×1/6 ≥183 天，即成为美国税务居民。</div></li>
-<li class="row"><span class="d b"></span><div><b>例外</b>：当年在美少于 183 天且与外国联系更紧密，可用 Form 8840；美加协定第 IV 条第 2 款有打破平局规则。</div></li>
-<li class="row"><span class="d r"></span><div><b>成为美国税务居民后</b>：申报全球收入；境外账户合计 &gt;$10,000 报 FBAR；Form 8938（住美单身：年末 &gt;$50,000 或年内 &gt;$75,000）；可能要报 Form 5471（海外公司），漏报有重罚。</div></li>
-<li class="row"><span class="d a"></span><div><b>加拿大离境税</b>：切断居住联系成为非居民时，部分财产视为按市价出售，可能产生资本利得。</div></li>
-<li class="row"><span class="d b"></span><div><b>台湾最低税负</b>（2025 年度申报口径）：海外所得满 NT$100 万全额计入基本所得额；基本所得额 ≤NT$750 万不用申报基本税额；基本税额＝（基本所得额−750 万）×20%。台湾税务居民：在台有户籍且当年住满 31 天（或住 1 天以上但生活经济重心在台），或无住所住满 183 天。</div></li>
-<li class="row"><span class="d a"></span><div><b>美国遗产税</b>：非居民非公民的美国境内资产 &gt;$60,000 须申报 Form 706-NA；美国公司股票属美国境内资产。加拿大居民可按协定取得比例抵免；台湾无美台遗产税协定（未另查官方清单）。</div></li>
+<li class="row"><span class="d r"></span><div><b>美国 <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a></b>：美国默认<a href="#glossary-member" class="g-term" data-term="member">单成员</a> <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> 为<a href="#glossary-disregarded" class="g-term" data-term="disregarded">不单独存在的实体</a>、<a href="#glossary-member" class="g-term" data-term="member">多成员</a>为合伙；加拿大 <a href="#glossary-cra" class="g-term" data-term="cra">CRA</a> 把美国 <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> 当公司看待。两边<a href="#glossary-hybrid" class="g-term" data-term="hybrid">定性不一致</a>，可能双重课税、<a href="#glossary-ftc" class="g-term" data-term="ftc">外国税收抵免</a>错配。</div></li>
+<li class="row"><span class="d g"></span><div><b>常见做法</b>：用 Nevada <a href="#glossary-ccorp" class="g-term" data-term="ccorp">C-Corp</a>，或由加拿大公司控股美国 <a href="#glossary-ccorp" class="g-term" data-term="ccorp">C-Corp</a>；最终结构由跨境 <a href="#glossary-cpa" class="g-term" data-term="cpa">CPA</a> 定。</div></li>
+<li class="row"><span class="d a"></span><div><b>美国<a href="#glossary-spt" class="g-term" data-term="spt">实质居留测试</a></b>：当年 ≥31 天，且当年＋去年×1/3＋前年×1/6 ≥183 天，即成为<a href="#glossary-ustaxres" class="g-term" data-term="ustaxres">美国税务居民</a>。</div></li>
+<li class="row"><span class="d b"></span><div><b>例外</b>：当年在美少于 183 天且与外国联系更紧密，可用 <a href="#glossary-f8840" class="g-term" data-term="f8840">Form 8840</a>；<a href="#glossary-taxtreaty" class="g-term" data-term="taxtreaty">美加协定</a>第 IV 条第 2 款有<a href="#glossary-tiebreaker" class="g-term" data-term="tiebreaker">打破平局规则</a>。</div></li>
+<li class="row"><span class="d r"></span><div><b>成为<a href="#glossary-ustaxres" class="g-term" data-term="ustaxres">美国税务居民</a>后</b>：申报全球收入；境外账户合计 &gt;$10,000 报 <a href="#glossary-fbar" class="g-term" data-term="fbar">FBAR</a>；<a href="#glossary-f8938" class="g-term" data-term="f8938">Form 8938</a>（住美单身：年末 &gt;$50,000 或年内 &gt;$75,000）；可能要报 <a href="#glossary-f5471" class="g-term" data-term="f5471">Form 5471</a>（海外公司），漏报有重罚。</div></li>
+<li class="row"><span class="d a"></span><div><b>加拿大<a href="#glossary-departure" class="g-term" data-term="departure">离境税</a></b>：切断居住联系成为<a href="#glossary-nonres" class="g-term" data-term="nonres">非居民</a>时，部分财产<a href="#glossary-departure" class="g-term" data-term="departure">视为按市价出售</a>，可能产生资本利得。</div></li>
+<li class="row"><span class="d b"></span><div><b>台湾<a href="#glossary-amt" class="g-term" data-term="amt">最低税负</a></b>（2025 年度申报口径）：<a href="#glossary-overseasincome" class="g-term" data-term="overseasincome">海外所得</a>满 NT$100 万全额计入<a href="#glossary-basicincome" class="g-term" data-term="basicincome">基本所得额</a>；<a href="#glossary-basicincome" class="g-term" data-term="basicincome">基本所得额</a> ≤NT$750 万不用申报基本税额；基本税额＝（<a href="#glossary-basicincome" class="g-term" data-term="basicincome">基本所得额</a>−750 万）×20%。<a href="#glossary-twres" class="g-term" data-term="twres">台湾税务居民</a>：在台有户籍且当年住满 31 天（或住 1 天以上但生活经济重心在台），或无住所住满 183 天。</div></li>
+<li class="row"><span class="d a"></span><div><b>美国<a href="#glossary-estatetax" class="g-term" data-term="estatetax">遗产税</a></b>：<a href="#glossary-nonres" class="g-term" data-term="nonres">非居民</a>非公民的<a href="#glossary-ussitus" class="g-term" data-term="ussitus">美国境内资产</a> &gt;$60,000 须申报 <a href="#glossary-f706na" class="g-term" data-term="f706na">Form 706-NA</a>；美国公司股票属<a href="#glossary-ussitus" class="g-term" data-term="ussitus">美国境内资产</a>。加拿大居民可按<a href="#glossary-taxtreaty" class="g-term" data-term="taxtreaty">协定</a>取得<a href="#glossary-estatetax" class="g-term" data-term="estatetax">比例抵免</a>；台湾无<a href="#glossary-taxtreaty" class="g-term" data-term="taxtreaty">美台遗产税协定</a>（未另查官方清单）。</div></li>
 </ul></div>
 
-<div class="card"><h2>③ 2026 联邦合规、EIN 与银行开户</h2><ul>
-<li class="row"><span class="d g"></span><div><b>BOI 受益所有人申报</b>：FinCEN 最终规则 2026-08-11 发布、2026-08-14 生效，在美国注册的公司永久豁免。新设 Nevada 公司不用报。</div></li>
-<li class="row"><span class="d a"></span><div><b>仍要报的情况</b>：在外国成立、再到美国某州登记经营的公司，仍要申报外国个人的受益所有人。若由加拿大公司直接到内华达登记经营，可能要报。</div></li>
-<li class="row"><span class="d b"></span><div><b>EIN</b>：在线申请要求负责人有 SSN、EIN 或 ITIN。没有的话用 Form SS-4：传真 855-641-6935，或邮寄 IRS EIN Operation, Cincinnati, OH 45999。</div></li>
-<li class="row"><span class="d b"></span><div><b>SSN / ITIN</b>：个人在美国领薪或报税时才需要。</div></li>
-<li class="row"><span class="d y"></span><div><b>银行开户</b>：本人到场、公司文件、EIN、实体地址、护照、股权穿透审查等要求只有二手说法，开户前直接向银行确认。</div></li>
+<div class="card"><h2>③ 2026 联邦合规、<a href="#glossary-ein" class="g-term" data-term="ein">EIN</a> 与银行开户</h2><ul>
+<li class="row"><span class="d g"></span><div><b><a href="#glossary-boi" class="g-term" data-term="boi">BOI</a> <a href="#glossary-boi" class="g-term" data-term="boi">受益所有人</a>申报</b>：<a href="#glossary-fincen" class="g-term" data-term="fincen">FinCEN</a> 最终规则 2026-08-11 发布、2026-08-14 生效，在美国注册的公司永久豁免。新设 Nevada 公司不用报。</div></li>
+<li class="row"><span class="d a"></span><div><b>仍要报的情况</b>：在外国成立、再到美国某<a href="#glossary-nvsos" class="g-term" data-term="nvsos">州登记</a>经营的公司，仍要申报外国个人的<a href="#glossary-boi" class="g-term" data-term="boi">受益所有人</a>。若由加拿大公司直接到内华达登记经营，可能要报。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-ein" class="g-term" data-term="ein">EIN</a></b>：在线申请要求<a href="#glossary-resp" class="g-term" data-term="resp">负责人</a>有 <a href="#glossary-ssn" class="g-term" data-term="ssn">SSN</a>、<a href="#glossary-ein" class="g-term" data-term="ein">EIN</a> 或 <a href="#glossary-itin" class="g-term" data-term="itin">ITIN</a>。没有的话用 <a href="#glossary-ss4" class="g-term" data-term="ss4">Form SS-4</a>：传真 855-641-6935，或邮寄 <a href="#glossary-irs" class="g-term" data-term="irs">IRS</a> <a href="#glossary-ein" class="g-term" data-term="ein">EIN</a> Operation, Cincinnati, OH 45999。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-ssn" class="g-term" data-term="ssn">SSN</a> / <a href="#glossary-itin" class="g-term" data-term="itin">ITIN</a></b>：个人在美国领薪或报税时才需要。</div></li>
+<li class="row"><span class="d y"></span><div><b>银行开户</b>：本人到场、公司文件、<a href="#glossary-ein" class="g-term" data-term="ein">EIN</a>、实体地址、护照、<a href="#glossary-kyc" class="g-term" data-term="kyc">股权穿透审查</a>等要求只有二手说法，开户前直接向银行确认。</div></li>
 </ul></div>
 
 <div class="card"><h2>④ 内华达 &amp; Henderson 当地税费与证照</h2><ul>
-<li class="row"><span class="d b"></span><div><b>州营业执照</b>：公司 $500/年，LLC $200/年（NRS 76）。</div></li>
-<li class="row"><span class="d b"></span><div><b>名单费</b>：公司初始 / 年度名单 $150 起，按授权股本递增；LLC 名单 $150。公司设立费 $75 起（授权股本 ≤$75,000）。</div></li>
-<li class="row"><span class="d g"></span><div><b>州所得税</b>：NV 无个人所得税，不用州预扣。</div></li>
-<li class="row"><span class="d b"></span><div><b>商务税（Commerce Tax）</b>：内华达州内年度总收入 &gt;$4,000,000 才征。</div></li>
-<li class="row"><span class="d b"></span><div><b>工资税（MBT）</b>：一般企业 1.17%，按每季工资超过 $50,000 的部分计（税务局口径）。</div></li>
-<li class="row"><span class="d b"></span><div><b>销售 / 使用税</b>：Clark County 8.375%（2020-01-01 起）；从外州或国外买来在 NV 使用的设备要缴使用税。</div></li>
-<li class="row"><span class="d a"></span><div><b>GOED 减税</b>：新公司销售 / 使用税可降至 2%，但少于 10 名全职员工就没有减免；按现方案 1 台 DESMA 基本拿不到。</div></li>
-<li class="row"><span class="d r"></span><div><b>工伤保险</b>：有 1 名或以上员工就必须投保。</div></li>
-<li class="row"><span class="d a"></span><div><b>Henderson 市营业执照</b>：先办州登记、州税务局登记、工伤保险声明；非特许类可先拿 60 天临时执照，期间须通过检查。</div></li>
-<li class="row"><span class="d y"></span><div><b>消防 / 化学品（PU、溶剂）与 Clark County 空气许可</b>：射出厂涉及 VOC，具体门槛和申报要求未核实。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-statebl" class="g-term" data-term="statebl">州营业执照</a></b>：公司 $500/年，<a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> $200/年（<a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a> 76）。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-list" class="g-term" data-term="list">名单费</a></b>：公司<a href="#glossary-list" class="g-term" data-term="list">初始 / 年度名单</a> $150 起，按<a href="#glossary-authcap" class="g-term" data-term="authcap">授权股本</a>递增；<a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> 名单 $150。公司设立费 $75 起（<a href="#glossary-authcap" class="g-term" data-term="authcap">授权股本</a> ≤$75,000）。</div></li>
+<li class="row"><span class="d g"></span><div><b>州所得税</b>：<a href="#glossary-nvst" class="g-term" data-term="nvst">NV</a> 无个人所得税，不用州预扣。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-commerce" class="g-term" data-term="commerce">商务税</a>（<a href="#glossary-commerce" class="g-term" data-term="commerce">Commerce Tax</a>）</b>：内华达州内年度总收入 &gt;$4,000,000 才征。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-mbt" class="g-term" data-term="mbt">工资税</a>（<a href="#glossary-mbt" class="g-term" data-term="mbt">MBT</a>）</b>：一般企业 1.17%，按每季工资超过 $50,000 的部分计（税务局口径）。</div></li>
+<li class="row"><span class="d b"></span><div><b><a href="#glossary-sut" class="g-term" data-term="sut">销售 / 使用税</a></b>：Clark County 8.375%（2020-01-01 起）；从外州或国外买来在 <a href="#glossary-nvst" class="g-term" data-term="nvst">NV</a> 使用的设备要缴<a href="#glossary-usetax" class="g-term" data-term="usetax">使用税</a>。</div></li>
+<li class="row"><span class="d a"></span><div><b><a href="#glossary-goed" class="g-term" data-term="goed">GOED</a> <a href="#glossary-abatement" class="g-term" data-term="abatement">减税</a></b>：新公司<a href="#glossary-sut" class="g-term" data-term="sut">销售 / 使用税</a>可降至 2%，但少于 10 名全职员工就没有减免；按现方案 1 台 <a href="#glossary-desma" class="g-term" data-term="desma">DESMA</a> 基本拿不到。</div></li>
+<li class="row"><span class="d r"></span><div><b><a href="#glossary-wc" class="g-term" data-term="wc">工伤保险</a></b>：有 1 名或以上员工就必须投保。</div></li>
+<li class="row"><span class="d a"></span><div><b><a href="#glossary-henbl" class="g-term" data-term="henbl">Henderson 市营业执照</a></b>：先办<a href="#glossary-nvsos" class="g-term" data-term="nvsos">州登记</a>、<a href="#glossary-nvtax" class="g-term" data-term="nvtax">州税务局</a>登记、<a href="#glossary-wc" class="g-term" data-term="wc">工伤保险</a>声明；<a href="#glossary-privlic" class="g-term" data-term="privlic">非特许类</a>可先拿 60 天<a href="#glossary-henbl" class="g-term" data-term="henbl">临时执照</a>，期间须通过检查。</div></li>
+<li class="row"><span class="d y"></span><div><b><a href="#glossary-fire" class="g-term" data-term="fire">消防</a> / <a href="#glossary-hazmat" class="g-term" data-term="hazmat">化学品</a>（<a href="#glossary-pu" class="g-term" data-term="pu">PU</a>、溶剂）与 Clark County <a href="#glossary-daq" class="g-term" data-term="daq">空气许可</a></b>：射出厂涉及 <a href="#glossary-voc" class="g-term" data-term="voc">VOC</a>，具体门槛和申报要求未核实。</div></li>
 </ul></div>
 </div>
 
-<div class="two">
-<div class="panel"><h2>出发前准备清单</h2><ol>
-<li>两本护照都保持有效；入境用哪一本决定适用哪套规则。</li>
-<li>整理过去 3 年在海外关联公司任高管的证明，用来评估 L-1A。</li>
-<li>画美国公司股权穿透图，列到最终自然人股东及国籍，用来判断 E-2。</li>
-<li>准备投资资金来源和已投入凭证（设备、厂房租赁）。</li>
-<li>注册公司前，先找跨境 CPA（美 / 加 / 台）和美国移民律师定结构。</li>
-</ol></div>
-<div class="panel dec"><h2>需先敲定的 5 个决策</h2><ol>
-<li>美国实体：新设 Nevada 公司，还是并入 Summitz。</li>
-<li>由谁控股：Boss 个人、加拿大 CF/CT，还是其他公司。</li>
-<li>谁常驻美国、用什么身份：E-2、L-1A，还是 B-1 短期往返。</li>
-<li>办 E-2 选加拿大籍还是台湾籍（只能选一个）。</li>
-<li>Boss 目前的税务居民身份，以及是否打算搬到美国。</li>
-</ol></div>
-</div>
-
-<div class="foot">本页为研究整理，不是法律或税务意见；签证与税务结构请由移民律师和跨境 CPA 按实际情况确认。灰色项目尚未核实。
+<div class="two"><div class="panel"><h2>出发前准备清单 <span class="cnt" id="chkCnt">0/5</span> <button type="button" class="lnk" id="chkReset">重置</button></h2><ol class="chk"><li><label><input type="checkbox" data-k="chk0"><span>两本护照都保持有效；入境用哪一本决定适用哪套规则。</span></label></li><li><label><input type="checkbox" data-k="chk1"><span>整理过去 3 年在海外关联公司任高管的证明，用来评估 <a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a>。</span></label></li><li><label><input type="checkbox" data-k="chk2"><span>画美国公司股权<a href="#glossary-passthrough" class="g-term" data-term="passthrough">穿透</a>图，列到<a href="#glossary-ubo" class="g-term" data-term="ubo">最终自然人股东</a>及国籍，用来判断 <a href="#glossary-e2" class="g-term" data-term="e2">E-2</a>。</span></label></li><li><label><input type="checkbox" data-k="chk3"><span>准备投资资金来源和已投入凭证（设备、厂房租赁）。</span></label></li><li><label><input type="checkbox" data-k="chk4"><span>注册公司前，先找跨境 <a href="#glossary-cpa" class="g-term" data-term="cpa">CPA</a>（美 / 加 / 台）和美国移民律师定结构。</span></label></li></ol></div><div class="panel dec"><h2>需先敲定的 5 个决策 <span class="cnt" id="decCnt">已定 0/5</span> <button type="button" class="lnk" id="decReset">重置</button></h2><ol class="dec"><li><div class="dtext">美国实体：新设 Nevada 公司，还是并入 <a href="#glossary-summitz" class="g-term" data-term="summitz">Summitz</a>。</div><div class="dctl"><button type="button" class="st" data-d="0">待定</button><span class="pills"><button type="button" class="pill" data-d="0" data-v="新设 Nevada 公司">新设 Nevada 公司</button><button type="button" class="pill" data-d="0" data-v="并入 Summitz">并入 <a href="#glossary-summitz" class="g-term" data-term="summitz">Summitz</a></button></span></div></li><li><div class="dtext">由谁控股：Boss 个人、加拿大 <a href="#glossary-cf" class="g-term" data-term="cf">CF</a>/<a href="#glossary-ct" class="g-term" data-term="ct">CT</a>，还是其他公司。</div><div class="dctl"><button type="button" class="st" data-d="1">待定</button><span class="pills"><button type="button" class="pill" data-d="1" data-v="Boss 个人">Boss 个人</button><button type="button" class="pill" data-d="1" data-v="加拿大 CF/CT">加拿大 <a href="#glossary-cf" class="g-term" data-term="cf">CF</a>/<a href="#glossary-ct" class="g-term" data-term="ct">CT</a></button><button type="button" class="pill" data-d="1" data-v="其他公司">其他公司</button></span></div></li><li><div class="dtext">谁常驻美国、用什么身份：<a href="#glossary-e2" class="g-term" data-term="e2">E-2</a>、<a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a>，还是 <a href="#glossary-b1" class="g-term" data-term="b1">B-1</a> 短期往返。</div><div class="dctl"><button type="button" class="st" data-d="2">待定</button><span class="pills"><button type="button" class="pill" data-d="2" data-v="E-2"><a href="#glossary-e2" class="g-term" data-term="e2">E-2</a></button><button type="button" class="pill" data-d="2" data-v="L-1A"><a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a></button><button type="button" class="pill" data-d="2" data-v="B-1 短期往返"><a href="#glossary-b1" class="g-term" data-term="b1">B-1</a> 短期往返</button></span></div></li><li><div class="dtext">办 <a href="#glossary-e2" class="g-term" data-term="e2">E-2</a> 选加拿大籍还是台湾籍（只能选一个）。</div><div class="dctl"><button type="button" class="st" data-d="3">待定</button><span class="pills"><button type="button" class="pill" data-d="3" data-v="加拿大籍">加拿大籍</button><button type="button" class="pill" data-d="3" data-v="台湾籍">台湾籍</button></span></div></li><li><div class="dtext">Boss 目前的税务居民身份，以及是否打算搬到美国。</div><div class="dctl"><button type="button" class="st" data-d="4">待定</button><span class="pills"><button type="button" class="pill" data-d="4" data-v="加拿大税务居民">加拿大税务居民</button><button type="button" class="pill" data-d="4" data-v="台湾税务居民"><a href="#glossary-twres" class="g-term" data-term="twres">台湾税务居民</a></button><button type="button" class="pill" data-d="4" data-v="其他">其他</button><button type="button" class="pill" data-d="4" data-v="打算搬到美国">打算搬到美国</button></span></div></li></ol><div class="hint">点「待定」切换为「已定」；选项可多选。勾选和选择只存在本机浏览器。</div></div></div><div class="foot">本页为研究整理，不是法律或税务意见；签证与税务结构请由移民律师和跨境 <a href="#glossary-cpa" class="g-term" data-term="cpa">CPA</a> 按实际情况确认。灰色项目尚未核实。
 <details><summary>来源清单（官方 / 二手 / 内部）</summary><ol>
-<li>[官方] 9 FAM 402.9（2026-02-17）<a href="https://fam.state.gov/fam/09FAM/09FAM040209.html">fam.state.gov/…/09FAM040209.html</a></li>
-<li>[官方] 9 FAM 402.2（2026-03-19）<a href="https://fam.state.gov/fam/09FAM/09FAM040202.html">fam.state.gov/…/09FAM040202.html</a></li>
-<li>[官方] 签证互惠表 加拿大 <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Canada.html">Canada</a>；台湾 <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Taiwan.html">Taiwan</a></li>
-<li>[官方] 22 CFR 41.2 <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-41/section-41.2">ecfr.gov 41.2</a></li>
-<li>[官方] 8 CFR 248.2 <a href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-248/section-248.2">ecfr.gov 248.2</a></li>
-<li>[官方] 8 CFR 214.6 <a href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.6">ecfr.gov 214.6</a></li>
-<li>[官方] CBP 加拿大 TN/L-1 <a href="https://www.cbp.gov/travel/canadian-and-mexican-citizens/traveling-tn-or-l1-visa-canada">cbp.gov</a></li>
-<li>[官方] USCIS L-1A <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/l-1a-intracompany-transferee-executive-or-manager">uscis.gov L-1A</a>；E-2 <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/e-2-treaty-investors">uscis.gov E-2</a>；B-1 <a href="https://www.uscis.gov/working-in-the-united-states/temporary-visitors-for-business/b-1-temporary-business-visitor">uscis.gov B-1</a></li>
-<li>[官方] IRS 实质居留测试 <a href="https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test">substantial-presence-test</a>；更紧密联系例外 <a href="https://www.irs.gov/individuals/international-taxpayers/closer-connection-exception-to-the-substantial-presence-test">closer-connection</a></li>
-<li>[官方] IRS LLC <a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc">irs.gov LLC</a>；26 CFR 301.7701-3 <a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7701-3">ecfr.gov</a></li>
-<li>[官方] IRS 非居民遗产税 <a href="https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns">irs.gov</a>；26 CFR 20.2104-1 <a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-B/part-20/section-20.2104-1">ecfr.gov</a></li>
-<li>[官方] 美加税收协定合并文本 <a href="https://www.canada.ca/en/department-finance/programs/tax-policy/tax-treaties/country/united-states-america-convention-consolidated-1980-1983-1984-1995-1997-2007.html">canada.ca</a></li>
-<li>[二手] CRA 意见 2011-0428781E5（LLC 在加拿大按公司课税）<a href="https://taxinterpretations.com/cra/severed-letters/2011-0428781e5">taxinterpretations.com</a>；加拿大税务基金会 2022 <a href="https://www.ctf.ca/EN/EN/Newsletters/Canadian_Tax_Focus/2022/1/220112.aspx">ctf.ca</a></li>
-<li>[官方] CRA 离开加拿大 <a href="https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/leaving-canada-emigrants.html">canada.ca</a></li>
+<li>[官方] <a href="#glossary-fam" class="g-term" data-term="fam">9 FAM</a> 402.9（2026-02-17）<a href="https://fam.state.gov/fam/09FAM/09FAM040209.html">fam.state.gov/…/09FAM040209.html</a></li>
+<li>[官方] <a href="#glossary-fam" class="g-term" data-term="fam">9 FAM</a> 402.2（2026-03-19）<a href="https://fam.state.gov/fam/09FAM/09FAM040202.html">fam.state.gov/…/09FAM040202.html</a></li>
+<li>[官方] 签证<a href="#glossary-reciprocity" class="g-term" data-term="reciprocity">互惠表</a> 加拿大 <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Canada.html">Canada</a>；台湾 <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Taiwan.html">Taiwan</a></li>
+<li>[官方] 22 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 41.2 <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-41/section-41.2">ecfr.gov 41.2</a></li>
+<li>[官方] 8 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 248.2 <a href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-248/section-248.2">ecfr.gov 248.2</a></li>
+<li>[官方] 8 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 214.6 <a href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.6">ecfr.gov 214.6</a></li>
+<li>[官方] <a href="#glossary-cbp" class="g-term" data-term="cbp">CBP</a> 加拿大 <a href="#glossary-tn" class="g-term" data-term="tn">TN</a>/L-1 <a href="https://www.cbp.gov/travel/canadian-and-mexican-citizens/traveling-tn-or-l1-visa-canada">cbp.gov</a></li>
+<li>[官方] <a href="#glossary-uscis" class="g-term" data-term="uscis">USCIS</a> <a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a> <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/l-1a-intracompany-transferee-executive-or-manager">uscis.gov <a href="#glossary-l1a" class="g-term" data-term="l1a">L-1A</a></a>；<a href="#glossary-e2" class="g-term" data-term="e2">E-2</a> <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/e-2-treaty-investors">uscis.gov <a href="#glossary-e2" class="g-term" data-term="e2">E-2</a></a>；<a href="#glossary-b1" class="g-term" data-term="b1">B-1</a> <a href="https://www.uscis.gov/working-in-the-united-states/temporary-visitors-for-business/b-1-temporary-business-visitor">uscis.gov <a href="#glossary-b1" class="g-term" data-term="b1">B-1</a></a></li>
+<li>[官方] <a href="#glossary-irs" class="g-term" data-term="irs">IRS</a> <a href="#glossary-spt" class="g-term" data-term="spt">实质居留测试</a> <a href="https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test">substantial-presence-test</a>；更紧密联系例外 <a href="https://www.irs.gov/individuals/international-taxpayers/closer-connection-exception-to-the-substantial-presence-test">closer-connection</a></li>
+<li>[官方] <a href="#glossary-irs" class="g-term" data-term="irs">IRS</a> <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> <a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc">irs.gov <a href="#glossary-llc" class="g-term" data-term="llc">LLC</a></a>；26 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 301.7701-3 <a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7701-3">ecfr.gov</a></li>
+<li>[官方] <a href="#glossary-irs" class="g-term" data-term="irs">IRS</a> <a href="#glossary-nonres" class="g-term" data-term="nonres">非居民</a><a href="#glossary-estatetax" class="g-term" data-term="estatetax">遗产税</a> <a href="https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns">irs.gov</a>；26 <a href="#glossary-cfr" class="g-term" data-term="cfr">CFR</a> 20.2104-1 <a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-B/part-20/section-20.2104-1">ecfr.gov</a></li>
+<li>[官方] 美加税收<a href="#glossary-taxtreaty" class="g-term" data-term="taxtreaty">协定</a>合并文本 <a href="https://www.canada.ca/en/department-finance/programs/tax-policy/tax-treaties/country/united-states-america-convention-consolidated-1980-1983-1984-1995-1997-2007.html">canada.ca</a></li>
+<li>[二手] <a href="#glossary-cra" class="g-term" data-term="cra">CRA</a> 意见 2011-0428781E5（<a href="#glossary-llc" class="g-term" data-term="llc">LLC</a> 在加拿大按公司课税）<a href="https://taxinterpretations.com/cra/severed-letters/2011-0428781e5">taxinterpretations.com</a>；加拿大税务基金会 2022 <a href="https://www.ctf.ca/EN/EN/Newsletters/Canadian_Tax_Focus/2022/1/220112.aspx">ctf.ca</a></li>
+<li>[官方] <a href="#glossary-cra" class="g-term" data-term="cra">CRA</a> 离开加拿大 <a href="https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/leaving-canada-emigrants.html">canada.ca</a></li>
 <li>[官方] 台湾财政部 居住者认定 <a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/taxation-scope/filing/kEv9wMB">etax.nat.gov.tw</a>；台北国税局 基本税额 <a href="https://www.ntbt.gov.tw/singlehtml/65b820ab9b03480b81450179f235fc13?cntId=8904f83723404b21b20a9b0d30c9bb24">ntbt.gov.tw</a></li>
-<li>[官方] FinCEN BOI <a href="https://fincen.gov/boi">fincen.gov/boi</a>；财政部新闻稿 2026-08-11 <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/4247aec">govdelivery</a></li>
-<li>[官方] IRS SS-4 说明 <a href="https://www.irs.gov/instructions/iss4">iss4</a>；邮寄 / 传真地址 <a href="https://www.irs.gov/filing/where-to-file-your-taxes-for-form-ss-4">where-to-file SS-4</a></li>
-<li>[官方] IRS Form 5471 <a href="https://www.irs.gov/individuals/international-taxpayers/certain-taxpayers-related-to-foreign-corporations-must-file-form-5471">irs.gov 5471</a>；Form 8938 与 FBAR <a href="https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements">irs.gov 8938/FBAR</a></li>
-<li>[官方] NRS 76 <a href="https://www.leg.state.nv.us/NRS/NRS-076.html">NRS-076</a>；NRS 86 <a href="https://www.leg.state.nv.us/NRS/NRS-086.html">NRS-086</a></li>
-<li>[二手] NRS 78.150 <a href="https://nevada.public.law/statutes/nrs_78.150">nevada.public.law 78.150</a>；NRS 78.760 <a href="https://nevada.public.law/statutes/nrs_78.760">78.760</a>（官方条文转载站）</li>
-<li>[官方] NV 税务局 商务税 <a href="https://tax.nv.gov/tax-types/commerce-tax/">commerce-tax</a>；销售 / 使用税 <a href="https://tax.nv.gov/tax-types/sales-tax-use-tax/">sales-tax-use-tax</a>；MBT FAQ <a href="https://tax.nv.gov/faqs/modified-business-tax-faqs/">MBT FAQ</a></li>
-<li>[官方] NV DIR 工伤保险 FAQ <a href="https://dir.nv.gov/uploadedfiles/dirnvgov/content/WCS/EmployersDocs/EmployerFAQ.pdf">dir.nv.gov</a></li>
+<li>[官方] <a href="#glossary-fincen" class="g-term" data-term="fincen">FinCEN</a> <a href="#glossary-boi" class="g-term" data-term="boi">BOI</a> <a href="https://fincen.gov/boi">fincen.gov/boi</a>；财政部新闻稿 2026-08-11 <a href="https://content.govdelivery.com/accounts/USTREAS/bulletins/4247aec">govdelivery</a></li>
+<li>[官方] <a href="#glossary-irs" class="g-term" data-term="irs">IRS</a> <a href="#glossary-ss4" class="g-term" data-term="ss4">SS-4</a> 说明 <a href="https://www.irs.gov/instructions/iss4">iss4</a>；邮寄 / 传真地址 <a href="https://www.irs.gov/filing/where-to-file-your-taxes-for-form-ss-4">where-to-file <a href="#glossary-ss4" class="g-term" data-term="ss4">SS-4</a></a></li>
+<li>[官方] <a href="#glossary-irs" class="g-term" data-term="irs">IRS</a> <a href="#glossary-f5471" class="g-term" data-term="f5471">Form 5471</a> <a href="https://www.irs.gov/individuals/international-taxpayers/certain-taxpayers-related-to-foreign-corporations-must-file-form-5471">irs.gov <a href="#glossary-f5471" class="g-term" data-term="f5471">5471</a></a>；<a href="#glossary-f8938" class="g-term" data-term="f8938">Form 8938</a> 与 <a href="#glossary-fbar" class="g-term" data-term="fbar">FBAR</a> <a href="https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements">irs.gov 8938/<a href="#glossary-fbar" class="g-term" data-term="fbar">FBAR</a></a></li>
+<li>[官方] <a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a> 76 <a href="https://www.leg.state.nv.us/NRS/NRS-076.html"><a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a>-076</a>；<a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a> 86 <a href="https://www.leg.state.nv.us/NRS/NRS-086.html"><a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a>-086</a></li>
+<li>[二手] <a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a> 78.150 <a href="https://nevada.public.law/statutes/nrs_78.150">nevada.public.law 78.150</a>；<a href="#glossary-nrs" class="g-term" data-term="nrs">NRS</a> 78.760 <a href="https://nevada.public.law/statutes/nrs_78.760">78.760</a>（官方条文转载站）</li>
+<li>[官方] <a href="#glossary-nvst" class="g-term" data-term="nvst">NV</a> 税务局 <a href="#glossary-commerce" class="g-term" data-term="commerce">商务税</a> <a href="https://tax.nv.gov/tax-types/commerce-tax/">commerce-tax</a>；<a href="#glossary-sut" class="g-term" data-term="sut">销售 / 使用税</a> <a href="https://tax.nv.gov/tax-types/sales-tax-use-tax/">sales-tax-use-tax</a>；<a href="#glossary-mbt" class="g-term" data-term="mbt">MBT</a> FAQ <a href="https://tax.nv.gov/faqs/modified-business-tax-faqs/"><a href="#glossary-mbt" class="g-term" data-term="mbt">MBT</a> FAQ</a></li>
+<li>[官方] <a href="#glossary-nvdir" class="g-term" data-term="nvdir">NV DIR</a> <a href="#glossary-wc" class="g-term" data-term="wc">工伤保险</a> FAQ <a href="https://dir.nv.gov/uploadedfiles/dirnvgov/content/WCS/EmployersDocs/EmployerFAQ.pdf">dir.nv.gov</a></li>
 <li>[官方] Henderson 营业执照入门 <a href="https://www.cityofhenderson.com/government/departments/finance/business-licensing/apply-for-a-business-license/">cityofhenderson.com</a></li>
-<li>[内部] incentives/NV_Tax_Abatement_Check_20261111.md；项目追踪表 1.04；labour_nv 劳工研究 2026-12-13（MBT 1.17%、NV 无个人所得税）</li>
+<li>[内部] incentives/<a href="#glossary-nvst" class="g-term" data-term="nvst">NV</a>_Tax_Abatement_Check_20261111.md；项目追踪表 1.04；labour_nv 劳工研究 2026-12-13（<a href="#glossary-mbt" class="g-term" data-term="mbt">MBT</a> 1.17%、<a href="#glossary-nvst" class="g-term" data-term="nvst">NV</a> 无个人所得税）</li>
 </ol></details></div>
-</div></body></html>
+</div></div>
+<div class="wrap" id="page2" hidden>
+<div class="ghead"><h1>专有名词与缩写词典（Glossary）</h1><span class="badge" id="gCount">96 条</span><button type="button" class="gback top">← 返回图解</button></div>
+<div class="gsub">点图解中带虚线下划线的词，可随时查看解释。解释只依据本次核查的官方口径；未核实的内容已注明。</div>
+<div class="gtools"><input type="search" id="gSearch" placeholder="搜索缩写、英文全称或中文…" aria-label="搜索词典"><div class="cps"><button type="button" class="cp on" data-cat="all">全部</button><button type="button" class="cp" data-cat="visa">签证与入境</button><button type="button" class="cp" data-cat="corp">公司登记与联邦合规</button><button type="button" class="cp" data-cat="tax">跨境税务与申报</button><button type="button" class="cp" data-cat="nv">内华达与厂房合规</button></div></div>
+<div class="gnone" id="gNone" hidden>没有符合的词条。</div>
+<div class="ggrid"><div class="gcard" id="glossary-fam" data-cat="visa" data-hay="9 fam foreign affairs manual, volume 9 美国国务院《外交事务手册》第 9 卷（签证） 美国国务院给领馆签证官员的操作指引。9 fam 402.9 讲 e 类签证，其中 402.9-4(b)d 规定双重国籍所有人只能选定一个条约国国籍。 签证与入境 9 fam">
+<div class="gh"><span class="gt">9 FAM</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Foreign Affairs Manual, Volume 9</div><div class="gzh">美国国务院《外交事务手册》第 9 卷（签证）</div>
+<div class="gd">美国国务院给领馆签证官员的操作指引。9 FAM 402.9 讲 E 类签证，其中 402.9-4(B)d 规定双重国籍所有人只能选定一个条约国国籍。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ait" data-cat="visa" data-hay="ait american institute in taiwan 美国在台协会 依《台湾关系法》，台湾与美国之间的 e-1/e-2 协定由美国在台协会以非官方形式执行；台湾籍申请人一般在 ait 办理签证。 签证与入境 ait">
+<div class="gh"><span class="gt">AIT</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">American Institute in Taiwan</div><div class="gzh">美国在台协会</div>
+<div class="gd">依《台湾关系法》，台湾与美国之间的 E-1/E-2 协定由美国在台协会以非官方形式执行；台湾籍申请人一般在 AIT 办理签证。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-b1" data-cat="visa" data-hay="b-1 b-1 temporary business visitor b-1 商务访客 短期商务访问身份。可谈合同、与业务伙伴商谈、出席董事会、考察投资；不能在美国从事生产性劳动或积极参与公司经营管理。通常停留 1–6 个月。 签证与入境 b-1">
+<div class="gh"><span class="gt">B-1</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">B-1 Temporary Business Visitor</div><div class="gzh">B-1 商务访客</div>
+<div class="gd">短期商务访问身份。可谈合同、与业务伙伴商谈、出席董事会、考察投资；不能在美国从事生产性劳动或积极参与公司经营管理。通常停留 1–6 个月。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cbp" data-cat="visa" data-hay="cbp u.s. customs and border protection 美国海关与边境保护局 负责在入境口岸和预检处审查入境人员的美国机构。加拿大公民可在口岸或预检处向 cbp 申请 tn 或 l 类身份。 签证与入境 cbp">
+<div class="gh"><span class="gt">CBP</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">U.S. Customs and Border Protection</div><div class="gzh">美国海关与边境保护局</div>
+<div class="gd">负责在入境口岸和预检处审查入境人员的美国机构。加拿大公民可在口岸或预检处向 CBP 申请 TN 或 L 类身份。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cfr" data-cat="visa" data-hay="cfr code of federal regulations 美国联邦法规汇编 美国联邦行政法规的汇编。例如 8 cfr 248.2（不得转换身份的类别）、22 cfr 41.2（签证豁免）、8 cfr 214.6（tn）。 签证与入境 cfr">
+<div class="gh"><span class="gt">CFR</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Code of Federal Regulations</div><div class="gzh">美国联邦法规汇编</div>
+<div class="gd">美国联邦行政法规的汇编。例如 8 CFR 248.2（不得转换身份的类别）、22 CFR 41.2（签证豁免）、8 CFR 214.6（TN）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-consulate" data-cat="visa" data-hay="consular visa consular visa issuance 领馆签证 由美国驻外使领馆签发、贴在护照上的签证。e-2 须经领馆签发；加拿大公民申请 e 类身份也须持签证（22 cfr 41.2(l)）。 签证与入境 领馆签证 领馆">
+<div class="gh"><span class="gt">Consular Visa</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Consular visa issuance</div><div class="gzh">领馆签证</div>
+<div class="gd">由美国驻外使领馆签发、贴在护照上的签证。E-2 须经领馆签发；加拿大公民申请 E 类身份也须持签证（22 CFR 41.2(l)）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cos" data-cat="visa" data-hay="cos change of status 境内转换身份 已在美国境内且处于合法非移民身份的人，向 uscis 申请改换成另一种非移民身份，例如转成 e-2。按 vwp 入境的人不可以转换。转换身份不等于取得签证，离境后再入境仍需签证。 签证与入境 境内转换身份 转换身份">
+<div class="gh"><span class="gt">COS</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Change of Status</div><div class="gzh">境内转换身份</div>
+<div class="gd">已在美国境内且处于合法非移民身份的人，向 USCIS 申请改换成另一种非移民身份，例如转成 E-2。按 VWP 入境的人不可以转换。转换身份不等于取得签证，离境后再入境仍需签证。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-dualnat" data-cat="visa" data-hay="dual nationality dual nationality 双重国籍 同时具有两个国家国籍。办 e-2 时，双重国籍所有人必须选定一个国籍，该企业和全部 e 签证员工都以这一个国籍为准。 签证与入境 双重国籍">
+<div class="gh"><span class="gt">Dual Nationality</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Dual nationality</div><div class="gzh">双重国籍</div>
+<div class="gd">同时具有两个国家国籍。办 E-2 时，双重国籍所有人必须选定一个国籍，该企业和全部 E 签证员工都以这一个国籍为准。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-e2" data-cat="visa" data-hay="e-2 e-2 treaty investor e-2 条约投资人 条约国国民在美国企业投入实质资本并可开发、主导该企业时使用的签证。加拿大和台湾都是 e-2 条约地区；两国签证都是多次入境、60 个月。首次停留最长 2 年，可延期。加拿大公民也必须到领馆取得 e-2 签证。 签证与入境 e-2">
+<div class="gh"><span class="gt">E-2</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">E-2 Treaty Investor</div><div class="gzh">E-2 条约投资人</div>
+<div class="gd">条约国国民在美国企业投入实质资本并可开发、主导该企业时使用的签证。加拿大和台湾都是 E-2 条约地区；两国签证都是多次入境、60 个月。首次停留最长 2 年，可延期。加拿大公民也必须到领馆取得 E-2 签证。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-esta" data-cat="visa" data-hay="esta electronic system for travel authorization 电子旅行授权 使用免签证计划（vwp）入境前须在线取得的旅行授权。台湾护照走 vwp 入境时需要 esta；加拿大公民免签入境不需要。 签证与入境 esta">
+<div class="gh"><span class="gt">ESTA</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Electronic System for Travel Authorization</div><div class="gzh">电子旅行授权</div>
+<div class="gd">使用免签证计划（VWP）入境前须在线取得的旅行授权。台湾护照走 VWP 入境时需要 ESTA；加拿大公民免签入境不需要。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-i129" data-cat="visa" data-hay="i-129 form i-129, petition for a nonimmigrant worker 非移民工作者申请表 雇主或投资人向 uscis 申请非移民工作身份的表格，例如境内转换到 e-2，或 l-1 申请。人在美国境外时不能用 i-129 申请 e-2。 签证与入境 i-129">
+<div class="gh"><span class="gt">I-129</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Form I-129, Petition for a Nonimmigrant Worker</div><div class="gzh">非移民工作者申请表</div>
+<div class="gd">雇主或投资人向 USCIS 申请非移民工作身份的表格，例如境内转换到 E-2，或 L-1 申请。人在美国境外时不能用 I-129 申请 E-2。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-l1a" data-cat="visa" data-hay="l-1a l-1a intracompany transferee executive or manager l-1a 跨国企业高管或经理 把海外关联公司的高管或经理调到美国关联公司的身份。本人须在入境前 3 年内在海外关联公司连续担任高管或经理满 1 年。l-1a 累计最长 7 年。加拿大公民可在入境口岸或预检处申请。 签证与入境 l-1a">
+<div class="gh"><span class="gt">L-1A</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">L-1A Intracompany Transferee Executive or Manager</div><div class="gzh">L-1A 跨国企业高管或经理</div>
+<div class="gd">把海外关联公司的高管或经理调到美国关联公司的身份。本人须在入境前 3 年内在海外关联公司连续担任高管或经理满 1 年。L-1A 累计最长 7 年。加拿大公民可在入境口岸或预检处申请。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-newoffice" data-cat="visa" data-hay="new office new office (l-1) 新设办公室 海外公司在美国还没有关联办公室时，派高管或经理来设立。须已取得足够的经营场所，美国办公室须在获批后 1 年内能支撑一个高管或经理职位；首次停留最长 1 年。 签证与入境 新设办公室">
+<div class="gh"><span class="gt">New Office</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">New Office (L-1)</div><div class="gzh">新设办公室</div>
+<div class="gd">海外公司在美国还没有关联办公室时，派高管或经理来设立。须已取得足够的经营场所，美国办公室须在获批后 1 年内能支撑一个高管或经理职位；首次停留最长 1 年。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-poe" data-cat="visa" data-hay="poe port of entry 入境口岸 进入美国时接受入境审查的地点，包括陆路口岸、机场和预检处。 签证与入境 入境口岸">
+<div class="gh"><span class="gt">POE</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Port of Entry</div><div class="gzh">入境口岸</div>
+<div class="gd">进入美国时接受入境审查的地点，包括陆路口岸、机场和预检处。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-preclearance" data-cat="visa" data-hay="preclearance preclearance 预检 设在加拿大等地机场的美国入境审查设施，旅客登机前完成入境审查。cbp 指定的 14 个 tn/l-1 优化办理口岸中有 4 个是预检处。 签证与入境 预检处 预检">
+<div class="gh"><span class="gt">Preclearance</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Preclearance</div><div class="gzh">预检</div>
+<div class="gd">设在加拿大等地机场的美国入境审查设施，旅客登机前完成入境审查。CBP 指定的 14 个 TN/L-1 优化办理口岸中有 4 个是预检处。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-reciprocity" data-cat="visa" data-hay="reciprocity schedule visa reciprocity and civil documents by country 签证互惠表 美国国务院按国家列出各类签证的互惠费、入境次数和有效期。加拿大和台湾的 e-2 都是多次入境、60 个月、互惠费 none。 签证与入境 互惠费 互惠表">
+<div class="gh"><span class="gt">Reciprocity Schedule</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Visa Reciprocity and Civil Documents by Country</div><div class="gzh">签证互惠表</div>
+<div class="gd">美国国务院按国家列出各类签证的互惠费、入境次数和有效期。加拿大和台湾的 E-2 都是多次入境、60 个月、互惠费 None。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-tn" data-cat="visa" data-hay="tn tn usmca professional tn 专业人员身份 美国－墨西哥－加拿大协定（usmca）下，加拿大和墨西哥专业人员赴美从事专业工作的身份。不允许实质自雇；服务对象是本人作为唯一或控股股东的公司，即视为自雇（8 cfr 214.6）。 签证与入境 tn">
+<div class="gh"><span class="gt">TN</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">TN USMCA Professional</div><div class="gzh">TN 专业人员身份</div>
+<div class="gd">美国－墨西哥－加拿大协定（USMCA）下，加拿大和墨西哥专业人员赴美从事专业工作的身份。不允许实质自雇；服务对象是本人作为唯一或控股股东的公司，即视为自雇（8 CFR 214.6）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-treaty" data-cat="visa" data-hay="treaty country treaty country 条约国 / 条约地区 与美国订有通商航海条约或同等安排、其国民可申请 e-1/e-2 的国家或地区。企业的 e 签证国籍看股东的国籍，不看注册地。 签证与入境 条约地区 条约国">
+<div class="gh"><span class="gt">Treaty Country</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Treaty country</div><div class="gzh">条约国 / 条约地区</div>
+<div class="gd">与美国订有通商航海条约或同等安排、其国民可申请 E-1/E-2 的国家或地区。企业的 E 签证国籍看股东的国籍，不看注册地。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-uscis" data-cat="visa" data-hay="uscis u.s. citizenship and immigration services 美国公民及移民服务局 负责审理境内移民申请的美国机构，例如境内转换身份、延期停留，以及 l-1 的 i-129 申请。 签证与入境 uscis">
+<div class="gh"><span class="gt">USCIS</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">U.S. Citizenship and Immigration Services</div><div class="gzh">美国公民及移民服务局</div>
+<div class="gd">负责审理境内移民申请的美国机构，例如境内转换身份、延期停留，以及 L-1 的 I-129 申请。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-vwp" data-cat="visa" data-hay="vwp visa waiver program 免签证计划 部分国家和地区的公民可免签证以商务或旅游身份入境，每次最多 90 天。按免签条款入境的人，不能在美国境内转换身份（8 cfr 248.2）。 签证与入境 vwp 免签计划">
+<div class="gh"><span class="gt">VWP</span><span class="gc c-visa">签证与入境</span></div>
+<div class="gen">Visa Waiver Program</div><div class="gzh">免签证计划</div>
+<div class="gd">部分国家和地区的公民可免签证以商务或旅游身份入境，每次最多 90 天。按免签条款入境的人，不能在美国境内转换身份（8 CFR 248.2）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-articles" data-cat="corp" data-hay="articles articles of incorporation / articles of organization 公司章程 / 设立文件 向州务卿提交、据以成立公司（articles of incorporation）或 llc（articles of organization）的文件。内华达公司设立费按授权股本计算，授权股本 ≤$75,000 时为 $75。 公司登记与联邦合规 设立文件 公司章程">
+<div class="gh"><span class="gt">Articles</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Articles of Incorporation / Articles of Organization</div><div class="gzh">公司章程 / 设立文件</div>
+<div class="gd">向州务卿提交、据以成立公司（Articles of Incorporation）或 LLC（Articles of Organization）的文件。内华达公司设立费按授权股本计算，授权股本 ≤$75,000 时为 $75。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-authcap" data-cat="corp" data-hay="authorized capital authorized capital stock 授权股本 公司章程授权发行的股份总额（股数 × 面值，无面值股按每股 $1 计）。内华达公司的设立费和年度名单费按授权股本分档。 公司登记与联邦合规 授权股本">
+<div class="gh"><span class="gt">Authorized Capital</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Authorized capital stock</div><div class="gzh">授权股本</div>
+<div class="gd">公司章程授权发行的股份总额（股数 × 面值，无面值股按每股 $1 计）。内华达公司的设立费和年度名单费按授权股本分档。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ubo" data-cat="corp" data-hay="beneficial owner beneficial owner 受益所有人 最终拥有或控制一家公司的自然人。银行开户和 boi 申报都会追查到最终受益所有人。 公司登记与联邦合规 最终自然人股东 最终股东 受益所有人">
+<div class="gh"><span class="gt">Beneficial Owner</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Beneficial owner</div><div class="gzh">受益所有人</div>
+<div class="gd">最终拥有或控制一家公司的自然人。银行开户和 BOI 申报都会追查到最终受益所有人。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-boi" data-cat="corp" data-hay="boi beneficial ownership information 受益所有人信息 关于最终拥有或控制一家公司的个人的信息。fincen 2026-08-11 最终规则（2026-08-14 生效）后，在美国注册的公司永久豁免申报；在外国成立、到美国某州登记经营的公司仍须申报。 公司登记与联邦合规 boi 受益所有人">
+<div class="gh"><span class="gt">BOI</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Beneficial Ownership Information</div><div class="gzh">受益所有人信息</div>
+<div class="gd">关于最终拥有或控制一家公司的个人的信息。FinCEN 2026-08-11 最终规则（2026-08-14 生效）后，在美国注册的公司永久豁免申报；在外国成立、到美国某州登记经营的公司仍须申报。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ccorp" data-cat="corp" data-hay="c-corp c corporation c 公司 按美国联邦所得税法作为独立纳税主体的公司，公司层面缴税。对加拿大税务居民来说，通常比个人直持美国 llc 更适合作为美国运营实体，具体由跨境 cpa 定。 公司登记与联邦合规 c-corp">
+<div class="gh"><span class="gt">C-Corp</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">C Corporation</div><div class="gzh">C 公司</div>
+<div class="gd">按美国联邦所得税法作为独立纳税主体的公司，公司层面缴税。对加拿大税务居民来说，通常比个人直持美国 LLC 更适合作为美国运营实体，具体由跨境 CPA 定。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cf" data-cat="corp" data-hay="cf kpr safetywear mfg. canada ltd. cf（加拿大公司） kpr 在加拿大的公司之一。美国实体是否由加拿大公司控股，是需要先决定的问题之一。 公司登记与联邦合规 cf">
+<div class="gh"><span class="gt">CF</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">KPR SAFETYWEAR MFG. CANADA LTD.</div><div class="gzh">CF（加拿大公司）</div>
+<div class="gd">KPR 在加拿大的公司之一。美国实体是否由加拿大公司控股，是需要先决定的问题之一。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ct" data-cat="corp" data-hay="ct king power safety canada ltd. ct（加拿大公司） kpr 在加拿大的公司之一。 公司登记与联邦合规 ct">
+<div class="gh"><span class="gt">CT</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">King Power Safety Canada Ltd.</div><div class="gzh">CT（加拿大公司）</div>
+<div class="gd">KPR 在加拿大的公司之一。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cta" data-cat="corp" data-hay="cta corporate transparency act 公司透明法案 要求特定公司向 fincen 申报受益所有人信息（boi）的美国联邦法律。 公司登记与联邦合规 cta 公司透明法案">
+<div class="gh"><span class="gt">CTA</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Corporate Transparency Act</div><div class="gzh">公司透明法案</div>
+<div class="gd">要求特定公司向 FinCEN 申报受益所有人信息（BOI）的美国联邦法律。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-disregarded" data-cat="corp" data-hay="disregarded entity disregarded entity 不单独存在的实体 美国联邦税上不被当作与所有人分开的实体；单成员 llc 默认属于此类。 公司登记与联邦合规 不单独存在的实体">
+<div class="gh"><span class="gt">Disregarded Entity</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Disregarded entity</div><div class="gzh">不单独存在的实体</div>
+<div class="gd">美国联邦税上不被当作与所有人分开的实体；单成员 LLC 默认属于此类。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ein" data-cat="corp" data-hay="ein employer identification number 雇主识别号 irs 发给企业的 9 位税务编号，用于报税、雇人和开银行账户。 公司登记与联邦合规 ein">
+<div class="gh"><span class="gt">EIN</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Employer Identification Number</div><div class="gzh">雇主识别号</div>
+<div class="gd">IRS 发给企业的 9 位税务编号，用于报税、雇人和开银行账户。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-fincen" data-cat="corp" data-hay="fincen financial crimes enforcement network 美国财政部金融犯罪执法网络 美国财政部下属机构，负责 boi 申报制度，也负责接收 fbar（fincen 114）。 公司登记与联邦合规 fincen">
+<div class="gh"><span class="gt">FinCEN</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Financial Crimes Enforcement Network</div><div class="gzh">美国财政部金融犯罪执法网络</div>
+<div class="gd">美国财政部下属机构，负责 BOI 申报制度，也负责接收 FBAR（FinCEN 114）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ss4" data-cat="corp" data-hay="form ss-4 form ss-4, application for employer identification number ein 申请表 申请 ein 的表格。负责人没有 ssn、ein 或 itin 时不能在线申请，须传真或邮寄 ss-4；主要营业地在美国的，传真 855-641-6935。 公司登记与联邦合规 form ss-4 ss-4">
+<div class="gh"><span class="gt">Form SS-4</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Form SS-4, Application for Employer Identification Number</div><div class="gzh">EIN 申请表</div>
+<div class="gd">申请 EIN 的表格。负责人没有 SSN、EIN 或 ITIN 时不能在线申请，须传真或邮寄 SS-4；主要营业地在美国的，传真 855-641-6935。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-list" data-cat="corp" data-hay="initial / annual list initial list and annual list of officers / managers 初始名单 / 年度名单 内华达公司或 llc 须向州务卿提交的高管、董事或经理名单。公司初始名单 $150，年度名单 $150 起、按授权股本递增；llc 名单 $150。 公司登记与联邦合规 初始 / 年度名单 初始名单 年度名单 名单费">
+<div class="gh"><span class="gt">Initial / Annual List</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Initial List and Annual List of Officers / Managers</div><div class="gzh">初始名单 / 年度名单</div>
+<div class="gd">内华达公司或 LLC 须向州务卿提交的高管、董事或经理名单。公司初始名单 $150，年度名单 $150 起、按授权股本递增；LLC 名单 $150。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-itin" data-cat="corp" data-hay="itin individual taxpayer identification number 个人报税识别号码 irs 发给没有、也不符合资格取得 ssn 的个人的税号，用于报税。 公司登记与联邦合规 itin">
+<div class="gh"><span class="gt">ITIN</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Individual Taxpayer Identification Number</div><div class="gzh">个人报税识别号码</div>
+<div class="gd">IRS 发给没有、也不符合资格取得 SSN 的个人的税号，用于报税。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-kpr" data-cat="corp" data-hay="kpr kpr kpr 尊王（集团） boss 担任 gm 的安全鞋集团。在加拿大有 cf/ct，在中国、印尼、马来西亚等地有工厂。 公司登记与联邦合规 kpr">
+<div class="gh"><span class="gt">KPR</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">KPR</div><div class="gzh">KPR 尊王（集团）</div>
+<div class="gd">Boss 担任 GM 的安全鞋集团。在加拿大有 CF/CT，在中国、印尼、马来西亚等地有工厂。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-kyc" data-cat="corp" data-hay="kyc know your customer 客户身份审查 银行开户时核实客户身份、公司资料和最终受益所有人的审查程序。外国股东开美国公司账户的具体要求，各银行不同，需直接向银行确认。 公司登记与联邦合规 股权穿透审查 kyc">
+<div class="gh"><span class="gt">KYC</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Know Your Customer</div><div class="gzh">客户身份审查</div>
+<div class="gd">银行开户时核实客户身份、公司资料和最终受益所有人的审查程序。外国股东开美国公司账户的具体要求，各银行不同，需直接向银行确认。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-llc" data-cat="corp" data-hay="llc limited liability company 有限责任公司 美国州法下的企业形式。美国联邦税默认：单成员 llc 视为不单独存在的实体，多成员 llc 视为合伙；可用 form 8832 选择按公司课税。加拿大 cra 则把美国 llc 当作公司看待。 公司登记与联邦合规 llc">
+<div class="gh"><span class="gt">LLC</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Limited Liability Company</div><div class="gzh">有限责任公司</div>
+<div class="gd">美国州法下的企业形式。美国联邦税默认：单成员 LLC 视为不单独存在的实体，多成员 LLC 视为合伙；可用 Form 8832 选择按公司课税。加拿大 CRA 则把美国 LLC 当作公司看待。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-member" data-cat="corp" data-hay="member (llc) llc member llc 成员（所有人） llc 的所有人。成员可以是个人、公司或其他实体。 公司登记与联邦合规 单成员 多成员">
+<div class="gh"><span class="gt">Member (LLC)</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">LLC member</div><div class="gzh">LLC 成员（所有人）</div>
+<div class="gd">LLC 的所有人。成员可以是个人、公司或其他实体。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-nvsos" data-cat="corp" data-hay="nv sos nevada secretary of state 内华达州务卿 负责内华达公司、llc 登记以及州营业执照的州政府机关。 公司登记与联邦合规 州务卿 州登记">
+<div class="gh"><span class="gt">NV SOS</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Nevada Secretary of State</div><div class="gzh">内华达州务卿</div>
+<div class="gd">负责内华达公司、LLC 登记以及州营业执照的州政府机关。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-passthrough" data-cat="corp" data-hay="pass-through pass-through entity 穿透实体 本身一般不缴所得税、收入直接归到所有人名下课税的实体，例如美国默认分类下的 llc 或合伙。 公司登记与联邦合规 穿透">
+<div class="gh"><span class="gt">Pass-through</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Pass-through entity</div><div class="gzh">穿透实体</div>
+<div class="gd">本身一般不缴所得税、收入直接归到所有人名下课税的实体，例如美国默认分类下的 LLC 或合伙。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-registeredagent" data-cat="corp" data-hay="registered agent registered agent 注册代理人 在州内有地址、代公司接收法律文书和政府通知的人或机构。内华达州注册的公司须指定注册代理人。 公司登记与联邦合规 注册代理人">
+<div class="gh"><span class="gt">Registered Agent</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Registered Agent</div><div class="gzh">注册代理人</div>
+<div class="gd">在州内有地址、代公司接收法律文书和政府通知的人或机构。内华达州注册的公司须指定注册代理人。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-resp" data-cat="corp" data-hay="responsible party responsible party 税务负责人 ss-4 上填写的、最终拥有或控制该实体的个人。在线申请 ein 时，负责人须有 ssn、ein 或 itin。 公司登记与联邦合规 负责人 税务负责人">
+<div class="gh"><span class="gt">Responsible Party</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Responsible party</div><div class="gzh">税务负责人</div>
+<div class="gd">SS-4 上填写的、最终拥有或控制该实体的个人。在线申请 EIN 时，负责人须有 SSN、EIN 或 ITIN。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-silverflume" data-cat="corp" data-hay="silverflume silverflume, nevada&#x27;s business portal 内华达州企业线上门户 内华达州的企业线上办理平台，可注册企业和州营业执照，也可一并办理州税务局登记、工伤保险声明，以及 henderson 市营业执照申请。 公司登记与联邦合规 silverflume">
+<div class="gh"><span class="gt">SilverFlume</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">SilverFlume, Nevada&#x27;s Business Portal</div><div class="gzh">内华达州企业线上门户</div>
+<div class="gd">内华达州的企业线上办理平台，可注册企业和州营业执照，也可一并办理州税务局登记、工伤保险声明，以及 Henderson 市营业执照申请。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ssn" data-cat="corp" data-hay="ssn social security number 社会安全号码 美国个人的社会保障号码，也用作个人税号。 公司登记与联邦合规 ssn">
+<div class="gh"><span class="gt">SSN</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Social Security Number</div><div class="gzh">社会安全号码</div>
+<div class="gd">美国个人的社会保障号码，也用作个人税号。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-summitz" data-cat="corp" data-hay="summitz summitz summitz（现有美国公司） 项目追踪表 1.04「法人主体决策：新设公司 还是 并入 summitz」仍待 boss 决定。 公司登记与联邦合规 summitz">
+<div class="gh"><span class="gt">Summitz</span><span class="gc c-corp">公司登记与联邦合规</span></div>
+<div class="gen">Summitz</div><div class="gzh">Summitz（现有美国公司）</div>
+<div class="gd">项目追踪表 1.04「法人主体决策：新设公司 还是 并入 Summitz」仍待 Boss 决定。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-amt" data-cat="tax" data-hay="amt income basic tax (taiwan alternative minimum tax) 台湾最低税负制（基本税额） 台湾把海外所得等项目计入基本所得额后计算的最低税负。2025 年度申报口径：申报户海外所得满 nt$100 万全额计入；基本所得额 ≤nt$750 万不用申报基本税额；基本税额＝（基本所得额−750 万）×20%。 跨境税务与申报 最低税负">
+<div class="gh"><span class="gt">AMT</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Income Basic Tax (Taiwan Alternative Minimum Tax)</div><div class="gzh">台湾最低税负制（基本税额）</div>
+<div class="gd">台湾把海外所得等项目计入基本所得额后计算的最低税负。2025 年度申报口径：申报户海外所得满 NT$100 万全额计入；基本所得额 ≤NT$750 万不用申报基本税额；基本税额＝（基本所得额−750 万）×20%。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-basicincome" data-cat="tax" data-hay="basic income basic income amount 基本所得额 台湾最低税负制下，把综合所得净额加上海外所得等项目后的金额。 跨境税务与申报 基本所得额">
+<div class="gh"><span class="gt">Basic Income</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Basic income amount</div><div class="gzh">基本所得额</div>
+<div class="gd">台湾最低税负制下，把综合所得净额加上海外所得等项目后的金额。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cfc" data-cat="tax" data-hay="cfc controlled foreign corporation 受控外国公司 由本国税务居民控制的外国公司，可能适用 cfc 税制或申报要求。台湾自 2023-01-01 起施行个人 cfc 制度。 跨境税务与申报 cfc">
+<div class="gh"><span class="gt">CFC</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Controlled Foreign Corporation</div><div class="gzh">受控外国公司</div>
+<div class="gd">由本国税务居民控制的外国公司，可能适用 CFC 税制或申报要求。台湾自 2023-01-01 起施行个人 CFC 制度。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cpa" data-cat="tax" data-hay="cpa certified public accountant 注册会计师 执业会计师。跨境税务结构应请同时熟悉美国、加拿大、台湾税务的 cpa 确认。 跨境税务与申报 cpa">
+<div class="gh"><span class="gt">CPA</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Certified Public Accountant</div><div class="gzh">注册会计师</div>
+<div class="gd">执业会计师。跨境税务结构应请同时熟悉美国、加拿大、台湾税务的 CPA 确认。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-cra" data-cat="tax" data-hay="cra canada revenue agency 加拿大税务局 加拿大联邦税务机构。cra 的意见是：美国 llc 不论在美国如何分类，在加拿大都按公司课税。 跨境税务与申报 cra">
+<div class="gh"><span class="gt">CRA</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Canada Revenue Agency</div><div class="gzh">加拿大税务局</div>
+<div class="gd">加拿大联邦税务机构。CRA 的意见是：美国 LLC 不论在美国如何分类，在加拿大都按公司课税。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-deemeddisp" data-cat="tax" data-hay="deemed disposition deemed disposition 视同出售 实际上没有出售，但税法上当作已经出售来计算损益的处理方式。加拿大离境税就是一种视同出售。 跨境税务与申报 视同出售">
+<div class="gh"><span class="gt">Deemed Disposition</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Deemed disposition</div><div class="gzh">视同出售</div>
+<div class="gd">实际上没有出售，但税法上当作已经出售来计算损益的处理方式。加拿大离境税就是一种视同出售。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-departure" data-cat="tax" data-hay="departure tax departure tax (deemed disposition) 加拿大离境税（视同出售） 离开加拿大成为非居民时，部分财产视为按公允市价出售并立即以同一价格重新取得，可能要申报资本利得。 跨境税务与申报 离境税 视为按市价出售">
+<div class="gh"><span class="gt">Departure Tax</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Departure tax (deemed disposition)</div><div class="gzh">加拿大离境税（视同出售）</div>
+<div class="gd">离开加拿大成为非居民时，部分财产视为按公允市价出售并立即以同一价格重新取得，可能要申报资本利得。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-estatetax" data-cat="tax" data-hay="estate tax u.s. estate tax 美国遗产税 对去世者遗产征收的美国联邦税。非居民非公民只就美国境内资产课税；加拿大居民可按美加协定取得比例统一抵免。 跨境税务与申报 遗产税 比例抵免">
+<div class="gh"><span class="gt">Estate Tax</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">U.S. estate tax</div><div class="gzh">美国遗产税</div>
+<div class="gd">对去世者遗产征收的美国联邦税。非居民非公民只就美国境内资产课税；加拿大居民可按美加协定取得比例统一抵免。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-fbar" data-cat="tax" data-hay="fbar report of foreign bank and financial accounts (fincen form 114) 外国银行及金融账户报告 美国人士的境外金融账户合计在一年中任何时候超过 $10,000，须向 fincen 申报。 跨境税务与申报 fbar">
+<div class="gh"><span class="gt">FBAR</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Report of Foreign Bank and Financial Accounts (FinCEN Form 114)</div><div class="gzh">外国银行及金融账户报告</div>
+<div class="gd">美国人士的境外金融账户合计在一年中任何时候超过 $10,000，须向 FinCEN 申报。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-f5471" data-cat="tax" data-hay="form 5471 form 5471, information return of u.s. persons with respect to certain foreign corporations 美国人士持有特定外国公司信息申报表 与外国公司有一定持股或职务关系的美国人士（含美国税务居民）可能须按每家外国公司分别申报；漏报有重罚，并可能影响外国税收抵免。 跨境税务与申报 form 5471 5471">
+<div class="gh"><span class="gt">Form 5471</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Form 5471, Information Return of U.S. Persons With Respect to Certain Foreign Corporations</div><div class="gzh">美国人士持有特定外国公司信息申报表</div>
+<div class="gd">与外国公司有一定持股或职务关系的美国人士（含美国税务居民）可能须按每家外国公司分别申报；漏报有重罚，并可能影响外国税收抵免。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-f706na" data-cat="tax" data-hay="form 706-na form 706-na, united states estate tax return for nonresident not a citizen 非居民非公民美国遗产税申报表 非美国居民且非美国公民去世时，美国境内资产超过 $60,000 的遗产须申报。 跨境税务与申报 form 706-na">
+<div class="gh"><span class="gt">Form 706-NA</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Form 706-NA, United States Estate Tax Return for Nonresident Not a Citizen</div><div class="gzh">非居民非公民美国遗产税申报表</div>
+<div class="gd">非美国居民且非美国公民去世时，美国境内资产超过 $60,000 的遗产须申报。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-f8832" data-cat="tax" data-hay="form 8832 form 8832, entity classification election 实体分类选择表 符合条件的实体（如 llc）用来选择联邦税务分类的表格，例如 llc 选择按公司课税。 跨境税务与申报 form 8832">
+<div class="gh"><span class="gt">Form 8832</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Form 8832, Entity Classification Election</div><div class="gzh">实体分类选择表</div>
+<div class="gd">符合条件的实体（如 LLC）用来选择联邦税务分类的表格，例如 LLC 选择按公司课税。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-f8833" data-cat="tax" data-hay="form 8833 form 8833, treaty-based return position disclosure 协定待遇披露表 纳税人主张税收协定待遇、且该待遇影响其美国税负时，用来披露的表格。 跨境税务与申报 form 8833">
+<div class="gh"><span class="gt">Form 8833</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Form 8833, Treaty-Based Return Position Disclosure</div><div class="gzh">协定待遇披露表</div>
+<div class="gd">纳税人主张税收协定待遇、且该待遇影响其美国税负时，用来披露的表格。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-f8840" data-cat="tax" data-hay="form 8840 form 8840, closer connection exception statement 更紧密联系例外声明 符合实质居留测试的人，若当年在美少于 183 天、在某外国有税务住所且与该国联系更紧密，可用此表主张仍为非居民。 跨境税务与申报 form 8840">
+<div class="gh"><span class="gt">Form 8840</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Form 8840, Closer Connection Exception Statement</div><div class="gzh">更紧密联系例外声明</div>
+<div class="gd">符合实质居留测试的人，若当年在美少于 183 天、在某外国有税务住所且与该国联系更紧密，可用此表主张仍为非居民。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-f8938" data-cat="tax" data-hay="form 8938 form 8938, statement of specified foreign financial assets 特定境外金融资产声明 美国税务居民持有的特定境外金融资产超过门槛时，随报税表提交。住在美国的单身人士：年末超过 $50,000，或年内超过 $75,000。 跨境税务与申报 form 8938">
+<div class="gh"><span class="gt">Form 8938</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Form 8938, Statement of Specified Foreign Financial Assets</div><div class="gzh">特定境外金融资产声明</div>
+<div class="gd">美国税务居民持有的特定境外金融资产超过门槛时，随报税表提交。住在美国的单身人士：年末超过 $50,000，或年内超过 $75,000。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ftc" data-cat="tax" data-hay="ftc foreign tax credit 外国税收抵免 用在外国已缴的所得税抵减本国应缴税款的机制。两国对同一实体定性不同时，可能出现抵免错配。 跨境税务与申报 外国税收抵免">
+<div class="gh"><span class="gt">FTC</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Foreign Tax Credit</div><div class="gzh">外国税收抵免</div>
+<div class="gd">用在外国已缴的所得税抵减本国应缴税款的机制。两国对同一实体定性不同时，可能出现抵免错配。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-hybrid" data-cat="tax" data-hay="hybrid entity hybrid entity 混合实体 在一国被当作穿透实体、在另一国被当作公司的实体。美国 llc 对加拿大投资人就可能出现这种情况，容易造成双重课税或抵免错配。 跨境税务与申报 定性不一致 混合实体">
+<div class="gh"><span class="gt">Hybrid Entity</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Hybrid entity</div><div class="gzh">混合实体</div>
+<div class="gd">在一国被当作穿透实体、在另一国被当作公司的实体。美国 LLC 对加拿大投资人就可能出现这种情况，容易造成双重课税或抵免错配。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-irs" data-cat="tax" data-hay="irs internal revenue service 美国国税局 美国联邦税务机构，负责联邦所得税、ein 等。 跨境税务与申报 irs">
+<div class="gh"><span class="gt">IRS</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Internal Revenue Service</div><div class="gzh">美国国税局</div>
+<div class="gd">美国联邦税务机构，负责联邦所得税、EIN 等。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-nonres" data-cat="tax" data-hay="non-resident non-resident of canada 加拿大非税务居民 不再是加拿大税务居民的人。是否成为非居民，取决于是否切断与加拿大的居住联系。 跨境税务与申报 非居民">
+<div class="gh"><span class="gt">Non-resident</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Non-resident of Canada</div><div class="gzh">加拿大非税务居民</div>
+<div class="gd">不再是加拿大税务居民的人。是否成为非居民，取决于是否切断与加拿大的居住联系。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-overseasincome" data-cat="tax" data-hay="overseas income overseas income 海外所得 来源于台湾境外（含港澳）的所得，例如美国股利、薪资。台湾税务居民申报户全年海外所得满 nt$100 万的，全额计入基本所得额。 跨境税务与申报 海外所得">
+<div class="gh"><span class="gt">Overseas Income</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Overseas income</div><div class="gzh">海外所得</div>
+<div class="gd">来源于台湾境外（含港澳）的所得，例如美国股利、薪资。台湾税务居民申报户全年海外所得满 NT$100 万的，全额计入基本所得额。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-spt" data-cat="tax" data-hay="spt substantial presence test 实质居留测试 判断外国人是否为美国税务居民的测试：当年在美至少 31 天，且当年天数＋去年天数×1/3＋前年天数×1/6 ≥183 天。 跨境税务与申报 实质居留测试">
+<div class="gh"><span class="gt">SPT</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Substantial Presence Test</div><div class="gzh">实质居留测试</div>
+<div class="gd">判断外国人是否为美国税务居民的测试：当年在美至少 31 天，且当年天数＋去年天数×1/3＋前年天数×1/6 ≥183 天。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-twres" data-cat="tax" data-hay="taiwan tax resident resident individual in taiwan 台湾税务居民 在台有户籍且当年在台住满 31 天（或住 1 天以上未满 31 天但生活及经济重心在台），或在台无住所但当年住满 183 天的个人。 跨境税务与申报 台湾税务居民">
+<div class="gh"><span class="gt">Taiwan Tax Resident</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Resident individual in Taiwan</div><div class="gzh">台湾税务居民</div>
+<div class="gd">在台有户籍且当年在台住满 31 天（或住 1 天以上未满 31 天但生活及经济重心在台），或在台无住所但当年住满 183 天的个人。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-taxtreaty" data-cat="tax" data-hay="tax treaty tax treaty / convention 税收协定 两国为避免双重课税签订的协定。美加之间有税收协定（含遗产税条款）；本次未另查美台之间是否有遗产税协定的官方清单。 跨境税务与申报 美加协定 协定 美台遗产税协定">
+<div class="gh"><span class="gt">Tax Treaty</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Tax treaty / convention</div><div class="gzh">税收协定</div>
+<div class="gd">两国为避免双重课税签订的协定。美加之间有税收协定（含遗产税条款）；本次未另查美台之间是否有遗产税协定的官方清单。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-tiebreaker" data-cat="tax" data-hay="tie-breaker treaty tie-breaker rule 协定打破平局规则 个人同时被两国视为税务居民时，按协定依次判断：永久住所、重要利益中心、惯常居所、国籍。美加协定在第 iv 条第 2 款。 跨境税务与申报 打破平局规则">
+<div class="gh"><span class="gt">Tie-Breaker</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Treaty tie-breaker rule</div><div class="gzh">协定打破平局规则</div>
+<div class="gd">个人同时被两国视为税务居民时，按协定依次判断：永久住所、重要利益中心、惯常居所、国籍。美加协定在第 IV 条第 2 款。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ustaxres" data-cat="tax" data-hay="u.s. tax resident u.s. resident alien for tax purposes 美国税务居民 按美国税法被视为居民的外国人，须就全球收入申报美国税，并可能有 fbar、form 8938、form 5471 等申报义务。 跨境税务与申报 美国税务居民">
+<div class="gh"><span class="gt">U.S. Tax Resident</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">U.S. resident alien for tax purposes</div><div class="gzh">美国税务居民</div>
+<div class="gd">按美国税法被视为居民的外国人，须就全球收入申报美国税，并可能有 FBAR、Form 8938、Form 5471 等申报义务。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-ussitus" data-cat="tax" data-hay="u.s.-situs u.s.-situs property 美国境内资产 按美国遗产税法视为位于美国境内的财产。美国公司发行的股票属于美国境内资产，不论股票证书放在哪里。 跨境税务与申报 美国境内资产">
+<div class="gh"><span class="gt">U.S.-situs</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">U.S.-situs property</div><div class="gzh">美国境内资产</div>
+<div class="gd">按美国遗产税法视为位于美国境内的财产。美国公司发行的股票属于美国境内资产，不论股票证书放在哪里。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-treatycredit" data-cat="tax" data-hay="unified credit unified credit (treaty) 统一抵免 美国遗产税的抵免额。美加协定第 xxix b 条第 2 款让加拿大居民的遗产按美国境内资产占全球资产的比例，取得按比例计算的统一抵免。 跨境税务与申报 统一抵免">
+<div class="gh"><span class="gt">Unified Credit</span><span class="gc c-tax">跨境税务与申报</span></div>
+<div class="gen">Unified credit (treaty)</div><div class="gzh">统一抵免</div>
+<div class="gd">美国遗产税的抵免额。美加协定第 XXIX B 条第 2 款让加拿大居民的遗产按美国境内资产占全球资产的比例，取得按比例计算的统一抵免。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-daq" data-cat="nv" data-hay="air quality permit clark county division of air quality permit 空气质量许可 clark county 环境与可持续发展部门空气质量司对固定污染源排放的许可。射出厂的 voc 排放是否需要许可、门槛多少，本次未核实。 内华达与厂房合规 空气许可 空气质量">
+<div class="gh"><span class="gt">Air Quality Permit</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Clark County Division of Air Quality permit</div><div class="gzh">空气质量许可</div>
+<div class="gd">Clark County 环境与可持续发展部门空气质量司对固定污染源排放的许可。射出厂的 VOC 排放是否需要许可、门槛多少，本次未核实。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-coo" data-cat="nv" data-hay="certificate of occupancy certificate of occupancy 使用许可证 证明建筑物可按核准用途使用的许可。厂房改作射出生产用途时，可能涉及用途或占用许可的检查，具体要求本次未核实。 内华达与厂房合规 使用许可 占用许可">
+<div class="gh"><span class="gt">Certificate of Occupancy</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Certificate of Occupancy</div><div class="gzh">使用许可证</div>
+<div class="gd">证明建筑物可按核准用途使用的许可。厂房改作射出生产用途时，可能涉及用途或占用许可的检查，具体要求本次未核实。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-commerce" data-cat="nv" data-hay="commerce tax nevada commerce tax 内华达商务税 对在内华达经营、州内年度总收入超过 $4,000,000 的企业征收的税，税率按行业不同。 内华达与厂房合规 commerce tax 商务税">
+<div class="gh"><span class="gt">Commerce Tax</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada Commerce Tax</div><div class="gzh">内华达商务税</div>
+<div class="gd">对在内华达经营、州内年度总收入超过 $4,000,000 的企业征收的税，税率按行业不同。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-desma" data-cat="nv" data-hay="desma desma desma 射出成型机 kpr 计划用于直接射出成型鞋底的设备品牌。现方案第一阶段在现址放 1 台 desma。 内华达与厂房合规 desma">
+<div class="gh"><span class="gt">DESMA</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">DESMA</div><div class="gzh">DESMA 射出成型机</div>
+<div class="gd">KPR 计划用于直接射出成型鞋底的设备品牌。现方案第一阶段在现址放 1 台 DESMA。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-fire" data-cat="nv" data-hay="fire inspection fire inspection / fire marshal 消防检查 消防部门对建筑和经营场所的安全检查。射出厂涉及 pu 原料、溶剂等，可能涉及消防和危险品要求，具体门槛本次未核实。 内华达与厂房合规 消防">
+<div class="gh"><span class="gt">Fire Inspection</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Fire inspection / Fire Marshal</div><div class="gzh">消防检查</div>
+<div class="gd">消防部门对建筑和经营场所的安全检查。射出厂涉及 PU 原料、溶剂等，可能涉及消防和危险品要求，具体门槛本次未核实。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-goed" data-cat="nv" data-hay="goed nevada governor&#x27;s office of economic development 内华达州经济发展局 负责内华达州减税优惠审批的机构，须经区域发展机构申请。新公司销售 / 使用税可降至 2%，但少于 10 名全职员工就没有减免。 内华达与厂房合规 goed">
+<div class="gh"><span class="gt">GOED</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada Governor&#x27;s Office of Economic Development</div><div class="gzh">内华达州经济发展局</div>
+<div class="gd">负责内华达州减税优惠审批的机构，须经区域发展机构申请。新公司销售 / 使用税可降至 2%，但少于 10 名全职员工就没有减免。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-hazmat" data-cat="nv" data-hay="hazmat hazardous materials 危险品 具有易燃、有毒等危险性的物料。储存或使用达到一定数量时，可能须向消防部门申报，具体门槛本次未核实。 内华达与厂房合规 hazmat 危险品 化学品">
+<div class="gh"><span class="gt">HazMat</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Hazardous Materials</div><div class="gzh">危险品</div>
+<div class="gd">具有易燃、有毒等危险性的物料。储存或使用达到一定数量时，可能须向消防部门申报，具体门槛本次未核实。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-henbl" data-cat="nv" data-hay="henderson business license city of henderson business license henderson 市营业执照 在 henderson 经营须取得的市营业执照。非特许类可先拿 60 天临时执照，期间须完成并通过检查。 内华达与厂房合规 henderson 市营业执照 临时执照">
+<div class="gh"><span class="gt">Henderson Business License</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">City of Henderson Business License</div><div class="gzh">Henderson 市营业执照</div>
+<div class="gd">在 Henderson 经营须取得的市营业执照。非特许类可先拿 60 天临时执照，期间须完成并通过检查。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-hmc" data-cat="nv" data-hay="hmc henderson municipal code henderson 市政法典 henderson 市的法规汇编。市建筑与消防安全行政法典为 hmc title 15。 内华达与厂房合规 hmc">
+<div class="gh"><span class="gt">HMC</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Henderson Municipal Code</div><div class="gzh">Henderson 市政法典</div>
+<div class="gd">Henderson 市的法规汇编。市建筑与消防安全行政法典为 HMC Title 15。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-mbt" data-cat="nv" data-hay="mbt modified business tax 修正商业税（工资税） 内华达对雇主工资征收的税。一般企业按每季工资超过 $50,000 的部分计，税务局公布自 2023-07-01 起现行税率 1.17%。 内华达与厂房合规 mbt 工资税">
+<div class="gh"><span class="gt">MBT</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Modified Business Tax</div><div class="gzh">修正商业税（工资税）</div>
+<div class="gd">内华达对雇主工资征收的税。一般企业按每季工资超过 $50,000 的部分计，税务局公布自 2023-07-01 起现行税率 1.17%。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-nvtax" data-cat="nv" data-hay="nevada dept. of taxation nevada department of taxation 内华达州税务局 负责内华达销售 / 使用税、工资税、商务税等的州机构。企业须向其登记或取得豁免。 内华达与厂房合规 州税务局">
+<div class="gh"><span class="gt">Nevada Dept. of Taxation</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada Department of Taxation</div><div class="gzh">内华达州税务局</div>
+<div class="gd">负责内华达销售 / 使用税、工资税、商务税等的州机构。企业须向其登记或取得豁免。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-nrs" data-cat="nv" data-hay="nrs nevada revised statutes 内华达州修订法典 内华达州法律汇编。例如 nrs 76（州营业执照）、nrs 78（公司）、nrs 86（llc）、nrs 363b（工资税）。 内华达与厂房合规 nrs">
+<div class="gh"><span class="gt">NRS</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada Revised Statutes</div><div class="gzh">内华达州修订法典</div>
+<div class="gd">内华达州法律汇编。例如 NRS 76（州营业执照）、NRS 78（公司）、NRS 86（LLC）、NRS 363B（工资税）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-nvst" data-cat="nv" data-hay="nv nevada 内华达州 美国西部的州，henderson 位于该州南部的 clark county。本页讨论的州级登记、州营业执照和州税都按内华达州规定。 内华达与厂房合规 nv">
+<div class="gh"><span class="gt">NV</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada</div><div class="gzh">内华达州</div>
+<div class="gd">美国西部的州，Henderson 位于该州南部的 Clark County。本页讨论的州级登记、州营业执照和州税都按内华达州规定。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-nvdir" data-cat="nv" data-hay="nv dir nevada division of industrial relations 内华达工业关系司 监管内华达工伤保险等事务的州机构。办 henderson 营业执照时须提交工伤保险声明（可在 silverflume 上提交，或填 d-25 表）。 内华达与厂房合规 nv dir 工业关系司">
+<div class="gh"><span class="gt">NV DIR</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada Division of Industrial Relations</div><div class="gzh">内华达工业关系司</div>
+<div class="gd">监管内华达工伤保险等事务的州机构。办 Henderson 营业执照时须提交工伤保险声明（可在 SilverFlume 上提交，或填 D-25 表）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-privlic" data-cat="nv" data-hay="privileged license privileged business license 特许营业执照 henderson 对特定行业发放的执照，有额外要求，并须经市议会批准。 内华达与厂房合规 特许类 非特许类">
+<div class="gh"><span class="gt">Privileged License</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Privileged business license</div><div class="gzh">特许营业执照</div>
+<div class="gd">Henderson 对特定行业发放的执照，有额外要求，并须经市议会批准。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-pu" data-cat="nv" data-hay="pu polyurethane 聚氨酯 直接射出成型常用的鞋底材料。 内华达与厂房合规 pu">
+<div class="gh"><span class="gt">PU</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Polyurethane</div><div class="gzh">聚氨酯</div>
+<div class="gd">直接射出成型常用的鞋底材料。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-sds" data-cat="nv" data-hay="sds safety data sheet 化学品安全资料表 说明化学品危害、安全处理和应急措施的文件。使用 pu 原料、溶剂的工厂通常需要备有相关化学品的 sds。 内华达与厂房合规 sds">
+<div class="gh"><span class="gt">SDS</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Safety Data Sheet</div><div class="gzh">化学品安全资料表</div>
+<div class="gd">说明化学品危害、安全处理和应急措施的文件。使用 PU 原料、溶剂的工厂通常需要备有相关化学品的 SDS。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-statebl" data-cat="nv" data-hay="state business license nevada state business license 内华达州营业执照 在内华达经营业务须每年取得的州营业执照。公司 $500/年，llc 等其他主体 $200/年（nrs 76）。 内华达与厂房合规 州营业执照">
+<div class="gh"><span class="gt">State Business License</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Nevada State Business License</div><div class="gzh">内华达州营业执照</div>
+<div class="gd">在内华达经营业务须每年取得的州营业执照。公司 $500/年，LLC 等其他主体 $200/年（NRS 76）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-sut" data-cat="nv" data-hay="sut sales and use tax 销售与使用税 对在内华达销售或使用有形动产征收的税。clark county 税率 8.375%（2020-01-01 起）。 内华达与厂房合规 销售 / 使用税 销售与使用税 sut">
+<div class="gh"><span class="gt">SUT</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Sales and Use Tax</div><div class="gzh">销售与使用税</div>
+<div class="gd">对在内华达销售或使用有形动产征收的税。Clark County 税率 8.375%（2020-01-01 起）。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-abatement" data-cat="nv" data-hay="tax abatement tax abatement 减税优惠 政府给予的税款折扣，不是免税。内华达的标准减税包括销售 / 使用税、工资税和动产税等。 内华达与厂房合规 减税">
+<div class="gh"><span class="gt">Tax Abatement</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Tax abatement</div><div class="gzh">减税优惠</div>
+<div class="gd">政府给予的税款折扣，不是免税。内华达的标准减税包括销售 / 使用税、工资税和动产税等。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-usetax" data-cat="nv" data-hay="use tax use tax 使用税 在外州或国外购买、在内华达使用的有形动产，如果购买时没有缴销售税，就要缴使用税。从海外进口的设备可能涉及。 内华达与厂房合规 使用税">
+<div class="gh"><span class="gt">Use Tax</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Use Tax</div><div class="gzh">使用税</div>
+<div class="gd">在外州或国外购买、在内华达使用的有形动产，如果购买时没有缴销售税，就要缴使用税。从海外进口的设备可能涉及。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-voc" data-cat="nv" data-hay="voc volatile organic compounds 挥发性有机物 容易挥发到空气中的有机化合物，部分胶水、溶剂会排放。排放可能涉及 clark county 空气质量许可，具体门槛本次未核实。 内华达与厂房合规 voc">
+<div class="gh"><span class="gt">VOC</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Volatile Organic Compounds</div><div class="gzh">挥发性有机物</div>
+<div class="gd">容易挥发到空气中的有机化合物，部分胶水、溶剂会排放。排放可能涉及 Clark County 空气质量许可，具体门槛本次未核实。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-wc" data-cat="nv" data-hay="workers&#x27; comp workers&#x27; compensation insurance 工伤保险 员工因工受伤时提供保障的保险。内华达规定，除法定例外，有 1 名或以上员工的雇主必须投保。 内华达与厂房合规 工伤保险">
+<div class="gh"><span class="gt">Workers&#x27; Comp</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Workers&#x27; Compensation Insurance</div><div class="gzh">工伤保险</div>
+<div class="gd">员工因工受伤时提供保障的保险。内华达规定，除法定例外，有 1 名或以上员工的雇主必须投保。</div>
+<button type="button" class="gback">← 返回图解</button></div><div class="gcard" id="glossary-zoning" data-cat="nv" data-hay="zoning zoning 土地用途分区 地方政府规定土地和建筑可用于哪些用途的规划规则。厂房须符合所在分区允许的用途，具体以 henderson 市规定为准。 内华达与厂房合规 分区 用途">
+<div class="gh"><span class="gt">Zoning</span><span class="gc c-nv">内华达与厂房合规</span></div>
+<div class="gen">Zoning</div><div class="gzh">土地用途分区</div>
+<div class="gd">地方政府规定土地和建筑可用于哪些用途的规划规则。厂房须符合所在分区允许的用途，具体以 Henderson 市规定为准。</div>
+<button type="button" class="gback">← 返回图解</button></div></div>
+</div>
+<div id="pop" role="dialog" aria-live="polite"></div>
+<button type="button" class="btn" id="floatBack">← 返回图解</button>
+<button type="button" class="btn sec" id="backPrev">← 返回刚才阅读位置</button>
+<script>
+
+(function(){
+var TERMS = [{"id": "b1", "term": "B-1", "en": "B-1 Temporary Business Visitor", "zh": "B-1 商务访客", "cat": "visa", "desc": "短期商务访问身份。可谈合同、与业务伙伴商谈、出席董事会、考察投资；不能在美国从事生产性劳动或积极参与公司经营管理。通常停留 1–6 个月。"}, {"id": "vwp", "term": "VWP", "en": "Visa Waiver Program", "zh": "免签证计划", "cat": "visa", "desc": "部分国家和地区的公民可免签证以商务或旅游身份入境，每次最多 90 天。按免签条款入境的人，不能在美国境内转换身份（8 CFR 248.2）。"}, {"id": "esta", "term": "ESTA", "en": "Electronic System for Travel Authorization", "zh": "电子旅行授权", "cat": "visa", "desc": "使用免签证计划（VWP）入境前须在线取得的旅行授权。台湾护照走 VWP 入境时需要 ESTA；加拿大公民免签入境不需要。"}, {"id": "cos", "term": "COS", "en": "Change of Status", "zh": "境内转换身份", "cat": "visa", "desc": "已在美国境内且处于合法非移民身份的人，向 USCIS 申请改换成另一种非移民身份，例如转成 E-2。按 VWP 入境的人不可以转换。转换身份不等于取得签证，离境后再入境仍需签证。"}, {"id": "e2", "term": "E-2", "en": "E-2 Treaty Investor", "zh": "E-2 条约投资人", "cat": "visa", "desc": "条约国国民在美国企业投入实质资本并可开发、主导该企业时使用的签证。加拿大和台湾都是 E-2 条约地区；两国签证都是多次入境、60 个月。首次停留最长 2 年，可延期。加拿大公民也必须到领馆取得 E-2 签证。"}, {"id": "l1a", "term": "L-1A", "en": "L-1A Intracompany Transferee Executive or Manager", "zh": "L-1A 跨国企业高管或经理", "cat": "visa", "desc": "把海外关联公司的高管或经理调到美国关联公司的身份。本人须在入境前 3 年内在海外关联公司连续担任高管或经理满 1 年。L-1A 累计最长 7 年。加拿大公民可在入境口岸或预检处申请。"}, {"id": "newoffice", "term": "New Office", "en": "New Office (L-1)", "zh": "新设办公室", "cat": "visa", "desc": "海外公司在美国还没有关联办公室时，派高管或经理来设立。须已取得足够的经营场所，美国办公室须在获批后 1 年内能支撑一个高管或经理职位；首次停留最长 1 年。"}, {"id": "tn", "term": "TN", "en": "TN USMCA Professional", "zh": "TN 专业人员身份", "cat": "visa", "desc": "美国－墨西哥－加拿大协定（USMCA）下，加拿大和墨西哥专业人员赴美从事专业工作的身份。不允许实质自雇；服务对象是本人作为唯一或控股股东的公司，即视为自雇（8 CFR 214.6）。"}, {"id": "cbp", "term": "CBP", "en": "U.S. Customs and Border Protection", "zh": "美国海关与边境保护局", "cat": "visa", "desc": "负责在入境口岸和预检处审查入境人员的美国机构。加拿大公民可在口岸或预检处向 CBP 申请 TN 或 L 类身份。"}, {"id": "preclearance", "term": "Preclearance", "en": "Preclearance", "zh": "预检", "cat": "visa", "desc": "设在加拿大等地机场的美国入境审查设施，旅客登机前完成入境审查。CBP 指定的 14 个 TN/L-1 优化办理口岸中有 4 个是预检处。"}, {"id": "poe", "term": "POE", "en": "Port of Entry", "zh": "入境口岸", "cat": "visa", "desc": "进入美国时接受入境审查的地点，包括陆路口岸、机场和预检处。"}, {"id": "uscis", "term": "USCIS", "en": "U.S. Citizenship and Immigration Services", "zh": "美国公民及移民服务局", "cat": "visa", "desc": "负责审理境内移民申请的美国机构，例如境内转换身份、延期停留，以及 L-1 的 I-129 申请。"}, {"id": "consulate", "term": "Consular Visa", "en": "Consular visa issuance", "zh": "领馆签证", "cat": "visa", "desc": "由美国驻外使领馆签发、贴在护照上的签证。E-2 须经领馆签发；加拿大公民申请 E 类身份也须持签证（22 CFR 41.2(l)）。"}, {"id": "ait", "term": "AIT", "en": "American Institute in Taiwan", "zh": "美国在台协会", "cat": "visa", "desc": "依《台湾关系法》，台湾与美国之间的 E-1/E-2 协定由美国在台协会以非官方形式执行；台湾籍申请人一般在 AIT 办理签证。"}, {"id": "treaty", "term": "Treaty Country", "en": "Treaty country", "zh": "条约国 / 条约地区", "cat": "visa", "desc": "与美国订有通商航海条约或同等安排、其国民可申请 E-1/E-2 的国家或地区。企业的 E 签证国籍看股东的国籍，不看注册地。"}, {"id": "fam", "term": "9 FAM", "en": "Foreign Affairs Manual, Volume 9", "zh": "美国国务院《外交事务手册》第 9 卷（签证）", "cat": "visa", "desc": "美国国务院给领馆签证官员的操作指引。9 FAM 402.9 讲 E 类签证，其中 402.9-4(B)d 规定双重国籍所有人只能选定一个条约国国籍。"}, {"id": "cfr", "term": "CFR", "en": "Code of Federal Regulations", "zh": "美国联邦法规汇编", "cat": "visa", "desc": "美国联邦行政法规的汇编。例如 8 CFR 248.2（不得转换身份的类别）、22 CFR 41.2（签证豁免）、8 CFR 214.6（TN）。"}, {"id": "i129", "term": "I-129", "en": "Form I-129, Petition for a Nonimmigrant Worker", "zh": "非移民工作者申请表", "cat": "visa", "desc": "雇主或投资人向 USCIS 申请非移民工作身份的表格，例如境内转换到 E-2，或 L-1 申请。人在美国境外时不能用 I-129 申请 E-2。"}, {"id": "reciprocity", "term": "Reciprocity Schedule", "en": "Visa Reciprocity and Civil Documents by Country", "zh": "签证互惠表", "cat": "visa", "desc": "美国国务院按国家列出各类签证的互惠费、入境次数和有效期。加拿大和台湾的 E-2 都是多次入境、60 个月、互惠费 None。"}, {"id": "dualnat", "term": "Dual Nationality", "en": "Dual nationality", "zh": "双重国籍", "cat": "visa", "desc": "同时具有两个国家国籍。办 E-2 时，双重国籍所有人必须选定一个国籍，该企业和全部 E 签证员工都以这一个国籍为准。"}, {"id": "llc", "term": "LLC", "en": "Limited Liability Company", "zh": "有限责任公司", "cat": "corp", "desc": "美国州法下的企业形式。美国联邦税默认：单成员 LLC 视为不单独存在的实体，多成员 LLC 视为合伙；可用 Form 8832 选择按公司课税。加拿大 CRA 则把美国 LLC 当作公司看待。"}, {"id": "ccorp", "term": "C-Corp", "en": "C Corporation", "zh": "C 公司", "cat": "corp", "desc": "按美国联邦所得税法作为独立纳税主体的公司，公司层面缴税。对加拿大税务居民来说，通常比个人直持美国 LLC 更适合作为美国运营实体，具体由跨境 CPA 定。"}, {"id": "passthrough", "term": "Pass-through", "en": "Pass-through entity", "zh": "穿透实体", "cat": "corp", "desc": "本身一般不缴所得税、收入直接归到所有人名下课税的实体，例如美国默认分类下的 LLC 或合伙。"}, {"id": "disregarded", "term": "Disregarded Entity", "en": "Disregarded entity", "zh": "不单独存在的实体", "cat": "corp", "desc": "美国联邦税上不被当作与所有人分开的实体；单成员 LLC 默认属于此类。"}, {"id": "hybrid", "term": "Hybrid Entity", "en": "Hybrid entity", "zh": "混合实体", "cat": "tax", "desc": "在一国被当作穿透实体、在另一国被当作公司的实体。美国 LLC 对加拿大投资人就可能出现这种情况，容易造成双重课税或抵免错配。"}, {"id": "member", "term": "Member (LLC)", "en": "LLC member", "zh": "LLC 成员（所有人）", "cat": "corp", "desc": "LLC 的所有人。成员可以是个人、公司或其他实体。"}, {"id": "registeredagent", "term": "Registered Agent", "en": "Registered Agent", "zh": "注册代理人", "cat": "corp", "desc": "在州内有地址、代公司接收法律文书和政府通知的人或机构。内华达州注册的公司须指定注册代理人。"}, {"id": "articles", "term": "Articles", "en": "Articles of Incorporation / Articles of Organization", "zh": "公司章程 / 设立文件", "cat": "corp", "desc": "向州务卿提交、据以成立公司（Articles of Incorporation）或 LLC（Articles of Organization）的文件。内华达公司设立费按授权股本计算，授权股本 ≤$75,000 时为 $75。"}, {"id": "list", "term": "Initial / Annual List", "en": "Initial List and Annual List of Officers / Managers", "zh": "初始名单 / 年度名单", "cat": "corp", "desc": "内华达公司或 LLC 须向州务卿提交的高管、董事或经理名单。公司初始名单 $150，年度名单 $150 起、按授权股本递增；LLC 名单 $150。"}, {"id": "authcap", "term": "Authorized Capital", "en": "Authorized capital stock", "zh": "授权股本", "cat": "corp", "desc": "公司章程授权发行的股份总额（股数 × 面值，无面值股按每股 $1 计）。内华达公司的设立费和年度名单费按授权股本分档。"}, {"id": "nvsos", "term": "NV SOS", "en": "Nevada Secretary of State", "zh": "内华达州务卿", "cat": "corp", "desc": "负责内华达公司、LLC 登记以及州营业执照的州政府机关。"}, {"id": "silverflume", "term": "SilverFlume", "en": "SilverFlume, Nevada's Business Portal", "zh": "内华达州企业线上门户", "cat": "corp", "desc": "内华达州的企业线上办理平台，可注册企业和州营业执照，也可一并办理州税务局登记、工伤保险声明，以及 Henderson 市营业执照申请。"}, {"id": "statebl", "term": "State Business License", "en": "Nevada State Business License", "zh": "内华达州营业执照", "cat": "nv", "desc": "在内华达经营业务须每年取得的州营业执照。公司 $500/年，LLC 等其他主体 $200/年（NRS 76）。"}, {"id": "boi", "term": "BOI", "en": "Beneficial Ownership Information", "zh": "受益所有人信息", "cat": "corp", "desc": "关于最终拥有或控制一家公司的个人的信息。FinCEN 2026-08-11 最终规则（2026-08-14 生效）后，在美国注册的公司永久豁免申报；在外国成立、到美国某州登记经营的公司仍须申报。"}, {"id": "cta", "term": "CTA", "en": "Corporate Transparency Act", "zh": "公司透明法案", "cat": "corp", "desc": "要求特定公司向 FinCEN 申报受益所有人信息（BOI）的美国联邦法律。"}, {"id": "fincen", "term": "FinCEN", "en": "Financial Crimes Enforcement Network", "zh": "美国财政部金融犯罪执法网络", "cat": "corp", "desc": "美国财政部下属机构，负责 BOI 申报制度，也负责接收 FBAR（FinCEN 114）。"}, {"id": "ein", "term": "EIN", "en": "Employer Identification Number", "zh": "雇主识别号", "cat": "corp", "desc": "IRS 发给企业的 9 位税务编号，用于报税、雇人和开银行账户。"}, {"id": "ss4", "term": "Form SS-4", "en": "Form SS-4, Application for Employer Identification Number", "zh": "EIN 申请表", "cat": "corp", "desc": "申请 EIN 的表格。负责人没有 SSN、EIN 或 ITIN 时不能在线申请，须传真或邮寄 SS-4；主要营业地在美国的，传真 855-641-6935。"}, {"id": "ssn", "term": "SSN", "en": "Social Security Number", "zh": "社会安全号码", "cat": "corp", "desc": "美国个人的社会保障号码，也用作个人税号。"}, {"id": "itin", "term": "ITIN", "en": "Individual Taxpayer Identification Number", "zh": "个人报税识别号码", "cat": "corp", "desc": "IRS 发给没有、也不符合资格取得 SSN 的个人的税号，用于报税。"}, {"id": "resp", "term": "Responsible Party", "en": "Responsible party", "zh": "税务负责人", "cat": "corp", "desc": "SS-4 上填写的、最终拥有或控制该实体的个人。在线申请 EIN 时，负责人须有 SSN、EIN 或 ITIN。"}, {"id": "kyc", "term": "KYC", "en": "Know Your Customer", "zh": "客户身份审查", "cat": "corp", "desc": "银行开户时核实客户身份、公司资料和最终受益所有人的审查程序。外国股东开美国公司账户的具体要求，各银行不同，需直接向银行确认。"}, {"id": "ubo", "term": "Beneficial Owner", "en": "Beneficial owner", "zh": "受益所有人", "cat": "corp", "desc": "最终拥有或控制一家公司的自然人。银行开户和 BOI 申报都会追查到最终受益所有人。"}, {"id": "irs", "term": "IRS", "en": "Internal Revenue Service", "zh": "美国国税局", "cat": "tax", "desc": "美国联邦税务机构，负责联邦所得税、EIN 等。"}, {"id": "cra", "term": "CRA", "en": "Canada Revenue Agency", "zh": "加拿大税务局", "cat": "tax", "desc": "加拿大联邦税务机构。CRA 的意见是：美国 LLC 不论在美国如何分类，在加拿大都按公司课税。"}, {"id": "spt", "term": "SPT", "en": "Substantial Presence Test", "zh": "实质居留测试", "cat": "tax", "desc": "判断外国人是否为美国税务居民的测试：当年在美至少 31 天，且当年天数＋去年天数×1/3＋前年天数×1/6 ≥183 天。"}, {"id": "f8840", "term": "Form 8840", "en": "Form 8840, Closer Connection Exception Statement", "zh": "更紧密联系例外声明", "cat": "tax", "desc": "符合实质居留测试的人，若当年在美少于 183 天、在某外国有税务住所且与该国联系更紧密，可用此表主张仍为非居民。"}, {"id": "f8832", "term": "Form 8832", "en": "Form 8832, Entity Classification Election", "zh": "实体分类选择表", "cat": "tax", "desc": "符合条件的实体（如 LLC）用来选择联邦税务分类的表格，例如 LLC 选择按公司课税。"}, {"id": "f8833", "term": "Form 8833", "en": "Form 8833, Treaty-Based Return Position Disclosure", "zh": "协定待遇披露表", "cat": "tax", "desc": "纳税人主张税收协定待遇、且该待遇影响其美国税负时，用来披露的表格。"}, {"id": "tiebreaker", "term": "Tie-Breaker", "en": "Treaty tie-breaker rule", "zh": "协定打破平局规则", "cat": "tax", "desc": "个人同时被两国视为税务居民时，按协定依次判断：永久住所、重要利益中心、惯常居所、国籍。美加协定在第 IV 条第 2 款。"}, {"id": "ftc", "term": "FTC", "en": "Foreign Tax Credit", "zh": "外国税收抵免", "cat": "tax", "desc": "用在外国已缴的所得税抵减本国应缴税款的机制。两国对同一实体定性不同时，可能出现抵免错配。"}, {"id": "ustaxres", "term": "U.S. Tax Resident", "en": "U.S. resident alien for tax purposes", "zh": "美国税务居民", "cat": "tax", "desc": "按美国税法被视为居民的外国人，须就全球收入申报美国税，并可能有 FBAR、Form 8938、Form 5471 等申报义务。"}, {"id": "fbar", "term": "FBAR", "en": "Report of Foreign Bank and Financial Accounts (FinCEN Form 114)", "zh": "外国银行及金融账户报告", "cat": "tax", "desc": "美国人士的境外金融账户合计在一年中任何时候超过 $10,000，须向 FinCEN 申报。"}, {"id": "f8938", "term": "Form 8938", "en": "Form 8938, Statement of Specified Foreign Financial Assets", "zh": "特定境外金融资产声明", "cat": "tax", "desc": "美国税务居民持有的特定境外金融资产超过门槛时，随报税表提交。住在美国的单身人士：年末超过 $50,000，或年内超过 $75,000。"}, {"id": "f5471", "term": "Form 5471", "en": "Form 5471, Information Return of U.S. Persons With Respect to Certain Foreign Corporations", "zh": "美国人士持有特定外国公司信息申报表", "cat": "tax", "desc": "与外国公司有一定持股或职务关系的美国人士（含美国税务居民）可能须按每家外国公司分别申报；漏报有重罚，并可能影响外国税收抵免。"}, {"id": "cfc", "term": "CFC", "en": "Controlled Foreign Corporation", "zh": "受控外国公司", "cat": "tax", "desc": "由本国税务居民控制的外国公司，可能适用 CFC 税制或申报要求。台湾自 2023-01-01 起施行个人 CFC 制度。"}, {"id": "departure", "term": "Departure Tax", "en": "Departure tax (deemed disposition)", "zh": "加拿大离境税（视同出售）", "cat": "tax", "desc": "离开加拿大成为非居民时，部分财产视为按公允市价出售并立即以同一价格重新取得，可能要申报资本利得。"}, {"id": "deemeddisp", "term": "Deemed Disposition", "en": "Deemed disposition", "zh": "视同出售", "cat": "tax", "desc": "实际上没有出售，但税法上当作已经出售来计算损益的处理方式。加拿大离境税就是一种视同出售。"}, {"id": "nonres", "term": "Non-resident", "en": "Non-resident of Canada", "zh": "加拿大非税务居民", "cat": "tax", "desc": "不再是加拿大税务居民的人。是否成为非居民，取决于是否切断与加拿大的居住联系。"}, {"id": "twres", "term": "Taiwan Tax Resident", "en": "Resident individual in Taiwan", "zh": "台湾税务居民", "cat": "tax", "desc": "在台有户籍且当年在台住满 31 天（或住 1 天以上未满 31 天但生活及经济重心在台），或在台无住所但当年住满 183 天的个人。"}, {"id": "amt", "term": "AMT", "en": "Income Basic Tax (Taiwan Alternative Minimum Tax)", "zh": "台湾最低税负制（基本税额）", "cat": "tax", "desc": "台湾把海外所得等项目计入基本所得额后计算的最低税负。2025 年度申报口径：申报户海外所得满 NT$100 万全额计入；基本所得额 ≤NT$750 万不用申报基本税额；基本税额＝（基本所得额−750 万）×20%。"}, {"id": "basicincome", "term": "Basic Income", "en": "Basic income amount", "zh": "基本所得额", "cat": "tax", "desc": "台湾最低税负制下，把综合所得净额加上海外所得等项目后的金额。"}, {"id": "overseasincome", "term": "Overseas Income", "en": "Overseas income", "zh": "海外所得", "cat": "tax", "desc": "来源于台湾境外（含港澳）的所得，例如美国股利、薪资。台湾税务居民申报户全年海外所得满 NT$100 万的，全额计入基本所得额。"}, {"id": "f706na", "term": "Form 706-NA", "en": "Form 706-NA, United States Estate Tax Return for Nonresident Not a Citizen", "zh": "非居民非公民美国遗产税申报表", "cat": "tax", "desc": "非美国居民且非美国公民去世时，美国境内资产超过 $60,000 的遗产须申报。"}, {"id": "ussitus", "term": "U.S.-situs", "en": "U.S.-situs property", "zh": "美国境内资产", "cat": "tax", "desc": "按美国遗产税法视为位于美国境内的财产。美国公司发行的股票属于美国境内资产，不论股票证书放在哪里。"}, {"id": "estatetax", "term": "Estate Tax", "en": "U.S. estate tax", "zh": "美国遗产税", "cat": "tax", "desc": "对去世者遗产征收的美国联邦税。非居民非公民只就美国境内资产课税；加拿大居民可按美加协定取得比例统一抵免。"}, {"id": "treatycredit", "term": "Unified Credit", "en": "Unified credit (treaty)", "zh": "统一抵免", "cat": "tax", "desc": "美国遗产税的抵免额。美加协定第 XXIX B 条第 2 款让加拿大居民的遗产按美国境内资产占全球资产的比例，取得按比例计算的统一抵免。"}, {"id": "taxtreaty", "term": "Tax Treaty", "en": "Tax treaty / convention", "zh": "税收协定", "cat": "tax", "desc": "两国为避免双重课税签订的协定。美加之间有税收协定（含遗产税条款）；本次未另查美台之间是否有遗产税协定的官方清单。"}, {"id": "cpa", "term": "CPA", "en": "Certified Public Accountant", "zh": "注册会计师", "cat": "tax", "desc": "执业会计师。跨境税务结构应请同时熟悉美国、加拿大、台湾税务的 CPA 确认。"}, {"id": "nrs", "term": "NRS", "en": "Nevada Revised Statutes", "zh": "内华达州修订法典", "cat": "nv", "desc": "内华达州法律汇编。例如 NRS 76（州营业执照）、NRS 78（公司）、NRS 86（LLC）、NRS 363B（工资税）。"}, {"id": "commerce", "term": "Commerce Tax", "en": "Nevada Commerce Tax", "zh": "内华达商务税", "cat": "nv", "desc": "对在内华达经营、州内年度总收入超过 $4,000,000 的企业征收的税，税率按行业不同。"}, {"id": "mbt", "term": "MBT", "en": "Modified Business Tax", "zh": "修正商业税（工资税）", "cat": "nv", "desc": "内华达对雇主工资征收的税。一般企业按每季工资超过 $50,000 的部分计，税务局公布自 2023-07-01 起现行税率 1.17%。"}, {"id": "sut", "term": "SUT", "en": "Sales and Use Tax", "zh": "销售与使用税", "cat": "nv", "desc": "对在内华达销售或使用有形动产征收的税。Clark County 税率 8.375%（2020-01-01 起）。"}, {"id": "usetax", "term": "Use Tax", "en": "Use Tax", "zh": "使用税", "cat": "nv", "desc": "在外州或国外购买、在内华达使用的有形动产，如果购买时没有缴销售税，就要缴使用税。从海外进口的设备可能涉及。"}, {"id": "goed", "term": "GOED", "en": "Nevada Governor's Office of Economic Development", "zh": "内华达州经济发展局", "cat": "nv", "desc": "负责内华达州减税优惠审批的机构，须经区域发展机构申请。新公司销售 / 使用税可降至 2%，但少于 10 名全职员工就没有减免。"}, {"id": "abatement", "term": "Tax Abatement", "en": "Tax abatement", "zh": "减税优惠", "cat": "nv", "desc": "政府给予的税款折扣，不是免税。内华达的标准减税包括销售 / 使用税、工资税和动产税等。"}, {"id": "wc", "term": "Workers' Comp", "en": "Workers' Compensation Insurance", "zh": "工伤保险", "cat": "nv", "desc": "员工因工受伤时提供保障的保险。内华达规定，除法定例外，有 1 名或以上员工的雇主必须投保。"}, {"id": "nvdir", "term": "NV DIR", "en": "Nevada Division of Industrial Relations", "zh": "内华达工业关系司", "cat": "nv", "desc": "监管内华达工伤保险等事务的州机构。办 Henderson 营业执照时须提交工伤保险声明（可在 SilverFlume 上提交，或填 D-25 表）。"}, {"id": "nvtax", "term": "Nevada Dept. of Taxation", "en": "Nevada Department of Taxation", "zh": "内华达州税务局", "cat": "nv", "desc": "负责内华达销售 / 使用税、工资税、商务税等的州机构。企业须向其登记或取得豁免。"}, {"id": "henbl", "term": "Henderson Business License", "en": "City of Henderson Business License", "zh": "Henderson 市营业执照", "cat": "nv", "desc": "在 Henderson 经营须取得的市营业执照。非特许类可先拿 60 天临时执照，期间须完成并通过检查。"}, {"id": "privlic", "term": "Privileged License", "en": "Privileged business license", "zh": "特许营业执照", "cat": "nv", "desc": "Henderson 对特定行业发放的执照，有额外要求，并须经市议会批准。"}, {"id": "coo", "term": "Certificate of Occupancy", "en": "Certificate of Occupancy", "zh": "使用许可证", "cat": "nv", "desc": "证明建筑物可按核准用途使用的许可。厂房改作射出生产用途时，可能涉及用途或占用许可的检查，具体要求本次未核实。"}, {"id": "zoning", "term": "Zoning", "en": "Zoning", "zh": "土地用途分区", "cat": "nv", "desc": "地方政府规定土地和建筑可用于哪些用途的规划规则。厂房须符合所在分区允许的用途，具体以 Henderson 市规定为准。"}, {"id": "hmc", "term": "HMC", "en": "Henderson Municipal Code", "zh": "Henderson 市政法典", "cat": "nv", "desc": "Henderson 市的法规汇编。市建筑与消防安全行政法典为 HMC Title 15。"}, {"id": "fire", "term": "Fire Inspection", "en": "Fire inspection / Fire Marshal", "zh": "消防检查", "cat": "nv", "desc": "消防部门对建筑和经营场所的安全检查。射出厂涉及 PU 原料、溶剂等，可能涉及消防和危险品要求，具体门槛本次未核实。"}, {"id": "sds", "term": "SDS", "en": "Safety Data Sheet", "zh": "化学品安全资料表", "cat": "nv", "desc": "说明化学品危害、安全处理和应急措施的文件。使用 PU 原料、溶剂的工厂通常需要备有相关化学品的 SDS。"}, {"id": "hazmat", "term": "HazMat", "en": "Hazardous Materials", "zh": "危险品", "cat": "nv", "desc": "具有易燃、有毒等危险性的物料。储存或使用达到一定数量时，可能须向消防部门申报，具体门槛本次未核实。"}, {"id": "voc", "term": "VOC", "en": "Volatile Organic Compounds", "zh": "挥发性有机物", "cat": "nv", "desc": "容易挥发到空气中的有机化合物，部分胶水、溶剂会排放。排放可能涉及 Clark County 空气质量许可，具体门槛本次未核实。"}, {"id": "daq", "term": "Air Quality Permit", "en": "Clark County Division of Air Quality permit", "zh": "空气质量许可", "cat": "nv", "desc": "Clark County 环境与可持续发展部门空气质量司对固定污染源排放的许可。射出厂的 VOC 排放是否需要许可、门槛多少，本次未核实。"}, {"id": "desma", "term": "DESMA", "en": "DESMA", "zh": "DESMA 射出成型机", "cat": "nv", "desc": "KPR 计划用于直接射出成型鞋底的设备品牌。现方案第一阶段在现址放 1 台 DESMA。"}, {"id": "pu", "term": "PU", "en": "Polyurethane", "zh": "聚氨酯", "cat": "nv", "desc": "直接射出成型常用的鞋底材料。"}, {"id": "nvst", "term": "NV", "en": "Nevada", "zh": "内华达州", "cat": "nv", "desc": "美国西部的州，Henderson 位于该州南部的 Clark County。本页讨论的州级登记、州营业执照和州税都按内华达州规定。"}, {"id": "kpr", "term": "KPR", "en": "KPR", "zh": "KPR 尊王（集团）", "cat": "corp", "desc": "Boss 担任 GM 的安全鞋集团。在加拿大有 CF/CT，在中国、印尼、马来西亚等地有工厂。"}, {"id": "cf", "term": "CF", "en": "KPR SAFETYWEAR MFG. CANADA LTD.", "zh": "CF（加拿大公司）", "cat": "corp", "desc": "KPR 在加拿大的公司之一。美国实体是否由加拿大公司控股，是需要先决定的问题之一。"}, {"id": "ct", "term": "CT", "en": "King Power Safety Canada Ltd.", "zh": "CT（加拿大公司）", "cat": "corp", "desc": "KPR 在加拿大的公司之一。"}, {"id": "summitz", "term": "Summitz", "en": "Summitz", "zh": "Summitz（现有美国公司）", "cat": "corp", "desc": "项目追踪表 1.04「法人主体决策：新设公司 还是 并入 Summitz」仍待 Boss 决定。"}];
+var byId={}; TERMS.forEach(function(t){byId[t.id]=t});
+var CATS={visa:"签证与入境",corp:"公司登记与联邦合规",tax:"跨境税务与申报",nv:"内华达与厂房合规"};
+var p1=document.getElementById('page1'), p2=document.getElementById('page2');
+var tabs=document.querySelectorAll('.tab');
+var pop=document.getElementById('pop'), floatBack=document.getElementById('floatBack'), backPrev=document.getElementById('backPrev');
+var savedY=null, cameFromLink=false, lastAnchor=null, poppedFrom=null;
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+function showPage(which){
+  var g = which==='glossary';
+  p1.hidden=g; p2.hidden=!g;
+  tabs.forEach(function(t){t.classList.toggle('on', t.dataset.page===which)});
+  closePop();
+  floatBack.style.display = (g && cameFromLink) ? 'inline-block' : 'none';
+}
+function setHash(h){ try{ history.replaceState(null,'',h) }catch(e){ location.hash=h } }
+
+// ----- popover -----
+function closePop(){ pop.style.display='none'; pop.dataset.term=''; }
+function openPop(a){
+  var t=byId[a.dataset.term]; if(!t) return;
+  pop.innerHTML='<button type="button" class="x" aria-label="关闭">×</button>'+
+    '<div class="pt"></div><div class="pen"></div><div class="pzh"></div><div class="pd"></div>'+
+    '<div class="pa"><button type="button" class="btn gofull">在 Glossary 完整查看 →</button><span class="pcat"></span></div>';
+  pop.querySelector('.pt').textContent=t.term;
+  pop.querySelector('.pen').textContent=t.en;
+  pop.querySelector('.pzh').textContent=t.zh;
+  pop.querySelector('.pd').textContent=t.desc;
+  pop.querySelector('.pcat').textContent=CATS[t.cat];
+  pop.dataset.term=t.id; poppedFrom=a;
+  pop.style.display='block';
+  var r=a.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight;
+  var left=Math.min(Math.max(8, r.left+window.scrollX), window.scrollX+document.documentElement.clientWidth-pw-8);
+  var top=r.bottom+window.scrollY+6;
+  if(r.bottom+ph+12>window.innerHeight && r.top-ph-6>0) top=r.top+window.scrollY-ph-6;
+  pop.style.left=left+'px'; pop.style.top=top+'px';
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a.g-term');
+  if(a){ e.preventDefault(); if(pop.style.display==='block' && poppedFrom===a){closePop();return;} openPop(a); return; }
+  if(e.target.closest('#pop')){
+    if(e.target.closest('.x')){closePop();return;}
+    if(e.target.closest('.gofull')){ var id=pop.dataset.term; savedY=window.scrollY; cameFromLink=true; backPrev.style.display='none'; openGlossaryTerm(id,true); return; }
+    return;
+  }
+  closePop();
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePop(); });
+window.addEventListener('resize',closePop);
+
+// ----- glossary navigation -----
+function flash(card){ document.querySelectorAll('.gcard.flash').forEach(function(c){c.classList.remove('flash')}); card.classList.add('flash'); setTimeout(function(){card.classList.remove('flash')},2600); }
+function openGlossaryTerm(id, push){
+  resetGFilters();
+  showPage('glossary');
+  var card=document.getElementById('glossary-'+id);
+  if(card){ card.scrollIntoView({block:'center'}); flash(card); }
+  else window.scrollTo(0,0);
+  if(push) setHash('#glossary-'+id);
+}
+function backToReading(){
+  showPage('overview'); setHash('#overview');
+  window.scrollTo(0, savedY||0);
+  cameFromLink=false; floatBack.style.display='none'; backPrev.style.display='none';
+}
+document.querySelectorAll('.gback').forEach(function(b){ b.addEventListener('click', backToReading); });
+floatBack.addEventListener('click', backToReading);
+backPrev.addEventListener('click', backToReading);
+
+tabs.forEach(function(t){ t.addEventListener('click', function(){
+  if(t.dataset.page==='glossary'){ if(!p1.hidden){savedY=window.scrollY;} cameFromLink=false; showPage('glossary'); window.scrollTo(0,0); setHash('#glossary'); }
+  else { showPage('overview'); setHash('#overview'); }
+});});
+
+// ----- glossary search / filter -----
+var gSearch=document.getElementById('gSearch'), gCat='all';
+function applyG(){
+  var q=gSearch.value.trim().toLowerCase(), n=0;
+  document.querySelectorAll('.gcard').forEach(function(c){
+    var ok=(gCat==='all'||c.dataset.cat===gCat) && (!q || c.dataset.hay.indexOf(q)>=0);
+    c.hidden=!ok; if(ok) n++;
+  });
+  document.getElementById('gCount').textContent = n===TERMS.length ? TERMS.length+' 条' : n+' / '+TERMS.length+' 条';
+  document.getElementById('gNone').hidden = n>0;
+}
+function resetGFilters(){ gSearch.value=''; gCat='all'; document.querySelectorAll('.cp').forEach(function(b){b.classList.toggle('on',b.dataset.cat==='all')}); applyG(); }
+gSearch.addEventListener('input',applyG);
+document.querySelectorAll('.cp').forEach(function(b){ b.addEventListener('click',function(){ gCat=b.dataset.cat; document.querySelectorAll('.cp').forEach(function(x){x.classList.toggle('on',x===b)}); applyG(); }); });
+
+// ----- legend filter -----
+var activeColor=null, resetBtn=document.getElementById('legendReset');
+function applyLegend(){
+  var items=document.querySelectorAll('#page1 li.row, #page1 .kpi');
+  document.body.classList.toggle('filtering', !!activeColor);
+  items.forEach(function(it){
+    var c = it.dataset.color || (it.querySelector('.d') ? Array.from(it.querySelector('.d').classList).filter(function(k){return k!=='d'})[0] : null);
+    it.classList.toggle('hl', !!activeColor && c===activeColor);
+  });
+  document.querySelectorAll('.legend button.lg[data-color]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.color===activeColor ? 'true':'false'); });
+  resetBtn.hidden=!activeColor;
+}
+document.querySelectorAll('.legend button.lg[data-color]').forEach(function(b){ b.addEventListener('click',function(){ activeColor = activeColor===b.dataset.color ? null : b.dataset.color; applyLegend(); }); });
+resetBtn.addEventListener('click',function(){ activeColor=null; applyLegend(); });
+
+// ----- checklist -----
+var KEYC='kpr_catw_setup_chk_v1', KEYD='kpr_catw_setup_dec_v1';
+var checks=document.querySelectorAll('ol.chk input');
+function updChk(){ var n=0; checks.forEach(function(c){ if(c.checked) n++; }); document.getElementById('chkCnt').textContent=n+'/'+checks.length; }
+var savedC=lsGet(KEYC,{});
+checks.forEach(function(c){ c.checked=!!savedC[c.dataset.k]; c.addEventListener('change',function(){ var s={}; checks.forEach(function(x){ s[x.dataset.k]=x.checked; }); lsSet(KEYC,s); updChk(); }); });
+document.getElementById('chkReset').addEventListener('click',function(){ checks.forEach(function(c){c.checked=false}); lsSet(KEYC,{}); updChk(); });
+updChk();
+
+// ----- decisions -----
+var dec=lsGet(KEYD,{});
+function renderDec(){
+  var done=0;
+  for(var k=0;k<5;k++){
+    var st=dec[k]||{done:false,opts:[]};
+    if(st.done) done++;
+    var b=document.querySelector('.st[data-d="'+k+'"]'); b.textContent=st.done?'已定':'待定'; b.classList.toggle('done',!!st.done);
+    document.querySelectorAll('.pill[data-d="'+k+'"]').forEach(function(p){ p.classList.toggle('on', (st.opts||[]).indexOf(p.dataset.v)>=0); });
+  }
+  document.getElementById('decCnt').textContent='已定 '+done+'/5';
+}
+document.querySelectorAll('.st').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.d; dec[k]=dec[k]||{done:false,opts:[]}; dec[k].done=!dec[k].done; lsSet(KEYD,dec); renderDec(); }); });
+document.querySelectorAll('.pill').forEach(function(p){ p.addEventListener('click',function(){ var k=p.dataset.d; dec[k]=dec[k]||{done:false,opts:[]}; var i=dec[k].opts.indexOf(p.dataset.v); if(i>=0) dec[k].opts.splice(i,1); else dec[k].opts.push(p.dataset.v); lsSet(KEYD,dec); renderDec(); }); });
+document.getElementById('decReset').addEventListener('click',function(){ dec={}; lsSet(KEYD,dec); renderDec(); });
+renderDec();
+
+// ----- deep links -----
+function route(){
+  var h=decodeURIComponent(location.hash||'');
+  if(h.indexOf('#glossary-')===0){ var id=h.slice(10); if(byId[id]){ savedY=savedY||0; cameFromLink=true; openGlossaryTerm(id,false); return; } }
+  if(h==='#glossary'){ showPage('glossary'); return; }
+  showPage('overview');
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+
+</script>
+</body></html>
