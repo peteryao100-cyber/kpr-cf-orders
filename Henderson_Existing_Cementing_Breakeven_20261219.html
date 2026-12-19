@@ -95,6 +95,7 @@ details .src li{margin:2px 0}
  table{font-size:11.5px}
  th,td{padding:3px 2px}
  td:first-child,th:first-child{white-space:nowrap}
+ #cmp td:first-child{white-space:normal}
  #tblA .mini{display:none}
 }
 </style>
@@ -104,7 +105,7 @@ details .src li{margin:2px 0}
 <header class="top">
  <div>
   <h1>Henderson 现有冷粘厂｜损益两平（Breakeven）一页图解</h1>
-  <div class="sub">仅用 2026-10-25 现有工厂原始档案，不含计划中 DESMA 射出线 ｜ <i class="dot b"></i>客人全带料、只收加工费 $15.00/双（Boss 2026-12-19 确认）｜ 3750 E Dale Ave, Henderson, NV ｜ 2026-12-19 ｜ 单位：USD</div>
+  <div class="sub">仅用 2026-10-25 现有工厂原始档案，不含计划中 DESMA 射出线 ｜ <i class="dot b"></i>客人全带料、只收加工费 $15.00/双（Boss 2026-12-19 确认）｜ 全口径（含折旧摊销）｜ 3750 E Dale Ave, Henderson, NV ｜ 2026-12-19 ｜ 单位：USD</div>
  </div>
  <div class="legend" aria-label="图例">
   <span class="lg"><i class="sw b"></i>原始截图实数 / Boss 确认</span>
@@ -116,9 +117,9 @@ details .src li{margin:2px 0}
 
 <section class="kpis">
  <div class="card kpi kb"><div class="t"><i class="dot b"></i>现行加工费（客人全带料，材料 $0）</div><div class="v">$15.00<span style="font-size:13px;font-weight:500">/双</span></div><div class="n">满产 11,000 双/月营收 $165,000（$1,980,000/年）</div></div>
- <div class="card kpi"><div class="t"><i class="dot a"></i>口径 1 损益两平数量（临时工按单排班）</div><div class="v">3,937<span style="font-size:13px;font-weight:500"> 双/月</span></div><div class="n">现金口径，占满产 35.8%；全口径 5,155 双/月，46.9%（推算值）</div></div>
- <div class="card kpi"><div class="t"><i class="dot a"></i>口径 2 损益两平数量（24 人固定班底）</div><div class="v">7,669<span style="font-size:13px;font-weight:500"> 双/月</span></div><div class="n">现金口径，占满产 69.7%；全口径 8,243 双/月，74.9%（推算值）</div></div>
- <div class="card kpi"><div class="t"><i class="dot a"></i>满产月利润（扣未列杂费前）</div><div class="v">+$49,637<span style="font-size:13px;font-weight:500">/月</span></div><div class="n">现金口径（EBITDA）；全口径（EBIT）+$41,078/月（推算值）</div></div>
+ <div class="card kpi"><div class="t"><i class="dot a"></i>口径 1 损益两平数量（临时工按单排班）· 全口径</div><div class="v">5,155<span style="font-size:13px;font-weight:500"> 双/月</span></div><div class="n">占满产 11,000 双 46.9%；损益两平营业额 $77,318/月（推算值）</div></div>
+ <div class="card kpi"><div class="t"><i class="dot a"></i>口径 2 损益两平数量（24 人固定班底）· 全口径</div><div class="v">8,243<span style="font-size:13px;font-weight:500"> 双/月</span></div><div class="n">占满产 11,000 双 74.9%；损益两平营业额 $123,644/月（推算值）</div></div>
+ <div class="card kpi"><div class="t"><i class="dot a"></i>满产月利润（全口径，扣未列杂费前）</div><div class="v">+$41,078<span style="font-size:13px;font-weight:500">/月</span></div><div class="n">$165,000 − 固定成本 $122,815.07 − 推算电费 $1,106.73（推算值）</div></div>
 </section>
 
 <section class="card sim">
@@ -127,8 +128,7 @@ details .src li{margin:2px 0}
   <div class="ctl">
    <div class="lbl"><span>临时工归类</span></div>
    <div class="seg" id="segK"><button data-k="1" class="on">口径 1（临时工按单排班）</button><button data-k="2">口径 2（24 人固定班底）</button></div>
-   <div class="lbl" style="margin-top:6px"><span>成本口径</span></div>
-   <div class="seg" id="segC"><button data-c="cash" class="on">现金口径（EBITDA=0）</button><button data-c="full">全口径（EBIT=0）</button></div>
+   <div class="note" style="margin-top:6px">全口径（含折旧摊销 $8,558.73/月）</div>
    <div class="note" id="fixedInfo"></div>
   </div>
   <div class="ctl">
@@ -146,7 +146,7 @@ details .src li{margin:2px 0}
   </div>
   <div class="ctl">
    <div class="out"><div class="t"><i class="dot a"></i>损益两平营业额（推算值）</div><div class="v" id="bsM">—</div><div class="n" id="bsY">—</div></div>
-   <div class="out" style="margin-top:6px"><div class="t"><i class="dot a"></i>满产 11,000 双/月利润（推算值）</div><div class="v" id="pfM">—</div><div class="n" id="pfN">扣未列杂费前</div></div>
+   <div class="out" style="margin-top:6px"><div class="t"><i class="dot a"></i>满产 11,000 双/月利润（全口径，推算值）</div><div class="v" id="pfM">—</div><div class="n" id="pfN">扣未列杂费前</div></div>
   </div>
  </div>
 </section>
@@ -154,9 +154,9 @@ details .src li{margin:2px 0}
 <section class="grid2">
  <div class="stack">
   <div class="card">
-   <h2>① 固定成本拆解（月）</h2>
+   <h2>① 全口径固定成本拆解（月，含折旧摊销）</h2>
    <div id="bars"></div>
-   <div class="note">比例条按口径 2 现金固定成本 $114,256/月 为 100%；24 名临时工占 75.8%。折旧 = $513,524 ÷ 60 个月（60 个月为假设）。</div>
+   <div class="note">比例条按口径 2 全口径固定成本 $122,815.07/月 为 100%；24 名临时工占 70.5%。<b>折旧摊销 $8,558.73/月 = $513,524 ÷ 60 个月</b>（推算值；60 个月为假设；不含冷粘设备款，设备款<span class="tag">缺</span>）。</div>
   </div>
   <div class="card">
    <h2>口径 1 vs 口径 2（$15.00/双 加工费）</h2>
@@ -167,8 +167,9 @@ details .src li{margin:2px 0}
      <tr><td><i class="dot a"></i>保险 $8,440/年 ÷ 12</td><td>$703.33</td><td>$703.33</td></tr>
      <tr><td><i class="dot a"></i>2 名主管 $25/h × 176h</td><td>$8,800.00</td><td>$8,800.00</td></tr>
      <tr><td><i class="dot a"></i>24 名临时工 $20.5/h × 176h</td><td>计入变动成本</td><td>$86,592.00</td></tr>
-     <tr><td><b>现金固定成本/月</b></td><td><b>$27,664.33</b></td><td><b>$114,256.33</b></td></tr>
-     <tr><td><b>全口径固定成本/月</b>（含折旧 $8,558.73）</td><td><b>$36,223.07</b></td><td><b>$122,815.07</b></td></tr>
+     <tr><td><i class="dot a"></i>折旧摊销 $513,524 ÷ 60 个月（推算值，不含冷粘设备款）</td><td>$8,558.73</td><td>$8,558.73</td></tr>
+     <tr><td><b>全口径固定成本/月（含折旧摊销）</b></td><td><b>$36,223.07</b></td><td><b>$122,815.07</b></td></tr>
+     <tr><td style="color:var(--muted)">其中：折旧摊销以外的固定成本</td><td style="color:var(--muted)">$27,664.33</td><td style="color:var(--muted)">$114,256.33</td></tr>
      <tr><td><i class="dot a"></i>单位变动成本/双（含推算电费 $0.1006）</td><td>$7.9726</td><td>$0.1006</td></tr>
      <tr><td><i class="dot a"></i>单位边际贡献/双</td><td>$7.0274</td><td>$14.8994</td></tr>
      <tr><td><i class="dot a"></i>边际贡献率</td><td>46.85%</td><td>99.33%</td></tr>
@@ -182,10 +183,10 @@ details .src li{margin:2px 0}
   <div class="card">
    <h2>② 损益两平数量情景表（表 A，按加工费 $/双，推算值）</h2>
    <table id="tblA">
-    <thead><tr><th>口径</th><th>固定成本/月</th><th>加工费 $11</th><th>$13</th><th class="cur">$15（现行）</th><th>$17</th><th>$20</th><th>满产时保本所需最低加工费</th></tr></thead>
+    <thead><tr><th>口径</th><th>全口径固定成本/月</th><th>加工费 $11</th><th>$13</th><th class="cur">$15（现行）</th><th>$17</th><th>$20</th><th>满产时保本所需最低加工费</th></tr></thead>
     <tbody></tbody>
    </table>
-   <div class="note">格内为 双/月 及占满产 11,000 双/月 的比例；超过满产时进度条与百分比变红。最低加工费：现金口径 $10.49/双，全口径 $11.27/双。</div>
+   <div class="note">格内为 双/月 及占满产 11,000 双/月 的比例；超过满产时进度条与百分比变红。全口径最低加工费 $11.27/双。</div>
   </div>
   <div class="card">
    <h2>③ 损益两平营业额情景表（表 B，$/月，按加工费 $/双，推算值）</h2>
@@ -202,9 +203,9 @@ details .src li{margin:2px 0}
  <div class="card" style="border-left:4px solid var(--red)">
   <h2>最关键的 3 个现实提示</h2>
   <ul class="lst">
-   <li><i class="dot a"></i>$15/双 加工费下，口径 2（24 人固定班底）也能在单班满产内保本，但损益两平数量达 7,669–8,243 双/月，占满产 69.7%–74.9%。</li>
+   <li><i class="dot a"></i>$15/双 加工费下，口径 2（24 人固定班底）按全口径也能在单班满产内保本，但损益两平数量达 8,243 双/月，占满产 74.9%。</li>
    <li><i class="dot r"></i>原始截图未列的杂费、2 名主管雇主税<span class="tag">缺</span>，以及房租 + 管理费每年递增 3.5%，都会把真实的损益两平数量往上推；可用模拟器的「未列杂费缓冲」测试。</li>
-   <li><i class="dot r"></i>2025-03 起累计开销约 $130 万，约 19.5 个月，月均约 $6.67 万（推算值），远高于口径 1 固定成本 $27,664/月，说明实际接单量或月耗与满产模型差距很大。</li>
+   <li><i class="dot r"></i>2025-03 起累计开销约 $130 万，约 19.5 个月，月均约 $6.67 万（推算值），远高于口径 1 全口径固定成本 $36,223/月，说明实际接单量或月耗与满产模型差距很大。</li>
   </ul>
  </div>
  <div class="card" style="border-left:4px solid var(--gray)">
@@ -237,16 +238,16 @@ details .src li{margin:2px 0}
  var ELEC=Math.sqrt(3)*480*90*0.88/1000*176*0.0955, EPP=ELEC/N;
  var F={1:{cash:18161+INS+MGR, full:18161+INS+MGR+DEP}, 2:{cash:18161+INS+MGR+LAB, full:18161+INS+MGR+LAB+DEP}};
  var VC={1:LAB/N+EPP, 2:EPP};
- var K='1', C='cash';
+ var K='1';
  var FEES=[11,13,15,17,20];
  var fmt=function(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});};
- var names={'1cash':'口径 1 现金','1full':'口径 1 全口径','2cash':'口径 2 现金','2full':'口径 2 全口径'};
+ var names={'1':'口径 1','2':'口径 2'};
  function upd(){
   var buf=parseFloat(document.getElementById('buf').value);
-  var f=F[K][C]+buf, fee=parseFloat(document.getElementById('fee').value), vc=VC[K], cm=fee-vc;
+  var f=F[K].full+buf, fee=parseFloat(document.getElementById('fee').value), vc=VC[K], cm=fee-vc;
   document.getElementById('feeV').textContent='$'+fee.toFixed(2);
   document.getElementById('bufV').textContent='$'+fmt(buf);
-  document.getElementById('fixedInfo').innerHTML='当前：'+names[K+C]+'，固定成本 <b>$'+fmt(f,2)+'/月</b>'+(buf>0?'（含缓冲 $'+fmt(buf)+'）':'')+'<br>单位变动成本 $'+vc.toFixed(4)+'/双（推算值）';
+  document.getElementById('fixedInfo').innerHTML='当前：'+names[K]+'（全口径），固定成本 <b>$'+fmt(f,2)+'/月</b>'+(buf>0?'（含缓冲 $'+fmt(buf)+'）':'')+'<br>单位变动成本 $'+vc.toFixed(4)+'/双（推算值）';
   var bar=document.getElementById('utilBar');
   if(cm<=0){
    document.getElementById('bqM').innerHTML='<span class="red">无法保本</span>';
@@ -266,20 +267,19 @@ details .src li{margin:2px 0}
    document.getElementById('bsY').textContent='$'+fmt(Math.round(s*12))+'/年';
   }
   document.getElementById('cmT').innerHTML='单位边际贡献 <b>$'+cm.toFixed(4)+'</b>/双 ｜ 边际贡献率 <b>'+(cm/fee*100).toFixed(2)+'%</b>';
-  var prof=N*fee-F[K][C]-buf-N*vc;
+  var prof=N*fee-F[K].full-buf-N*vc;
   var pe=document.getElementById('pfM');
   pe.textContent=(prof<0?'−$':'$')+fmt(Math.abs(Math.round(prof)))+'/月';
   pe.className='v'+(prof<0?' red':'');
-  document.querySelectorAll('#tblA tbody tr,#tblB tbody tr').forEach(function(tr){tr.classList.toggle('sel',tr.dataset.key===K+C);});
+  document.querySelectorAll('#tblA tbody tr,#tblB tbody tr').forEach(function(tr){tr.classList.toggle('sel',tr.dataset.key===K);});
  }
  function seg(id,attr,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cb(b.dataset[attr]);upd();});});}
  seg('segK','k',function(v){K=v;});
- seg('segC','c',function(v){C=v;});
- document.getElementById('fee').addEventListener('input',upd);
+  document.getElementById('fee').addEventListener('input',upd);
  document.getElementById('buf').addEventListener('input',upd);
  var tbA=document.querySelector('#tblA tbody'), tbB=document.querySelector('#tblB tbody');
- ['1cash','1full','2cash','2full'].forEach(function(key){
-  var k=key[0], f=F[k][key.slice(1)], vc=VC[k];
+ ['1','2'].forEach(function(key){
+  var k=key, f=F[k].full, vc=VC[k];
   var tr=document.createElement('tr'); tr.dataset.key=key;
   var h='<td>'+names[key]+'</td><td>$'+fmt(f,2)+'</td>';
   FEES.forEach(function(fee){
@@ -300,7 +300,7 @@ details .src li{margin:2px 0}
   });
   tr2.innerHTML=h2; tbB.appendChild(tr2);
  });
- var base=F[2].cash;
+ var base=F[2].full;
  var items=[['房租 + 管理费',18161,'b'],['保险',INS,'a'],['2 名主管',MGR,'a'],['24 名临时工',LAB,'a'],['折旧摊销（全口径）',DEP,'a']];
  document.getElementById('bars').innerHTML=items.map(function(it){
   var pct=it[1]/base*100;
