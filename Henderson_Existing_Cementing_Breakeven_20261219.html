@@ -98,6 +98,15 @@ details .src li{margin:2px 0}
  #cmp td:first-child{white-space:normal}
  #tblA .mini{display:none}
 }
+
+.sumgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.sum p{margin:0 0 6px;font-size:14px}
+.sum p:last-child{margin:0}
+.sum .big{font-weight:700;color:var(--amber)}
+.takeaway{margin-bottom:8px;border-left:4px solid var(--blue);font-size:14px}
+.takeaway b{color:var(--ink)}
+@media (max-width:820px){.sumgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px) and (min-width:821px){#tblA .mini{display:none} #tblA th,#tblA td{padding:4px 3px}}
 </style>
 </head>
 <body>
@@ -196,11 +205,7 @@ details .src li{margin:2px 0}
    </table>
    <div class="note">损益两平营业额 = 损益两平数量 × 加工费；年营业额 = 月营业额 × 12。$15/双 时边际贡献率：口径 1 为 46.85%，口径 2 为 99.33%（推算值）。</div>
   </div>
- </div>
-</section>
-
-<section class="grid2">
- <div class="card" style="border-left:4px solid var(--red)">
+  <div class="card" style="border-left:4px solid var(--red)">
   <h2>最关键的 3 个现实提示</h2>
   <ul class="lst">
    <li><i class="dot a"></i>$15/双 加工费下，口径 2（24 人固定班底）按全口径也能在单班满产内保本，但损益两平数量达 8,243 双/月，占满产 74.9%。</li>
@@ -216,6 +221,24 @@ details .src li{margin:2px 0}
    <li><i class="dot g"></i>冷粘设备价款与付款触发条件（「将来盈利后才会支付」）<span class="tag">缺</span></li>
   </ul>
  </div>
+ </div>
+</section>
+
+<section class="sumwrap">
+ <h2 style="margin:2px 0 6px">大白话总结（按口径分开看）</h2>
+ <div class="sumgrid">
+  <div class="card sum" style="border-top:4px solid var(--amber)">
+   <h2><i class="dot a"></i>口径 1：临时工按单叫人、没单不养人</h2>
+   <p>按 $15/双 加工费算，只要一个月做 <span class="big">5,155 双</span>，收入大约 <span class="big">$77,318/月</span>，还不到满产的一半，就够付房租、2 名主管的工资，以及每月 $8,559 的折旧摊销。</p>
+   <p>超过这个数以后，每多做一双大约多赚 <b>$7</b>；做到满产 11,000 双/月，大约可以赚 <b>+$41,078/月</b>（还没扣没列进来的杂费，比如行政、检测、主管的雇主税）。</p>
+  </div>
+  <div class="card sum" style="border-top:4px solid var(--amber)">
+   <h2><i class="dot a"></i>口径 2：24 名临时工不管有没有单都固定养着</h2>
+   <p>光这 24 名临时工一个月就要 <b>$86,592</b>，所以一个月要做到 <span class="big">8,243 双</span>，收入大约 <span class="big">$123,644/月</span>，差不多是满产的 75%，才刚好不亏不赚。</p>
+   <p>月产量掉到 8,200 双左右以下，就会很快开始亏钱；做到满产 11,000 双/月，赚的钱跟口径 1 一样，大约 <b>+$41,078/月</b>（同样还没扣没列进来的杂费）。</p>
+  </div>
+ </div>
+ <div class="card takeaway"><b>一句话：</b>在 <b>$15/双</b> 加工费下，这间厂赚不赚钱，关键不在房租，而在<b>24 名临时工能不能跟着订单灵活排班</b>；另外要尽快补齐目前没算进来的杂费、主管雇主税，以及实际月产量。</div>
 </section>
 
 <details>
