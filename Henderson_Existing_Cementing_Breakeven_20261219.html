@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Henderson 现有冷粘厂｜损益两平（Breakeven）一页图解</title>
+<title>Henderson 现有冷粘厂｜损益两平（Breakeven）一页图解 · $15/双 CMT</title>
 <style>
 :root{--blue:#2563eb;--amber:#d97706;--red:#dc2626;--gray:#64748b;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f1f5f9;--card:#ffffff}
 *{box-sizing:border-box}
@@ -11,7 +11,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"
 .wrap{width:100%;max-width:1440px;margin:0 auto;padding:12px 16px 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 h1{font-size:21px;margin:0;line-height:1.25}
-h2{font-size:14.5px;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+h2{font-size:14.5px;margin:0 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sub{color:var(--muted);font-size:13px;margin-top:2px}
 header.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-end;margin-bottom:8px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
@@ -22,12 +22,12 @@ header.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16p
 .dot.b{background:var(--blue)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}.dot.g{background:var(--gray)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .kpi{border-top:4px solid var(--amber);padding:8px 10px}
-.kpi.kb{border-top-color:var(--blue)}.kpi.kr{border-top-color:var(--red)}
+.kpi.kb{border-top-color:var(--blue)}
 .kpi .t{font-size:12.5px;color:var(--muted)}
 .kpi .v{font-size:22px;font-weight:700;line-height:1.2;margin:2px 0}
 .kpi .n{font-size:12.5px;color:var(--muted)}
 .sim{margin-bottom:8px;border-left:4px solid var(--amber)}
-.simrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:10px;align-items:stretch}
+.simrow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,1.1fr) minmax(0,1.05fr);gap:10px;align-items:stretch}
 .ctl{min-width:0}
 .ctl .lbl{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
 .ctl .lbl b{color:var(--ink);font-size:14px}
@@ -42,7 +42,7 @@ input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--amber)}
 .bar{position:relative;height:10px;background:#e2e8f0;border-radius:5px;margin-top:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--amber);border-radius:5px}
 .bar i.over{background:var(--red)}
-.grid2{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.25fr);gap:8px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.3fr);gap:8px;margin-bottom:8px}
 .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:4px 5px;border-bottom:1px solid var(--line);text-align:right}
@@ -52,31 +52,26 @@ code{word-break:break-all}
 th{color:var(--muted);font-weight:600;background:#f8fafc}
 th:first-child,td:first-child{text-align:left}
 tr.sel td{background:#fff7ed}
+td.cur,th.cur{background:#eff6ff}
+th.cur{color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
 .hb{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
 .hb .track{height:12px;background:#f1f5f9;border-radius:3px;overflow:hidden}
 .hb .track i{display:block;height:100%}
 .hb .amt{text-align:right;font-variant-numeric:tabular-nums}
-.mini{position:relative;display:inline-block;width:64px;height:8px;background:#e2e8f0;border-radius:4px;vertical-align:middle;margin-right:4px;overflow:hidden}
+.mini{position:relative;display:inline-block;width:44px;height:8px;background:#e2e8f0;border-radius:4px;vertical-align:middle;margin-right:4px;overflow:hidden}
 .mini i{display:block;height:100%;background:var(--amber)}
 .mini i.over{background:var(--red)}
 .note{font-size:12px;color:var(--muted);margin-top:4px}
 ul.lst{margin:0;padding:0;list-style:none}
-ul.lst li{padding:3px 0 3px 0;border-bottom:1px dashed var(--line);font-size:13px}
+ul.lst li{padding:3px 0;border-bottom:1px dashed var(--line);font-size:13px}
 ul.lst li:last-child{border-bottom:none}
 .tag{display:inline-block;border:1px solid var(--gray);color:var(--gray);border-radius:4px;font-size:11.5px;padding:0 4px;margin-left:4px}
 details{margin-top:4px}
 summary{cursor:pointer;font-size:13px;color:var(--muted)}
 details .src{font-size:12.5px;color:var(--muted);margin-top:4px}
 details .src li{margin:2px 0}
-.formula{font-size:12px;color:var(--muted)}
-@media (max-width:820px){
-.tbB td:first-child,.tbB th:first-child{display:none}
-.tbB,.tbB tbody,.tbB thead,.tbB tr{display:block;width:100%}
-.tbB thead tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.tbB tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);padding:3px 0}
-.tbB tbody tr::before{content:attr(data-name);grid-column:1 / -1;font-weight:600;text-align:left;padding:1px 2px}
-.tbB td,.tbB th{border-bottom:none;text-align:right}
-}
+.formula{font-size:12px;color:var(--muted);font-weight:400}
+.red{color:var(--red);font-weight:700}
 @media (max-width:1100px){
  .simrow{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -84,6 +79,12 @@ details .src li{margin:2px 0}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grid2{grid-template-columns:minmax(0,1fr)}
  h1{font-size:19px}
+ .tbB td:first-child,.tbB th:first-child{display:none}
+ .tbB,.tbB tbody,.tbB thead,.tbB tr{display:block;width:100%}
+ .tbB thead tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .tbB tbody tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);padding:3px 0}
+ .tbB tbody tr::before{content:attr(data-name);grid-column:1 / -1;font-weight:600;text-align:left;padding:1px 2px}
+ .tbB td,.tbB th{border-bottom:none;text-align:right}
 }
 @media (max-width:480px){
  .wrap{padding:8px}
@@ -91,12 +92,10 @@ details .src li{margin:2px 0}
  .kpis{grid-template-columns:minmax(0,1fr)}
  .hb{grid-template-columns:minmax(0,1fr) 80px}
  .hb .track{grid-column:1 / -1;order:3}
- table{font-size:12px}
+ table{font-size:11.5px}
  th,td{padding:3px 2px}
  td:first-child,th:first-child{white-space:nowrap}
- #tblA,#tblB{font-size:11px}
  #tblA .mini{display:none}
- .mini{width:40px}
 }
 </style>
 </head>
@@ -105,10 +104,10 @@ details .src li{margin:2px 0}
 <header class="top">
  <div>
   <h1>Henderson 现有冷粘厂｜损益两平（Breakeven）一页图解</h1>
-  <div class="sub">仅用 2026-10-25 现有工厂原始档案，不含计划中 DESMA 射出线 ｜ 3750 E Dale Ave, Henderson, NV ｜ 2026-12-19 ｜ 单位：USD</div>
+  <div class="sub">仅用 2026-10-25 现有工厂原始档案，不含计划中 DESMA 射出线 ｜ <i class="dot b"></i>客人全带料、只收加工费 $15.00/双（Boss 2026-12-19 确认）｜ 3750 E Dale Ave, Henderson, NV ｜ 2026-12-19 ｜ 单位：USD</div>
  </div>
  <div class="legend" aria-label="图例">
-  <span class="lg"><i class="sw b"></i>原始截图实数（10/25）</span>
+  <span class="lg"><i class="sw b"></i>原始截图实数 / Boss 确认</span>
   <span class="lg"><i class="sw a"></i>推算值 / 情景测算</span>
   <span class="lg"><i class="sw r"></i>关键风险 / 超满产警示</span>
   <span class="lg"><i class="sw g"></i>缺失项（缺）</span>
@@ -116,14 +115,14 @@ details .src li{margin:2px 0}
 </header>
 
 <section class="kpis">
- <div class="card kpi"><div class="t"><i class="dot a"></i>月现金固定成本（口径 1）</div><div class="v">$27,664<span style="font-size:13px;font-weight:500">/月</span></div><div class="n">全口径 $36,223/月（推算值）</div></div>
- <div class="card kpi"><div class="t"><i class="dot a"></i>24 人临时工月支出</div><div class="v">$86,592<span style="font-size:13px;font-weight:500">/月</span></div><div class="n">$7.87/双（推算值）</div></div>
- <div class="card kpi"><div class="t"><i class="dot a"></i>满产 11,000 双时保本所需最低每双加工收入</div><div class="v">$10.49<span style="font-size:13px;font-weight:500">/双</span></div><div class="n">现金口径；全口径 $11.27/双（推算值，含推算电费）</div></div>
- <div class="card kpi kr"><div class="t"><i class="dot b"></i>累计开销（2025-03 起）</div><div class="v">约 $130 万</div><div class="n">约 19.5 个月，月均约 $6.67 万（推算值）</div></div>
+ <div class="card kpi kb"><div class="t"><i class="dot b"></i>现行加工费（客人全带料，材料 $0）</div><div class="v">$15.00<span style="font-size:13px;font-weight:500">/双</span></div><div class="n">满产 11,000 双/月营收 $165,000（$1,980,000/年）</div></div>
+ <div class="card kpi"><div class="t"><i class="dot a"></i>口径 1 损益两平数量（临时工按单排班）</div><div class="v">3,937<span style="font-size:13px;font-weight:500"> 双/月</span></div><div class="n">现金口径，占满产 35.8%；全口径 5,155 双/月，46.9%（推算值）</div></div>
+ <div class="card kpi"><div class="t"><i class="dot a"></i>口径 2 损益两平数量（24 人固定班底）</div><div class="v">7,669<span style="font-size:13px;font-weight:500"> 双/月</span></div><div class="n">现金口径，占满产 69.7%；全口径 8,243 双/月，74.9%（推算值）</div></div>
+ <div class="card kpi"><div class="t"><i class="dot a"></i>满产月利润（扣未列杂费前）</div><div class="v">+$49,637<span style="font-size:13px;font-weight:500">/月</span></div><div class="n">现金口径（EBITDA）；全口径（EBIT）+$41,078/月（推算值）</div></div>
 </section>
 
 <section class="card sim">
- <h2>损益两平模拟器 <span class="formula">｜ 损益两平数量 = 固定成本 ÷ 单位边际贡献 ｜ 损益两平营业额 = 固定成本 ÷ 边际贡献率</span></h2>
+ <h2>损益两平模拟器 <span class="formula">｜ 单位边际贡献 = 加工费 − 单位变动成本 ｜ 损益两平数量 = 固定成本 ÷ 单位边际贡献 ｜ 损益两平营业额 = 固定成本 ÷ 边际贡献率</span></h2>
  <div class="simrow">
   <div class="ctl">
    <div class="lbl"><span>临时工归类</span></div>
@@ -133,24 +132,21 @@ details .src li{margin:2px 0}
    <div class="note" id="fixedInfo"></div>
   </div>
   <div class="ctl">
-   <div class="lbl"><span>单位边际贡献（$/双）</span><b id="cmV">$5.00</b></div>
-   <input type="range" id="cm" min="1" max="20" step="0.5" value="5" aria-label="单位边际贡献">
-   <div class="out" style="margin-top:6px"><div class="t"><i class="dot a"></i>损益两平数量（推算值）</div><div class="v" id="bqM">—</div><div class="n" id="bqY">—</div>
+   <div class="lbl"><span>加工费（$/双）</span><b id="feeV">$15.00</b></div>
+   <input type="range" id="fee" min="10" max="25" step="0.5" value="15" aria-label="加工费">
+   <div class="lbl" style="margin-top:6px"><span>未列杂费缓冲（$/月）</span><b id="bufV">$0</b></div>
+   <input type="range" id="buf" min="0" max="30000" step="1000" value="0" aria-label="未列杂费缓冲">
+   <div class="note">未列杂费缓冲：把原始截图未列的主管雇主税、行政、差旅、检测、维修、出货运费加回固定成本测试。</div>
+  </div>
+  <div class="ctl">
+   <div class="out" style="height:100%"><div class="t"><i class="dot a"></i>损益两平数量（推算值）</div><div class="v" id="bqM">—</div><div class="n" id="bqY">—</div>
     <div class="bar"><i id="utilBar"></i></div>
-    <div class="n" id="utilT">—</div></div>
+    <div class="n" id="utilT">—</div>
+    <div class="n" id="cmT" style="margin-top:4px">—</div></div>
   </div>
   <div class="ctl">
-   <div class="lbl"><span>边际贡献率（%）</span><b id="rV">25%</b></div>
-   <input type="range" id="ratio" min="10" max="60" step="1" value="25" aria-label="边际贡献率">
-   <div class="out" style="margin-top:6px"><div class="t"><i class="dot a"></i>损益两平营业额（推算值）</div><div class="v" id="bsM">—</div><div class="n" id="bsY">—</div></div>
-  </div>
-  <div class="ctl">
-   <div class="out" style="height:100%"><div class="t">口径说明</div>
-    <div class="n" style="margin-top:3px"><b>口径 1</b>：单位变动成本 = 临时工 $7.87/双 + 电费约 $0.10/双（推算值）。</div>
-    <div class="n" style="margin-top:3px"><b>口径 2</b>：24 人计入固定成本，单位变动成本只剩电费约 $0.10/双（推算值）。</div>
-    <div class="n" style="margin-top:3px">两种口径的单位边际贡献含义不同，不能直接对比同一个数。</div>
-    <div class="n" style="margin-top:3px"><i class="dot g"></i>安全边际 / 安全边际率：缺实际营业额与销量</div>
-   </div>
+   <div class="out"><div class="t"><i class="dot a"></i>损益两平营业额（推算值）</div><div class="v" id="bsM">—</div><div class="n" id="bsY">—</div></div>
+   <div class="out" style="margin-top:6px"><div class="t"><i class="dot a"></i>满产 11,000 双/月利润（推算值）</div><div class="v" id="pfM">—</div><div class="n" id="pfN">扣未列杂费前</div></div>
   </div>
  </div>
 </section>
@@ -163,7 +159,7 @@ details .src li{margin:2px 0}
    <div class="note">比例条按口径 2 现金固定成本 $114,256/月 为 100%；24 名临时工占 75.8%。折旧 = $513,524 ÷ 60 个月（60 个月为假设）。</div>
   </div>
   <div class="card">
-   <h2>口径 1 vs 口径 2 固定成本</h2>
+   <h2>口径 1 vs 口径 2（$15.00/双 加工费）</h2>
    <table id="cmp">
     <thead><tr><th>项目</th><th>口径 1</th><th>口径 2</th></tr></thead>
     <tbody>
@@ -172,52 +168,51 @@ details .src li{margin:2px 0}
      <tr><td><i class="dot a"></i>2 名主管 $25/h × 176h</td><td>$8,800.00</td><td>$8,800.00</td></tr>
      <tr><td><i class="dot a"></i>24 名临时工 $20.5/h × 176h</td><td>计入变动成本</td><td>$86,592.00</td></tr>
      <tr><td><b>现金固定成本/月</b></td><td><b>$27,664.33</b></td><td><b>$114,256.33</b></td></tr>
-     <tr><td><i class="dot a"></i>折旧摊销</td><td>$8,558.73</td><td>$8,558.73</td></tr>
-     <tr><td><b>全口径固定成本/月</b></td><td><b>$36,223.07</b></td><td><b>$122,815.07</b></td></tr>
-     <tr><td><i class="dot a"></i>单位变动成本/双</td><td>$7.87 + 电费</td><td>电费</td></tr>
-     <tr><td><i class="dot g"></i>主管雇主税、行政、差旅等</td><td><span class="tag">缺</span></td><td><span class="tag">缺</span></td></tr>
+     <tr><td><b>全口径固定成本/月</b>（含折旧 $8,558.73）</td><td><b>$36,223.07</b></td><td><b>$122,815.07</b></td></tr>
+     <tr><td><i class="dot a"></i>单位变动成本/双（含推算电费 $0.1006）</td><td>$7.9726</td><td>$0.1006</td></tr>
+     <tr><td><i class="dot a"></i>单位边际贡献/双</td><td>$7.0274</td><td>$14.8994</td></tr>
+     <tr><td><i class="dot a"></i>边际贡献率</td><td>46.85%</td><td>99.33%</td></tr>
+     <tr><td><i class="dot g"></i>材料成本（客人全带料）</td><td>$0</td><td>$0</td></tr>
     </tbody>
    </table>
-   <div class="note">176h = 8h × 22 天；24 人、500 双/天、8h、22 天均取自 10/25 分析的假设，原始截图未载明。</div>
+   <div class="note">176h = 8h × 22 天；24 人、500 双/天、8h、22 天均取自 10/25 分析的假设，原始截图未载明。电费按 90A 中值推算 $1,106.73/月（范围 $983.76–$1,229.70/月，即 $0.09–$0.11/双）。</div>
   </div>
  </div>
  <div class="stack">
   <div class="card">
-   <h2>② 损益两平数量情景表（表 A，推算值）</h2>
+   <h2>② 损益两平数量情景表（表 A，按加工费 $/双，推算值）</h2>
    <table id="tblA">
-    <thead><tr><th>口径</th><th>固定成本/月</th><th>单位边际贡献 $3</th><th>$5</th><th>$8</th><th>$10</th><th>满产时保本所需最低单位边际贡献</th></tr></thead>
+    <thead><tr><th>口径</th><th>固定成本/月</th><th>加工费 $11</th><th>$13</th><th class="cur">$15（现行）</th><th>$17</th><th>$20</th><th>满产时保本所需最低加工费</th></tr></thead>
     <tbody></tbody>
    </table>
-   <div class="note">格内为 双/月 及占满产 11,000 双/月 的比例；进度条超过满产时变红。</div>
+   <div class="note">格内为 双/月 及占满产 11,000 双/月 的比例；超过满产时进度条与百分比变红。最低加工费：现金口径 $10.49/双，全口径 $11.27/双。</div>
   </div>
   <div class="card">
-   <h2>③ 损益两平营业额情景表（表 B，$/月，推算值）</h2>
+   <h2>③ 损益两平营业额情景表（表 B，$/月，按加工费 $/双，推算值）</h2>
    <table id="tblB" class="tbB">
-    <thead><tr><th>口径</th><th>边际贡献率 15%</th><th>20%</th><th>25%</th><th>30%</th><th>35%</th><th>40%</th></tr></thead>
+    <thead><tr><th>口径</th><th>加工费 $11</th><th>$13</th><th class="cur">$15（现行）</th><th>$17</th><th>$20</th></tr></thead>
     <tbody></tbody>
    </table>
-   <div class="note">年营业额 = 月营业额 × 12。</div>
+   <div class="note">损益两平营业额 = 损益两平数量 × 加工费；年营业额 = 月营业额 × 12。$15/双 时边际贡献率：口径 1 为 46.85%，口径 2 为 99.33%（推算值）。</div>
   </div>
  </div>
 </section>
 
 <section class="grid2">
  <div class="card" style="border-left:4px solid var(--red)">
-  <h2>最关键的 3 个现实风险</h2>
+  <h2>最关键的 3 个现实提示</h2>
   <ul class="lst">
-   <li><i class="dot r"></i>口径 2（24 人固定班底）在单班满产下无法保本：单位边际贡献 $10/双 时仍需 11,426 双/月，超过 11,000 双。</li>
-   <li><i class="dot r"></i>固定成本未计行政、差旅、检测、维修、报关、出货运费（<span class="tag">缺</span>）；房租 + 管理费每年递增 3.5%；冷粘设备款「将来盈利后才会支付」，折旧未含设备。</li>
-   <li><i class="dot r"></i>2025-03 起累计开销约 $130 万，月均约 $6.67 万（推算值），远高于口径 1 固定成本 $27,664/月，说明实际月耗高于底盘。</li>
+   <li><i class="dot a"></i>$15/双 加工费下，口径 2（24 人固定班底）也能在单班满产内保本，但损益两平数量达 7,669–8,243 双/月，占满产 69.7%–74.9%。</li>
+   <li><i class="dot r"></i>原始截图未列的杂费、2 名主管雇主税<span class="tag">缺</span>，以及房租 + 管理费每年递增 3.5%，都会把真实的损益两平数量往上推；可用模拟器的「未列杂费缓冲」测试。</li>
+   <li><i class="dot r"></i>2025-03 起累计开销约 $130 万，约 19.5 个月，月均约 $6.67 万（推算值），远高于口径 1 固定成本 $27,664/月，说明实际接单量或月耗与满产模型差距很大。</li>
   </ul>
  </div>
  <div class="card" style="border-left:4px solid var(--gray)">
-  <h2>算出确定的损益两平数还缺的资料</h2>
+  <h2>剩下还缺的 3 项数据</h2>
   <ul class="lst">
-   <li><i class="dot g"></i>单双售价 / CMT 加工费<span class="tag">缺</span></li>
-   <li><i class="dot g"></i>材料 BOM（鞋面、鞋底、胶水、耗材、包装）及材料由谁承担<span class="tag">缺</span></li>
-   <li><i class="dot g"></i>实际月产量 / 营业额（用于安全边际）<span class="tag">缺</span></li>
-   <li><i class="dot g"></i>每月电费账单<span class="tag">缺</span></li>
-   <li><i class="dot g"></i>行政、差旅、检测、维修、出货运费；主管雇主税；冷粘设备款<span class="tag">缺</span></li>
+   <li><i class="dot g"></i>现有工厂实际月产量与营业额 → 用于计算安全边际 / 安全边际率<span class="tag">缺</span></li>
+   <li><i class="dot g"></i>原始截图未列的实际月杂费、主管雇主税与每月电费账单<span class="tag">缺</span></li>
+   <li><i class="dot g"></i>冷粘设备价款与付款触发条件（「将来盈利后才会支付」）<span class="tag">缺</span></li>
   </ul>
  </div>
 </section>
@@ -225,11 +220,12 @@ details .src li{margin:2px 0}
 <details>
  <summary>资料来源与计算依据</summary>
  <ul class="src">
+  <li><i class="dot b"></i>Boss 2026-12-19 确认：「我们目前的做法是，客人全带料，我们只负责加工，并且加工费是USD15/双」。</li>
   <li><i class="dot b"></i><code>01M5RTGCN4SQTN9B6TS3CFTFES.png</code>（2026-10-25）：房租 $1.71/平方英尺（每年涨 3.5%）；管理费 $2,781/月（每年涨 3.5%）；2026 年合计每月 $18,161；保险 $8,440/年；电费 $0.0955/千瓦时；固定管理 2 名 $25/小时；临时工 $20.5/小时（劳务公司费用全包）。</li>
   <li><i class="dot b"></i><code>01M5RTFPWV4QWCMH97RXHM7923.png</code>（2026-10-25）：装修水电 $384,055、货架 $26,396、空压机 $42,716、设计费 $29,400、许可证 $22,216、办公家具 $8,741，合计 $513,524；冷粘设备款将来盈利后才会支付；2025 年 3 月至今开销约 130 万美金。</li>
   <li><i class="dot b"></i><code>01M5RTGTA1R74MFJ6XPV11VKWR.png</code>（2026-10-25）：480V 3 相，厂房 600 安；冷粘线冷启动约 160 安，到温后 80–100 安。</li>
   <li><i class="dot a"></i>10/25 分析假设（<code>KPR_US_LasVegas_Current_State_and_Injection_Plan_20261025.md</code> 第 79–86 行及同日 xlsx）：冷粘单班 24 名临时工、500 双/天 × 22 天 = 11,000 双/月、8h × 22 天 = 176h/月。</li>
-  <li><i class="dot a"></i>电费推算：√3 × 480V × 90A × 功率因数 0.88 × 176h × $0.0955 ≈ $1,107/月 ≈ $0.10/双，只计冷粘线本身。</li>
+  <li><i class="dot a"></i>电费推算：√3 × 480V × 电流（80 / 90 / 100A）× 功率因数 0.88 × 176h × $0.0955 ≈ $984 / $1,107 / $1,230 每月，只计冷粘线本身。</li>
   <li>本页数字为内部档案整理与情景测算，不构成财务审计结论。</li>
  </ul>
 </details>
@@ -238,50 +234,72 @@ details .src li{margin:2px 0}
 <script>
 (function(){
  var DEP=513524/60, INS=8440/12, MGR=2*25*8*22, LAB=24*20.5*8*22, N=11000;
+ var ELEC=Math.sqrt(3)*480*90*0.88/1000*176*0.0955, EPP=ELEC/N;
  var F={1:{cash:18161+INS+MGR, full:18161+INS+MGR+DEP}, 2:{cash:18161+INS+MGR+LAB, full:18161+INS+MGR+LAB+DEP}};
+ var VC={1:LAB/N+EPP, 2:EPP};
  var K='1', C='cash';
+ var FEES=[11,13,15,17,20];
  var fmt=function(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});};
  var names={'1cash':'口径 1 现金','1full':'口径 1 全口径','2cash':'口径 2 现金','2full':'口径 2 全口径'};
- function fixed(){return F[K][C];}
  function upd(){
-  var f=fixed(), cm=parseFloat(document.getElementById('cm').value), r=parseFloat(document.getElementById('ratio').value)/100;
-  document.getElementById('cmV').textContent='$'+cm.toFixed(2);
-  document.getElementById('rV').textContent=(r*100).toFixed(0)+'%';
-  document.getElementById('fixedInfo').innerHTML='当前：'+names[K+C]+'，固定成本 <b>$'+fmt(f,2)+'/月</b>';
-  var q=f/cm, u=q/N*100;
-  document.getElementById('bqM').textContent=fmt(Math.round(q))+' 双/月';
-  document.getElementById('bqY').textContent=fmt(Math.round(q*12))+' 双/年';
+  var buf=parseFloat(document.getElementById('buf').value);
+  var f=F[K][C]+buf, fee=parseFloat(document.getElementById('fee').value), vc=VC[K], cm=fee-vc;
+  document.getElementById('feeV').textContent='$'+fee.toFixed(2);
+  document.getElementById('bufV').textContent='$'+fmt(buf);
+  document.getElementById('fixedInfo').innerHTML='当前：'+names[K+C]+'，固定成本 <b>$'+fmt(f,2)+'/月</b>'+(buf>0?'（含缓冲 $'+fmt(buf)+'）':'')+'<br>单位变动成本 $'+vc.toFixed(4)+'/双（推算值）';
   var bar=document.getElementById('utilBar');
-  // scale: bar full width = 400% of capacity; capacity mark at 25%
-  bar.style.width=Math.min(u,100)+'%';
-  bar.className=u>100?'over':'';
-  document.getElementById('utilT').innerHTML='占满产 11,000 双/月：<b'+(u>100?' style="color:#dc2626"':'')+'>'+u.toFixed(1)+'%</b>';
-  var s=f/r;
-  document.getElementById('bsM').textContent='$'+fmt(Math.round(s))+'/月';
-  document.getElementById('bsY').textContent='$'+fmt(Math.round(s*12))+'/年';
+  if(cm<=0){
+   document.getElementById('bqM').innerHTML='<span class="red">无法保本</span>';
+   document.getElementById('bqY').textContent='单位边际贡献 ≤ 0';
+   bar.style.width='100%'; bar.className='over';
+   document.getElementById('utilT').textContent='—';
+   document.getElementById('bsM').innerHTML='<span class="red">无法保本</span>';
+   document.getElementById('bsY').textContent='—';
+  } else {
+   var q=f/cm, u=q/N*100, over=u>100;
+   document.getElementById('bqM').textContent=fmt(Math.round(q))+' 双/月';
+   document.getElementById('bqY').textContent=fmt(Math.round(q*12))+' 双/年';
+   bar.style.width=Math.min(u,100)+'%'; bar.className=over?'over':'';
+   document.getElementById('utilT').innerHTML='占满产 11,000 双/月：<b'+(over?' class="red"':'')+'>'+u.toFixed(1)+'%</b>';
+   var s=q*fee;
+   document.getElementById('bsM').textContent='$'+fmt(Math.round(s))+'/月';
+   document.getElementById('bsY').textContent='$'+fmt(Math.round(s*12))+'/年';
+  }
+  document.getElementById('cmT').innerHTML='单位边际贡献 <b>$'+cm.toFixed(4)+'</b>/双 ｜ 边际贡献率 <b>'+(cm/fee*100).toFixed(2)+'%</b>';
+  var prof=N*fee-F[K][C]-buf-N*vc;
+  var pe=document.getElementById('pfM');
+  pe.textContent=(prof<0?'−$':'$')+fmt(Math.abs(Math.round(prof)))+'/月';
+  pe.className='v'+(prof<0?' red':'');
   document.querySelectorAll('#tblA tbody tr,#tblB tbody tr').forEach(function(tr){tr.classList.toggle('sel',tr.dataset.key===K+C);});
  }
  function seg(id,attr,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cb(b.dataset[attr]);upd();});});}
  seg('segK','k',function(v){K=v;});
  seg('segC','c',function(v){C=v;});
- document.getElementById('cm').addEventListener('input',upd);
- document.getElementById('ratio').addEventListener('input',upd);
- // tables
+ document.getElementById('fee').addEventListener('input',upd);
+ document.getElementById('buf').addEventListener('input',upd);
  var tbA=document.querySelector('#tblA tbody'), tbB=document.querySelector('#tblB tbody');
  ['1cash','1full','2cash','2full'].forEach(function(key){
-  var f=F[key[0]][key.slice(1)];
+  var k=key[0], f=F[k][key.slice(1)], vc=VC[k];
   var tr=document.createElement('tr'); tr.dataset.key=key;
   var h='<td>'+names[key]+'</td><td>$'+fmt(f,2)+'</td>';
-  [3,5,8,10].forEach(function(cm){var q=f/cm,u=q/N*100;var over=u>100;
-   h+='<td><span class="mini"><i class="'+(over?'over':'')+'" style="width:'+Math.min(u,100)+'%"></i></span>'+fmt(Math.round(q))+'<br><span'+(over?' style="color:#dc2626;font-weight:700"':'')+'>'+u.toFixed(1)+'%</span></td>';});
-  h+='<td>$'+(f/N).toFixed(2)+'</td>';
+  FEES.forEach(function(fee){
+   var cc=fee===15?' class="cur"':'';
+   var cm=fee-vc;
+   if(cm<=0){h+='<td'+cc+'><span class="red">无法保本</span></td>';return;}
+   var q=f/cm,u=q/N*100,over=u>100;
+   h+='<td'+cc+'><span class="mini"><i class="'+(over?'over':'')+'" style="width:'+Math.min(u,100)+'%"></i></span>'+fmt(Math.round(q))+'<br><span'+(over?' class="red"':'')+'>'+u.toFixed(1)+'%</span></td>';
+  });
+  h+='<td>$'+(vc+f/N).toFixed(2)+'</td>';
   tr.innerHTML=h; tbA.appendChild(tr);
-  var tr2=document.createElement('tr'); tr2.dataset.key=key;
+  var tr2=document.createElement('tr'); tr2.dataset.key=key; tr2.dataset.name=names[key];
   var h2='<td>'+names[key]+'</td>';
-  [15,20,25,30,35,40].forEach(function(p){h2+='<td>$'+fmt(Math.round(f/(p/100)))+'</td>';});
-  tr2.innerHTML=h2; tr2.dataset.name=names[key]; tbB.appendChild(tr2);
+  FEES.forEach(function(fee){
+   var cc=fee===15?' class="cur"':'';
+   var cm=fee-vc;
+   h2+='<td'+cc+'>'+(cm<=0?'<span class="red">无法保本</span>':'$'+fmt(Math.round(f/cm*fee)))+'</td>';
+  });
+  tr2.innerHTML=h2; tbB.appendChild(tr2);
  });
- // bars
  var base=F[2].cash;
  var items=[['房租 + 管理费',18161,'b'],['保险',INS,'a'],['2 名主管',MGR,'a'],['24 名临时工',LAB,'a'],['折旧摊销（全口径）',DEP,'a']];
  document.getElementById('bars').innerHTML=items.map(function(it){
