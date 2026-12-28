@@ -1,15 +1,15 @@
 {
- "total_pos": 95,
+ "total_pos": 89,
  "dedup": {
-  "sps_order_rows": 151,
-  "distinct_pos": 95,
-  "multi_version_pos": 44,
+  "sps_order_rows": 141,
+  "distinct_pos": 89,
+  "multi_version_pos": 40,
   "exact_duplicate_order_rows": 0,
-  "asn_rows": 90,
-  "distinct_asns": 90,
-  "invoice_rows": 89,
-  "distinct_invoices": 89,
-  "invoiced_pos": 89,
+  "asn_rows": 88,
+  "distinct_asns": 88,
+  "invoice_rows": 87,
+  "distinct_invoices": 87,
+  "invoiced_pos": 87,
   "pos_with_multiple_asns": {
    "14860421": 2
   },
@@ -56,169 +56,70 @@
   "14850828",
   "14850825",
   "14850824",
-  "14850826",
-  "14744347",
-  "14744344",
-  "14744348",
-  "14744345"
+  "14850826"
  ],
- "action_items": 6,
- "order_rows": 151,
- "asns": 90,
- "invoices": 89,
+ "action_items": 2,
+ "order_rows": 141,
+ "asns": 88,
+ "invoices": 87,
  "counts": {
-  "OPEN ORDER": 6,
-  "Invoiced": 89
+  "OPEN ORDER": 2,
+  "Invoiced": 87
  },
  "close": [],
  "check": [],
- "date_flags": [
-  [
-   "14988432",
-   "due",
-   "Due in 2d (12-11), no ASN sent / 2天内到期"
-  ],
-  [
-   "14988433",
-   "due",
-   "Due in 2d (12-11), no ASN sent / 2天内到期"
-  ],
-  [
-   "14960565",
-   "due",
-   "Due in 4d (12-13), no ASN sent / 4天内到期"
-  ],
-  [
-   "14960566",
-   "due",
-   "Due in 4d (12-13), no ASN sent / 4天内到期"
-  ]
- ],
+ "date_flags": [],
  "need_invoice": [],
  "bucket_counts": {
-  "OPEN ORDER": 6,
+  "OPEN ORDER": 2,
   "ASN OPENED": 0,
   "NEED INVOICE": 0,
   "Special attention": 0,
-  "Invoiced": 89
+  "Invoiced": 87
  },
  "bucket_pairs": {
-  "OPEN ORDER": 6325,
+  "OPEN ORDER": 5150,
   "ASN OPENED": 0,
   "NEED INVOICE": 0,
   "Special attention": 0
  },
- "bucket_sum": "6 + 0 + 0 + 0 + 89 = 95 POs",
+ "bucket_sum": "2 + 0 + 0 + 0 + 87 = 89 POs",
  "unmatched_records": 0,
  "tile_counts": {
-  "OPEN ORDER": 6,
+  "OPEN ORDER": 2,
   "ASN OPENED": 0,
   "NEED INVOICE": 0,
-  "Due within 7 days": 4,
+  "Due within 7 days": 0,
   "Late": 0,
   "Special attention": 0,
-  "Invoiced (header)": 89
+  "Invoiced (header)": 87
  },
  "tile_pairs": {
-  "OPEN ORDER": 6325,
+  "OPEN ORDER": 5150,
   "ASN OPENED": 0,
   "NEED INVOICE": 0,
-  "Due within 7 days": 1175,
+  "Due within 7 days": 0,
   "Late": 0,
   "Special attention": 0,
-  "Outstanding (Unshipped)": 6325
+  "Outstanding (Unshipped)": 5150
  },
  "outstanding_unshipped": {
   "definition": "Outstanding = unshipped POs (no sent ASN and not invoiced: OPEN ORDER + ASN OPENED + any unshipped Special attention)",
-  "po_count": 6,
-  "total_pairs": 6325,
-  "open_order_pos": 6,
-  "open_order_pairs": 6325,
+  "po_count": 2,
+  "total_pairs": 5150,
+  "open_order_pos": 2,
+  "open_order_pairs": 5150,
   "asn_opened_draft_pos": 0,
   "asn_opened_draft_pairs": 0,
   "missing_qty_pos": [],
   "by_style": {
-   "Dakota": 6325
+   "Dakota": 5150
   },
   "by_dc": {
-   "000155 Brampton": 3955,
-   "000350 Calgary DC": 2370
+   "000155 Brampton": 3245,
+   "000350 Calgary DC": 1905
   },
   "pos": [
-   {
-    "po": "14988432",
-    "pipe": "OPEN ORDER",
-    "style": "Dakota",
-    "scode": "DAK",
-    "style_codes": "5ANADK6-8100, 5ANADK6-8110, 5ANBDK6-6200",
-    "qty_by_style": {
-     "5ANADK6-8100": 5,
-     "5ANADK6-8110": 15,
-     "5ANBDK6-6200": 55
-    },
-    "dc": "000155 Brampton",
-    "dc_code": "155",
-    "qty": 75,
-    "original": "2026-12-11",
-    "newest_ship": "2026-12-11",
-    "newest_src": "SPS",
-    "cancel": "2027-01-10"
-   },
-   {
-    "po": "14988433",
-    "pipe": "OPEN ORDER",
-    "style": "Dakota",
-    "scode": "DAK",
-    "style_codes": "5ANBDK6-6200",
-    "qty_by_style": {
-     "5ANBDK6-6200": 15
-    },
-    "dc": "000350 Calgary DC",
-    "dc_code": "350",
-    "qty": 15,
-    "original": "2026-12-11",
-    "newest_ship": "2026-12-11",
-    "newest_src": "SPS",
-    "cancel": "2027-01-10"
-   },
-   {
-    "po": "14960565",
-    "pipe": "OPEN ORDER",
-    "style": "Dakota",
-    "scode": "DAK",
-    "style_codes": "5ANADK6-8100, 5ANADK6-8110, 5ANBDK6-6200",
-    "qty_by_style": {
-     "5ANADK6-8100": 410,
-     "5ANADK6-8110": 30,
-     "5ANBDK6-6200": 195
-    },
-    "dc": "000155 Brampton",
-    "dc_code": "155",
-    "qty": 635,
-    "original": "2026-12-13",
-    "newest_ship": "2026-12-13",
-    "newest_src": "SPS",
-    "cancel": "2027-01-12"
-   },
-   {
-    "po": "14960566",
-    "pipe": "OPEN ORDER",
-    "style": "Dakota",
-    "scode": "DAK",
-    "style_codes": "5ANADK6-8100, 5ANADK6-8110, 5ANBDK6-6200",
-    "qty_by_style": {
-     "5ANADK6-8100": 210,
-     "5ANADK6-8110": 15,
-     "5ANBDK6-6200": 225
-    },
-    "dc": "000350 Calgary DC",
-    "dc_code": "350",
-    "qty": 450,
-    "original": "2026-12-13",
-    "newest_ship": "2026-12-13",
-    "newest_src": "SPS",
-    "cancel": "2027-01-12"
-   },
    {
     "po": "14993267",
     "pipe": "OPEN ORDER",
@@ -290,62 +191,6 @@
    "newest_src": "SPS",
    "sps_newest": "2027-02-21",
    "cancel": "2027-03-23",
-   "pipe": "OPEN ORDER",
-   "unshipped": true
-  },
-  "14988432": {
-   "dc": "000155 Brampton",
-   "qty": 75,
-   "style": "Dakota",
-   "original": "2026-12-11",
-   "amended": "",
-   "changes": "",
-   "newest": "2026-12-11",
-   "newest_src": "SPS",
-   "sps_newest": "2026-12-11",
-   "cancel": "2027-01-10",
-   "pipe": "OPEN ORDER",
-   "unshipped": true
-  },
-  "14988433": {
-   "dc": "000350 Calgary DC",
-   "qty": 15,
-   "style": "Dakota",
-   "original": "2026-12-11",
-   "amended": "",
-   "changes": "",
-   "newest": "2026-12-11",
-   "newest_src": "SPS",
-   "sps_newest": "2026-12-11",
-   "cancel": "2027-01-10",
-   "pipe": "OPEN ORDER",
-   "unshipped": true
-  },
-  "14960565": {
-   "dc": "000155 Brampton",
-   "qty": 635,
-   "style": "Dakota",
-   "original": "2026-12-13",
-   "amended": "",
-   "changes": "",
-   "newest": "2026-12-13",
-   "newest_src": "SPS",
-   "sps_newest": "2026-12-13",
-   "cancel": "2027-01-12",
-   "pipe": "OPEN ORDER",
-   "unshipped": true
-  },
-  "14960566": {
-   "dc": "000350 Calgary DC",
-   "qty": 450,
-   "style": "Dakota",
-   "original": "2026-12-13",
-   "amended": "",
-   "changes": "",
-   "newest": "2026-12-13",
-   "newest_src": "SPS",
-   "sps_newest": "2026-12-13",
-   "cancel": "2027-01-12",
    "pipe": "OPEN ORDER",
    "unshipped": true
   }
